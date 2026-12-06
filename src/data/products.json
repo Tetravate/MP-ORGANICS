@@ -1,5 +1,6 @@
 [
   {
+    "id": "product-001",
     "name": "Cold-Pressed Groundnut Oil (Placeholder)",
     "slug": "cold-pressed-groundnut-oil",
     "category": "Oils",
@@ -7,8 +8,10 @@
     "description": "This is a placeholder product entry for MP Organics. Replace this text via Pages CMS with your verified product overview, sourcing details, packaging options, and usage notes.",
     "image": "/images/products/sample-cold-pressed-oil.webp",
     "imageAlt": "Amber glass bottle of golden cold-pressed organic oil with botanical leaves",
+    "gallery": [],
     "featured": true,
     "published": true,
+    "sortOrder": 1,
     "additionalInfo": [
       {
         "label": "Placeholder Note",
@@ -17,6 +20,7 @@
     ]
   },
   {
+    "id": "product-002",
     "name": "Raw Forest Honey (Placeholder)",
     "slug": "raw-forest-honey",
     "category": "Natural Sweeteners",
@@ -24,8 +28,10 @@
     "description": "This is a placeholder product entry for MP Organics. Replace this text via Pages CMS with your verified product overview, harvest notes, packaging formats, and ordering information.",
     "image": "/images/products/sample-raw-honey.webp",
     "imageAlt": "Clear glass jar of raw golden honey with a wooden dipper",
+    "gallery": [],
     "featured": true,
     "published": true,
+    "sortOrder": 2,
     "additionalInfo": [
       {
         "label": "Placeholder Note",
@@ -34,6 +40,7 @@
     ]
   },
   {
+    "id": "product-003",
     "name": "Whole Organic Spices (Placeholder)",
     "slug": "whole-organic-spices",
     "category": "Spices & Herbs",
@@ -41,8 +48,10 @@
     "description": "This is a placeholder product entry for MP Organics. Replace this text via Pages CMS with your verified spice varieties, grade details, packaging options, and minimum order quantities.",
     "image": "/images/products/sample-herbal-spices.webp",
     "imageAlt": "Ceramic bowls containing turmeric root, green cardamom pods, and cinnamon sticks",
+    "gallery": [],
     "featured": true,
     "published": true,
+    "sortOrder": 3,
     "additionalInfo": [
       {
         "label": "Placeholder Note",
@@ -51,6 +60,7 @@
     ]
   },
   {
+    "id": "product-004",
     "name": "Unpolished Millets & Grains (Placeholder)",
     "slug": "unpolished-millets-and-grains",
     "category": "Grains & Pulses",
@@ -58,8 +68,10 @@
     "description": "This is a placeholder product entry for MP Organics. Replace this text via Pages CMS with your verified grain varieties, cleaning process notes, and available pack weights.",
     "image": "/images/products/sample-organic-grains.webp",
     "imageAlt": "Natural kraft and linen pouch filled with clean whole grains and millets",
+    "gallery": [],
     "featured": false,
     "published": true,
+    "sortOrder": 4,
     "additionalInfo": [
       {
         "label": "Placeholder Note",
@@ -68,6 +80,7 @@
     ]
   },
   {
+    "id": "product-005",
     "name": "Draft Seasonal Product (Unpublished Placeholder)",
     "slug": "draft-seasonal-product",
     "category": "Drafts",
@@ -75,8 +88,10 @@
     "description": "Unpublished products remain hidden from the public website until published in Pages CMS.",
     "image": "/images/products/sample-organic-grains.webp",
     "imageAlt": "Draft placeholder product",
+    "gallery": [],
     "featured": false,
     "published": false,
+    "sortOrder": 5,
     "additionalInfo": []
   }
 ]

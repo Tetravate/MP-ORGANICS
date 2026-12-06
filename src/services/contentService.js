@@ -1,12 +1,19 @@
-import rawProducts from '../data/products.json';
 import rawCompany from '../data/company.json';
 import rawHomepage from '../data/homepage.json';
 import rawContact from '../data/contact.json';
 import rawVideos from '../data/videos.json';
-import { slugify } from '../utils/slugify';
+import siteConfig from '../config/siteConfig';
 
-const MAX_VIDEOS_LIMIT = 3;
-const PLACEHOLDER_PLAYLIST_ID = 'ADD_YOUTUBE_PLAYLIST_ID';
+export {
+  getAllPublishedProducts,
+  getFeaturedProducts,
+  getProductCategories,
+  getProductsByCategory,
+  getProductBySlug,
+} from './productService';
+
+const MAX_VIDEOS_LIMIT = siteConfig.videos.maxDisplayed;
+const PLACEHOLDER_PLAYLIST_ID = siteConfig.videos.placeholderPlaylistId;
 
 function asString(value, fallback = '') {
   return typeof value === 'string' ? value.trim() : fallback;
@@ -39,83 +46,6 @@ function extractPlaylistId(rawValue) {
 function isValidPlaylistId(playlistId) {
   if (!playlistId || playlistId === PLACEHOLDER_PLAYLIST_ID) return false;
   return /^[A-Za-z0-9_-]{10,}$/.test(playlistId);
-}
-
-function normalizeProduct(item) {
-  if (!item || typeof item !== 'object') return null;
-
-  const name = asString(item.name);
-  const slug = slugify(asString(item.slug) || name);
-  if (!name || !slug) return null;
-
-  const additionalInfo = asArray(item.additionalInfo)
-    .filter((entry) => entry && typeof entry === 'object' && asString(entry.label) && asString(entry.value))
-    .map((entry) => ({
-      label: asString(entry.label),
-      value: asString(entry.value),
-    }));
-
-  return {
-    name,
-    slug,
-    category: asString(item.category, 'General'),
-    shortDescription: asString(item.shortDescription),
-    description: asString(item.description),
-    image: asString(item.image),
-    imageAlt: asString(item.imageAlt, name),
-    featured: Boolean(item.featured),
-    published: item.published === true,
-    additionalInfo,
-  };
-}
-
-function getNormalizedProducts() {
-  const source = Array.isArray(rawProducts)
-    ? rawProducts
-    : Array.isArray(rawProducts?.products)
-      ? rawProducts.products
-      : Array.isArray(rawProducts?.items)
-        ? rawProducts.items
-        : [];
-
-  return source.map(normalizeProduct).filter(Boolean);
-}
-
-/**
- * Retrieve all published products.
- */
-export function getAllPublishedProducts() {
-  return getNormalizedProducts().filter((product) => product.published);
-}
-
-/**
- * Retrieve published products marked as featured.
- */
-export function getFeaturedProducts() {
-  return getAllPublishedProducts().filter((product) => product.featured);
-}
-
-/**
- * Retrieve distinct categories from published products.
- */
-export function getProductCategories() {
-  const categories = new Set(
-    getAllPublishedProducts()
-      .map((product) => product.category)
-      .filter(Boolean)
-  );
-  return Array.from(categories);
-}
-
-/**
- * Retrieve a single published product by its URL slug.
- * Returns null if not found or unpublished.
- * @param {string} slug
- */
-export function getProductBySlug(slug) {
-  const normalized = slugify(slug);
-  if (!normalized) return null;
-  return getAllPublishedProducts().find((product) => product.slug === normalized) || null;
 }
 
 /**

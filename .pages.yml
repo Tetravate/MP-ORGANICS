@@ -19,6 +19,10 @@ content:
     path: src/data/products.json
     list: true
     fields:
+      - name: id
+        label: Product ID
+        type: string
+        description: Optional unique product identifier (e.g. product-001)
       - name: name
         label: Product Name
         type: string
@@ -51,6 +55,14 @@ content:
       - name: imageAlt
         label: Image Alt Text
         type: string
+      - name: gallery
+        label: Additional Gallery Images
+        type: image
+        list: true
+        options:
+          media: products
+          extensions: [webp, jpg, jpeg, png]
+          rename: safe
       - name: featured
         label: Featured on Homepage
         type: boolean
@@ -59,6 +71,11 @@ content:
         label: Published (Visible on Website)
         type: boolean
         default: true
+      - name: sortOrder
+        label: Display Order
+        type: number
+        default: 1
+        description: Lower numbers appear first on the website (e.g. 1, 2, 3)
       - name: additionalInfo
         label: Additional Product Information
         type: object

@@ -1,3 +1,5 @@
+import siteConfig from '../config/siteConfig';
+
 /**
  * Submit a customer enquiry to an external form-to-email provider
  * configured via Vite environment variables (no secrets stored in source).
@@ -11,8 +13,7 @@
  * @returns {Promise<{ message: string }>}
  */
 export async function submitEnquiry(formData) {
-  const endpoint = (import.meta.env.VITE_ENQUIRY_ENDPOINT || '').trim();
-  const accessKey = (import.meta.env.VITE_ENQUIRY_ACCESS_KEY || '').trim();
+  const { endpoint, accessKey } = siteConfig.enquiry;
 
   if (!endpoint) {
     throw new Error(

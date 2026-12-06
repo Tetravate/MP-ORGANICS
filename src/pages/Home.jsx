@@ -5,11 +5,8 @@ import AboutPreview from '../components/home/AboutPreview';
 import WhyChooseUs from '../components/home/WhyChooseUs';
 import VideoSection from '../components/videos/VideoSection';
 import ContactCTA from '../components/home/ContactCTA';
-import {
-  getCompanyInfo,
-  getFeaturedProducts,
-  getHomepageContent,
-} from '../services/contentService';
+import { getCompanyInfo, getHomepageContent } from '../services/contentService';
+import { getFeaturedProducts } from '../services/productService';
 
 export default function Home() {
   const homepage = getHomepageContent();

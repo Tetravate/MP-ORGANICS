@@ -2,11 +2,12 @@ import { useMemo, useState } from 'react';
 import SeoHead from '../components/common/SeoHead';
 import ProductGrid from '../components/products/ProductGrid';
 import ContactCTA from '../components/home/ContactCTA';
+import { getHomepageContent } from '../services/contentService';
 import {
   getAllPublishedProducts,
-  getHomepageContent,
   getProductCategories,
-} from '../services/contentService';
+  getProductsByCategory,
+} from '../services/productService';
 
 export default function Products() {
   const allProducts = getAllPublishedProducts();
@@ -16,7 +17,7 @@ export default function Products() {
 
   const filteredProducts = useMemo(() => {
     if (selectedCategory === 'All') return allProducts;
-    return allProducts.filter((product) => product.category === selectedCategory);
+    return getProductsByCategory(selectedCategory);
   }, [allProducts, selectedCategory]);
 
   return (

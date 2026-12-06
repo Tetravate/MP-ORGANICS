@@ -1,15 +1,21 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, Leaf } from '@phosphor-icons/react';
 import SeoHead from '../components/common/SeoHead';
 import ProductEnquiry from '../components/products/ProductEnquiry';
 import { ErrorState } from '../components/common/StateMessage';
-import { getProductBySlug } from '../services/contentService';
+import { getProductBySlug } from '../services/productService';
 
 export default function ProductDetails() {
   const { slug } = useParams();
   const product = getProductBySlug(slug);
+  const [selectedImage, setSelectedImage] = useState(product?.image || '');
   const [imgError, setImgError] = useState(false);
+
+  useEffect(() => {
+    setSelectedImage(product?.image || '');
+    setImgError(false);
+  }, [product?.slug, product?.image]);
 
   if (!product) {
     return (
@@ -55,9 +61,9 @@ export default function ProductDetails() {
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-6">
               <div className="overflow-hidden rounded-2xl border border-[#234B2C]/12 bg-white shadow-sm">
-                {product.image && !imgError ? (
+                {selectedImage && !imgError ? (
                   <img
-                    src={product.image}
+                    src={selectedImage}
                     alt={product.imageAlt || product.name}
                     width="1200"
                     height="896"
@@ -71,6 +77,40 @@ export default function ProductDetails() {
                   </div>
                 )}
               </div>
+
+              {Array.isArray(product.gallery) && product.gallery.length > 0 ? (
+                <div className="mt-4 grid grid-cols-4 gap-3" role="group" aria-label="Product gallery">
+                  {[product.image, ...product.gallery].filter(Boolean).map((imgSrc, index) => {
+                    const isActive = selectedImage === imgSrc && !imgError;
+                    return (
+                      <button
+                        key={`${imgSrc}-${index}`}
+                        type="button"
+                        onClick={() => {
+                          setSelectedImage(imgSrc);
+                          setImgError(false);
+                        }}
+                        aria-label={`View image ${index + 1} of ${product.name}`}
+                        aria-pressed={isActive}
+                        className={`overflow-hidden rounded-xl border bg-white transition-all cursor-pointer ${
+                          isActive
+                            ? 'border-[#234B2C] ring-2 ring-[#234B2C]/25'
+                            : 'border-[#234B2C]/15 hover:border-[#234B2C]/40'
+                        }`}
+                      >
+                        <img
+                          src={imgSrc}
+                          alt={`${product.name} view ${index + 1}`}
+                          loading="lazy"
+                          width="200"
+                          height="150"
+                          className="aspect-[4/3] w-full object-cover"
+                        />
+                      </button>
+                    );
+                  })}
+                </div>
+              ) : null}
             </div>
 
             <div className="flex flex-col gap-6 lg:col-span-6">

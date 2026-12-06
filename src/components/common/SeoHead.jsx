@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
+import siteConfig from '../../config/siteConfig';
 
 function setMetaTag(attribute, key, content) {
   if (!content) return;
@@ -16,12 +17,10 @@ export default function SeoHead({ title, description, image }) {
   const { pathname } = useLocation();
 
   useEffect(() => {
-    const fullTitle = title ? `${title} | MP Organics` : 'MP Organics — Natural & Organic Products';
+    const fullTitle = title ? `${title} | ${siteConfig.siteName}` : siteConfig.defaultTitle;
     document.title = fullTitle;
 
-    const metaDesc =
-      description ||
-      'MP Organics offers natural and organic products for households, retailers, and trade buyers.';
+    const metaDesc = description || siteConfig.defaultDescription;
     setMetaTag('name', 'description', metaDesc);
     setMetaTag('property', 'og:title', fullTitle);
     setMetaTag('property', 'og:description', metaDesc);
@@ -30,9 +29,8 @@ export default function SeoHead({ title, description, image }) {
       setMetaTag('property', 'og:image', image);
     }
 
-    const siteUrl = (import.meta.env.VITE_SITE_URL || '').replace(/\/$/, '');
-    if (siteUrl) {
-      setMetaTag('property', 'og:url', `${siteUrl}${pathname}`);
+    if (siteConfig.siteUrl) {
+      setMetaTag('property', 'og:url', `${siteConfig.siteUrl}${pathname}`);
     }
   }, [title, description, image, pathname]);
 
