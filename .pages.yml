@@ -1,0 +1,356 @@
+media:
+  - name: products
+    label: Product Images
+    input: public/images/products
+    output: /images/products
+  - name: company
+    label: Company Images
+    input: public/images/company
+    output: /images/company
+  - name: banners
+    label: Banner Images
+    input: public/images/banners
+    output: /images/banners
+
+content:
+  - name: products
+    label: Products
+    type: file
+    path: src/data/products.json
+    list: true
+    fields:
+      - name: name
+        label: Product Name
+        type: string
+        required: true
+      - name: slug
+        label: URL Slug
+        type: string
+        required: true
+        description: Unique URL identifier (lowercase letters, numbers, and hyphens, e.g. cold-pressed-oil)
+      - name: category
+        label: Category
+        type: string
+        required: true
+      - name: shortDescription
+        label: Short Description
+        type: text
+        required: true
+      - name: description
+        label: Full Description
+        type: text
+        required: true
+      - name: image
+        label: Product Image
+        type: image
+        required: true
+        options:
+          media: products
+          extensions: [webp, jpg, jpeg, png]
+          rename: safe
+      - name: imageAlt
+        label: Image Alt Text
+        type: string
+      - name: featured
+        label: Featured on Homepage
+        type: boolean
+        default: false
+      - name: published
+        label: Published (Visible on Website)
+        type: boolean
+        default: true
+      - name: additionalInfo
+        label: Additional Product Information
+        type: object
+        list: true
+        fields:
+          - name: label
+            label: Detail Label
+            type: string
+            required: true
+          - name: value
+            label: Detail Value
+            type: string
+            required: true
+
+  - name: company
+    label: Company Information
+    type: file
+    path: src/data/company.json
+    fields:
+      - name: companyName
+        label: Company Name
+        type: string
+        required: true
+      - name: branchManager
+        label: Branch Manager
+        type: string
+      - name: tagline
+        label: Tagline
+        type: string
+      - name: introduction
+        label: Company Introduction
+        type: text
+        required: true
+      - name: aboutContent
+        label: Company Background
+        type: text
+        required: true
+      - name: mission
+        label: Mission
+        type: text
+        required: true
+      - name: vision
+        label: Vision
+        type: text
+        required: true
+      - name: values
+        label: Core Values
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Value Title
+            type: string
+            required: true
+          - name: description
+            label: Value Description
+            type: text
+            required: true
+      - name: images
+        label: Company Photographs
+        type: object
+        list: true
+        fields:
+          - name: src
+            label: Image
+            type: image
+            required: true
+            options:
+              media: company
+              extensions: [webp, jpg, jpeg, png]
+              rename: safe
+          - name: alt
+            label: Image Description (Alt Text)
+            type: string
+            required: true
+          - name: caption
+            label: Caption
+            type: string
+
+  - name: homepage
+    label: Homepage Content
+    type: file
+    path: src/data/homepage.json
+    fields:
+      - name: hero
+        label: Hero Section
+        type: object
+        fields:
+          - name: eyebrow
+            label: Eyebrow Label
+            type: string
+          - name: heading
+            label: Hero Heading
+            type: string
+            required: true
+          - name: description
+            label: Hero Description
+            type: text
+            required: true
+          - name: image
+            label: Hero Image
+            type: image
+            required: true
+            options:
+              media: banners
+              extensions: [webp, jpg, jpeg, png]
+              rename: safe
+          - name: imageAlt
+            label: Hero Image Alt Text
+            type: string
+          - name: primaryCtaText
+            label: Primary CTA Text
+            type: string
+            required: true
+          - name: primaryCtaLink
+            label: Primary CTA Destination
+            type: string
+            required: true
+          - name: secondaryCtaText
+            label: Secondary CTA Text
+            type: string
+            required: true
+          - name: secondaryCtaLink
+            label: Secondary CTA Destination
+            type: string
+            required: true
+      - name: featuredSection
+        label: Featured Products Section
+        type: object
+        fields:
+          - name: heading
+            label: Section Heading
+            type: string
+            required: true
+          - name: description
+            label: Section Description
+            type: text
+          - name: ctaText
+            label: View All CTA Text
+            type: string
+          - name: ctaLink
+            label: View All CTA Destination
+            type: string
+      - name: introSection
+        label: Homepage Introduction Section
+        type: object
+        fields:
+          - name: heading
+            label: Introduction Heading
+            type: string
+            required: true
+          - name: body
+            label: Introduction Text
+            type: text
+            required: true
+          - name: ctaText
+            label: Link Text
+            type: string
+          - name: ctaLink
+            label: Link Destination
+            type: string
+          - name: image
+            label: Supporting Image
+            type: image
+            options:
+              media: company
+              extensions: [webp, jpg, jpeg, png]
+              rename: safe
+          - name: imageAlt
+            label: Supporting Image Alt Text
+            type: string
+      - name: whyChooseUs
+        label: Why Choose Us Section
+        type: object
+        fields:
+          - name: heading
+            label: Section Heading
+            type: string
+            required: true
+          - name: description
+            label: Section Description
+            type: text
+          - name: items
+            label: Pillars
+            type: object
+            list: true
+            fields:
+              - name: title
+                label: Title
+                type: string
+                required: true
+              - name: description
+                label: Description
+                type: text
+                required: true
+      - name: contactCta
+        label: Contact Call-to-Action
+        type: object
+        fields:
+          - name: heading
+            label: CTA Heading
+            type: string
+            required: true
+          - name: description
+            label: CTA Description
+            type: text
+            required: true
+          - name: primaryCtaText
+            label: Primary Button Text
+            type: string
+            required: true
+          - name: primaryCtaLink
+            label: Primary Button Destination
+            type: string
+            required: true
+
+  - name: contact
+    label: Contact Information
+    type: file
+    path: src/data/contact.json
+    fields:
+      - name: companyName
+        label: Company Name
+        type: string
+        required: true
+      - name: branchManager
+        label: Branch Manager
+        type: string
+        required: true
+      - name: introduction
+        label: Contact Page Introduction
+        type: text
+      - name: primaryPhone
+        label: Primary Contact Number
+        type: string
+        required: true
+      - name: officePhone
+        label: Office Number
+        type: string
+        required: true
+      - name: customerCare
+        label: Customer Care Number
+        type: string
+        required: true
+      - name: whatsappEnabled
+        label: Enable WhatsApp Button (Confirm primary number has WhatsApp)
+        type: boolean
+        default: true
+      - name: whatsappNumber
+        label: WhatsApp Number
+        type: string
+      - name: whatsappDefaultMessage
+        label: Default WhatsApp Prefilled Message
+        type: string
+      - name: address
+        label: Office Address
+        type: text
+        required: true
+      - name: googleMapsUrl
+        label: Google Maps URL
+        type: string
+      - name: email
+        label: Email Address (Optional)
+        type: string
+      - name: businessHours
+        label: Business Hours (Optional)
+        type: string
+
+  - name: videos
+    label: Video Settings
+    type: file
+    path: src/data/videos.json
+    fields:
+      - name: enabled
+        label: Show Video Section on Website
+        type: boolean
+        default: true
+      - name: playlistId
+        label: YouTube Playlist ID
+        type: string
+        description: Paste the YouTube playlist ID from your MP ORGANICS channel (the list=... parameter). Maintain up to 3 videos in YouTube Studio.
+      - name: heading
+        label: Video Section Heading
+        type: string
+        required: true
+      - name: description
+        label: Video Section Description
+        type: text
+      - name: maxVideos
+        label: Maximum Videos to Display (max 3)
+        type: number
+        default: 3
+        options:
+          min: 1
+          max: 3

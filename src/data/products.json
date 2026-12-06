@@ -1,0 +1,82 @@
+[
+  {
+    "name": "Cold-Pressed Groundnut Oil (Placeholder)",
+    "slug": "cold-pressed-groundnut-oil",
+    "category": "Oils",
+    "shortDescription": "Placeholder product description: unrefined, cold-pressed oil suitable for everyday culinary use.",
+    "description": "This is a placeholder product entry for MP Organics. Replace this text via Pages CMS with your verified product overview, sourcing details, packaging options, and usage notes.",
+    "image": "/images/products/sample-cold-pressed-oil.webp",
+    "imageAlt": "Amber glass bottle of golden cold-pressed organic oil with botanical leaves",
+    "featured": true,
+    "published": true,
+    "additionalInfo": [
+      {
+        "label": "Placeholder Note",
+        "value": "Replace with verified pack sizes, origin, and storage details in Pages CMS"
+      }
+    ]
+  },
+  {
+    "name": "Raw Forest Honey (Placeholder)",
+    "slug": "raw-forest-honey",
+    "category": "Natural Sweeteners",
+    "shortDescription": "Placeholder product description: minimally filtered natural honey ready for retail or bulk supply.",
+    "description": "This is a placeholder product entry for MP Organics. Replace this text via Pages CMS with your verified product overview, harvest notes, packaging formats, and ordering information.",
+    "image": "/images/products/sample-raw-honey.webp",
+    "imageAlt": "Clear glass jar of raw golden honey with a wooden dipper",
+    "featured": true,
+    "published": true,
+    "additionalInfo": [
+      {
+        "label": "Placeholder Note",
+        "value": "Update with actual net weight and packaging specifications"
+      }
+    ]
+  },
+  {
+    "name": "Whole Organic Spices (Placeholder)",
+    "slug": "whole-organic-spices",
+    "category": "Spices & Herbs",
+    "shortDescription": "Placeholder product description: cleaned, sun-dried whole spices prepared for trade and household use.",
+    "description": "This is a placeholder product entry for MP Organics. Replace this text via Pages CMS with your verified spice varieties, grade details, packaging options, and minimum order quantities.",
+    "image": "/images/products/sample-herbal-spices.webp",
+    "imageAlt": "Ceramic bowls containing turmeric root, green cardamom pods, and cinnamon sticks",
+    "featured": true,
+    "published": true,
+    "additionalInfo": [
+      {
+        "label": "Placeholder Note",
+        "value": "Replace with actual spice varieties and pack sizes"
+      }
+    ]
+  },
+  {
+    "name": "Unpolished Millets & Grains (Placeholder)",
+    "slug": "unpolished-millets-and-grains",
+    "category": "Grains & Pulses",
+    "shortDescription": "Placeholder product description: sorted whole grains and millets packed cleanly for kitchen supply.",
+    "description": "This is a placeholder product entry for MP Organics. Replace this text via Pages CMS with your verified grain varieties, cleaning process notes, and available pack weights.",
+    "image": "/images/products/sample-organic-grains.webp",
+    "imageAlt": "Natural kraft and linen pouch filled with clean whole grains and millets",
+    "featured": false,
+    "published": true,
+    "additionalInfo": [
+      {
+        "label": "Placeholder Note",
+        "value": "Replace with actual grain specifications in Pages CMS"
+      }
+    ]
+  },
+  {
+    "name": "Draft Seasonal Product (Unpublished Placeholder)",
+    "slug": "draft-seasonal-product",
+    "category": "Drafts",
+    "shortDescription": "Draft item kept unpublished to verify CMS visibility filtering.",
+    "description": "Unpublished products remain hidden from the public website until published in Pages CMS.",
+    "image": "/images/products/sample-organic-grains.webp",
+    "imageAlt": "Draft placeholder product",
+    "featured": false,
+    "published": false,
+    "additionalInfo": []
+  }
+]

@@ -1,0 +1,66 @@
+import { Link } from 'react-router-dom';
+
+const VARIANT_CLASSES = {
+  primary:
+    'bg-[#234B2C] text-white hover:bg-[#1B3B22] border border-[#234B2C] shadow-sm',
+  secondary:
+    'bg-white text-[#234B2C] hover:bg-[#E8DFA5]/35 border border-[#234B2C]/30',
+  beige:
+    'bg-[#E8DFA5] text-[#234B2C] hover:bg-[#ded38f] border border-[#E8DFA5]',
+  outlineLight:
+    'bg-transparent text-white hover:bg-white/10 border border-white/40',
+  ghost:
+    'bg-transparent text-[#234B2C] hover:bg-[#E8DFA5]/35 border border-transparent',
+};
+
+const SIZE_CLASSES = {
+  sm: 'px-4 py-2 text-sm',
+  md: 'px-6 py-3 text-sm sm:text-base',
+  lg: 'px-7 py-3.5 text-base',
+};
+
+export default function Button({
+  children,
+  to,
+  href,
+  variant = 'primary',
+  size = 'md',
+  className = '',
+  type = 'button',
+  disabled = false,
+  external = false,
+  ...props
+}) {
+  const baseClasses =
+    'inline-flex items-center justify-center gap-2 rounded-full font-semibold whitespace-nowrap transition-all duration-200 active:scale-[0.98] disabled:opacity-60 disabled:pointer-events-none cursor-pointer';
+  const variantClass = VARIANT_CLASSES[variant] || VARIANT_CLASSES.primary;
+  const sizeClass = SIZE_CLASSES[size] || SIZE_CLASSES.md;
+  const combinedClassName = `${baseClasses} ${variantClass} ${sizeClass} ${className}`.trim();
+
+  if (to) {
+    return (
+      <Link to={to} className={combinedClassName} {...props}>
+        {children}
+      </Link>
+    );
+  }
+
+  if (href) {
+    return (
+      <a
+        href={href}
+        className={combinedClassName}
+        {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+        {...props}
+      >
+        {children}
+      </a>
+    );
+  }
+
+  return (
+    <button type={type} disabled={disabled} className={combinedClassName} {...props}>
+      {children}
+    </button>
+  );
+}

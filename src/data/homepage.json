@@ -1,0 +1,55 @@
+{
+  "hero": {
+    "eyebrow": "MP ORGANICS",
+    "heading": "Natural and organic staples crafted for everyday trust",
+    "description": "Explore our range of products from MP ORGANICS in Anaimalayanpatti, Theni, or reach our team directly for enquiries.",
+    "image": "/images/banners/hero-organic.webp",
+    "imageAlt": "Sunlit wooden table arranged with organic botanical leaves, spices, and cold-pressed oil",
+    "primaryCtaText": "Explore Products",
+    "primaryCtaLink": "/products",
+    "secondaryCtaText": "Contact Us",
+    "secondaryCtaLink": "/contact"
+  },
+  "featuredSection": {
+    "heading": "Featured Products",
+    "description": "Selected offerings from our current catalogue. Open any product to view details or send a direct enquiry.",
+    "ctaText": "View All Products",
+    "ctaLink": "/products"
+  },
+  "introSection": {
+    "heading": "About MP ORGANICS",
+    "body": "Placeholder introduction: Based in Anaimalayanpatti, Theni District, Tamil Nadu, MP ORGANICS focuses on clear product details and direct customer support. Update this summary anytime in Pages CMS.",
+    "ctaText": "Learn About Us",
+    "ctaLink": "/about",
+    "image": "/images/company/company-showcase.webp",
+    "imageAlt": "Woven baskets and fresh botanical ingredients on a sunlit preparation table"
+  },
+  "whyChooseUs": {
+    "heading": "Why Choose MP ORGANICS",
+    "description": "Placeholder highlights — update these points in Pages CMS with verified business details.",
+    "items": [
+      {
+        "title": "Careful Selection",
+        "description": "Placeholder: Products are checked for cleanliness and consistent grading before packing."
+      },
+      {
+        "title": "Clear Product Details",
+        "description": "Placeholder: Straightforward descriptions help households and trade buyers choose confidently."
+      },
+      {
+        "title": "Dedicated Support",
+        "description": "Reach our Branch Manager, office desk, or customer care line directly for assistance."
+      },
+      {
+        "title": "Simple Enquiries",
+        "description": "Send product questions through our online form, phone lines, or WhatsApp."
+      }
+    ]
+  },
+  "contactCta": {
+    "heading": "Questions about products or orders?",
+    "description": "Reach MP ORGANICS by phone, WhatsApp, or our online enquiry form for availability and details.",
+    "primaryCtaText": "Contact Us",
+    "primaryCtaLink": "/contact"
+  }
+}

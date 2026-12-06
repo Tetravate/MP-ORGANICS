@@ -1,0 +1,30 @@
+{
+  "companyName": "MP ORGANICS",
+  "branchManager": "Mr. PONRAJ.J",
+  "tagline": "Natural & Organic Products — Anaimalayanpatti, Theni",
+  "introduction": "Placeholder company introduction: MP ORGANICS supplies natural and organic products from Anaimalayanpatti, Theni, Tamil Nadu. Update this introduction in Pages CMS with your verified company overview.",
+  "aboutContent": "Placeholder company background: Replace this section in Pages CMS with the verified background of MP ORGANICS, including product focus areas and customer service details.",
+  "mission": "Placeholder mission statement: Deliver dependable, cleanly handled natural products while maintaining clear and responsive support for every customer.",
+  "vision": "Placeholder vision statement: Build lasting customer trust through honest sourcing, straightforward quality, and accessible natural staples.",
+  "values": [
+    {
+      "title": "Honest Sourcing",
+      "description": "Placeholder value: Share accurate product details and maintain transparent sourcing practices."
+    },
+    {
+      "title": "Clean Handling",
+      "description": "Placeholder value: Maintain careful storage and hygienic packaging from intake to dispatch."
+    },
+    {
+      "title": "Responsive Support",
+      "description": "Placeholder value: Assist household and trade customers directly by phone, WhatsApp, or enquiry form."
+    }
+  ],
+  "images": [
+    {
+      "src": "/images/company/company-showcase.webp",
+      "alt": "Sunlit natural product sorting and preparation table with woven baskets and fresh botanicals",
+      "caption": "Placeholder company image — replace with verified facility or team photographs in Pages CMS."
+    }
+  ]
+}

@@ -1,0 +1,167 @@
+import { Link } from 'react-router-dom';
+import { Phone, WhatsappLogo, Envelope, MapPin } from '@phosphor-icons/react';
+import {
+  getCompanyInfo,
+  getContactInfo,
+  getVideoSettings,
+} from '../../services/contentService';
+import { formatTelHref, formatWhatsAppHref } from '../../utils/whatsapp';
+
+export default function Footer() {
+  const company = getCompanyInfo();
+  const contact = getContactInfo();
+  const videos = getVideoSettings();
+
+  const footerLinks = [
+    { label: 'Home', to: '/' },
+    { label: 'Products', to: '/products' },
+    ...(videos.enabled ? [{ label: 'Videos', to: '/videos' }] : []),
+    { label: 'About Us', to: '/about' },
+    { label: 'Contact Us', to: '/contact' },
+  ];
+
+  const primaryTel = formatTelHref(contact.primaryPhone);
+  const officeTel = formatTelHref(contact.officePhone);
+  const careTel = formatTelHref(contact.customerCare);
+  const whatsappHref = contact.whatsappEnabled
+    ? formatWhatsAppHref(contact.whatsappNumber, contact.whatsappDefaultMessage)
+    : '';
+
+  return (
+    <footer className="border-t border-[#234B2C]/15 bg-[#234B2C] text-white">
+      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
+          <div className="md:col-span-5">
+            <Link to="/" className="inline-flex items-center gap-3">
+              <img
+                src="/logo/mp-organics-mark.svg"
+                alt=""
+                width="36"
+                height="36"
+                className="h-9 w-9 rounded-lg ring-1 ring-[#E8DFA5]/30"
+              />
+              <span className="font-display text-xl font-bold tracking-tight text-white">
+                {company.companyName}
+              </span>
+            </Link>
+            {company.tagline ? (
+              <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#E8DFA5]/90">
+                {company.tagline}
+              </p>
+            ) : null}
+            {contact.branchManager ? (
+              <p className="mt-3 text-sm text-white/85">
+                <span className="text-[#E8DFA5]">Branch Manager:</span> {contact.branchManager}
+              </p>
+            ) : null}
+          </div>
+
+          <div className="md:col-span-3">
+            <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-[#E8DFA5]">
+              Navigation
+            </h2>
+            <ul className="mt-4 space-y-2.5">
+              {footerLinks.map((link) => (
+                <li key={link.to}>
+                  <Link
+                    to={link.to}
+                    className="text-sm text-white/85 transition-colors hover:text-[#E8DFA5]"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="md:col-span-4">
+            <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-[#E8DFA5]">
+              Direct Contact
+            </h2>
+            <ul className="mt-4 space-y-3 text-sm text-white/90">
+              {contact.primaryPhone && primaryTel ? (
+                <li>
+                  <a
+                    href={primaryTel}
+                    className="inline-flex items-center gap-2.5 transition-colors hover:text-[#E8DFA5]"
+                  >
+                    <Phone size={18} className="shrink-0 text-[#E8DFA5]" aria-hidden="true" />
+                    <span>Primary: {contact.primaryPhone}</span>
+                  </a>
+                </li>
+              ) : null}
+
+              {contact.officePhone && officeTel ? (
+                <li>
+                  <a
+                    href={officeTel}
+                    className="inline-flex items-center gap-2.5 transition-colors hover:text-[#E8DFA5]"
+                  >
+                    <Phone size={18} className="shrink-0 text-[#E8DFA5]" aria-hidden="true" />
+                    <span>Office: {contact.officePhone}</span>
+                  </a>
+                </li>
+              ) : null}
+
+              {contact.customerCare && careTel ? (
+                <li>
+                  <a
+                    href={careTel}
+                    className="inline-flex items-center gap-2.5 transition-colors hover:text-[#E8DFA5]"
+                  >
+                    <Phone size={18} className="shrink-0 text-[#E8DFA5]" aria-hidden="true" />
+                    <span>Customer Care: {contact.customerCare}</span>
+                  </a>
+                </li>
+              ) : null}
+
+              {whatsappHref ? (
+                <li>
+                  <a
+                    href={whatsappHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2.5 transition-colors hover:text-[#E8DFA5]"
+                  >
+                    <WhatsappLogo
+                      size={18}
+                      className="shrink-0 text-[#E8DFA5]"
+                      aria-hidden="true"
+                    />
+                    <span>Chat on WhatsApp</span>
+                  </a>
+                </li>
+              ) : null}
+
+              {contact.email ? (
+                <li>
+                  <a
+                    href={`mailto:${contact.email}`}
+                    className="inline-flex items-center gap-2.5 transition-colors hover:text-[#E8DFA5]"
+                  >
+                    <Envelope size={18} className="shrink-0 text-[#E8DFA5]" aria-hidden="true" />
+                    <span>{contact.email}</span>
+                  </a>
+                </li>
+              ) : null}
+
+              {contact.address ? (
+                <li className="flex items-start gap-2.5 text-white/80">
+                  <MapPin size={18} className="mt-0.5 shrink-0 text-[#E8DFA5]" aria-hidden="true" />
+                  <span>{contact.address}</span>
+                </li>
+              ) : null}
+            </ul>
+          </div>
+        </div>
+
+        <div className="mt-12 flex flex-col gap-2 border-t border-white/15 pt-6 text-xs text-white/70 sm:flex-row sm:items-center sm:justify-between">
+          <p>
+            &copy; {new Date().getFullYear()} {company.companyName}. All rights reserved.
+          </p>
+          {contact.businessHours ? <p>{contact.businessHours}</p> : null}
+        </div>
+      </div>
+    </footer>
+  );
+}

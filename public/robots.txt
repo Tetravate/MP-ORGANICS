@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mporganics.example.com/sitemap.xml

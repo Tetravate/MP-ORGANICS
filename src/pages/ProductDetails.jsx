@@ -1,0 +1,136 @@
+import { useState } from 'react';
+import { Link, useParams } from 'react-router-dom';
+import { ArrowLeft, Leaf } from '@phosphor-icons/react';
+import SeoHead from '../components/common/SeoHead';
+import ProductEnquiry from '../components/products/ProductEnquiry';
+import { ErrorState } from '../components/common/StateMessage';
+import { getProductBySlug } from '../services/contentService';
+
+export default function ProductDetails() {
+  const { slug } = useParams();
+  const product = getProductBySlug(slug);
+  const [imgError, setImgError] = useState(false);
+
+  if (!product) {
+    return (
+      <>
+        <SeoHead
+          title="Product Not Found"
+          description="The requested product could not be found or is no longer available."
+        />
+        <section className="py-16 sm:py-24">
+          <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+            <ErrorState
+              title="Product Not Found"
+              description="This product may have been unpublished, removed, or the link may be incorrect."
+              actionLabel="Back to Products"
+              actionTo="/products"
+            />
+          </div>
+        </section>
+      </>
+    );
+  }
+
+  return (
+    <>
+      <SeoHead
+        title={product.name}
+        description={product.shortDescription || product.description}
+        image={product.image}
+      />
+
+      <section className="py-10 sm:py-16">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <nav aria-label="Breadcrumb" className="mb-8">
+            <Link
+              to="/products"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-[#234B2C] hover:underline"
+            >
+              <ArrowLeft size={16} weight="bold" aria-hidden="true" />
+              <span>Back to Products</span>
+            </Link>
+          </nav>
+
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+            <div className="lg:col-span-6">
+              <div className="overflow-hidden rounded-2xl border border-[#234B2C]/12 bg-white shadow-sm">
+                {product.image && !imgError ? (
+                  <img
+                    src={product.image}
+                    alt={product.imageAlt || product.name}
+                    width="1200"
+                    height="896"
+                    onError={() => setImgError(true)}
+                    className="aspect-[4/3] w-full object-cover"
+                  />
+                ) : (
+                  <div className="flex aspect-[4/3] w-full flex-col items-center justify-center gap-2 bg-[#E8DFA5]/30 text-[#234B2C]/60">
+                    <Leaf size={40} aria-hidden="true" />
+                    <span className="text-sm font-medium">Product Image</span>
+                  </div>
+                )}
+              </div>
+            </div>
+
+            <div className="flex flex-col gap-6 lg:col-span-6">
+              <div>
+                {product.category ? (
+                  <span className="inline-flex items-center rounded-full bg-[#E8DFA5]/65 px-3.5 py-1 text-xs font-semibold text-[#234B2C]">
+                    {product.category}
+                  </span>
+                ) : null}
+
+                <h1 className="mt-3 font-display text-3xl font-bold tracking-tight text-[#234B2C] sm:text-4xl">
+                  {product.name}
+                </h1>
+
+                {product.shortDescription ? (
+                  <p className="mt-3 text-base font-medium leading-relaxed text-[#252A24]/90 sm:text-lg">
+                    {product.shortDescription}
+                  </p>
+                ) : null}
+              </div>
+
+              {product.description ? (
+                <div className="border-t border-[#234B2C]/10 pt-5">
+                  <h2 className="text-sm font-semibold uppercase tracking-wider text-[#234B2C]/75">
+                    Product Overview
+                  </h2>
+                  <p className="mt-2 whitespace-pre-line text-base leading-relaxed text-[#252A24]/85">
+                    {product.description}
+                  </p>
+                </div>
+              ) : null}
+
+              {Array.isArray(product.additionalInfo) && product.additionalInfo.length > 0 ? (
+                <div className="border-t border-[#234B2C]/10 pt-5">
+                  <h2 className="text-sm font-semibold uppercase tracking-wider text-[#234B2C]/75">
+                    Additional Information
+                  </h2>
+                  <dl className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    {product.additionalInfo.map((info, index) => (
+                      <div
+                        key={`${info.label}-${index}`}
+                        className="rounded-xl border border-[#234B2C]/12 bg-white px-4 py-3"
+                      >
+                        <dt className="text-xs font-semibold uppercase tracking-wide text-[#78933C]">
+                          {info.label}
+                        </dt>
+                        <dd className="mt-1 text-sm font-medium text-[#252A24]">
+                          {info.value}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                </div>
+              ) : null}
+
+              <ProductEnquiry productName={product.name} />
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}

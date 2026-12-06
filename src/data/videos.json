@@ -1,0 +1,7 @@
+{
+  "enabled": true,
+  "playlistId": "ADD_YOUTUBE_PLAYLIST_ID",
+  "heading": "Our Videos",
+  "description": "Explore videos from MP ORGANICS.",
+  "maxVideos": 3
+}

@@ -1,0 +1,247 @@
+import { useEffect, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
+import { CheckCircle, PaperPlaneTilt, WarningCircle } from '@phosphor-icons/react';
+import Button from '../common/Button';
+import FormField from '../common/FormField';
+import { validateEnquiryForm } from '../../utils/validation';
+import { submitEnquiry } from '../../services/enquiryService';
+
+const INITIAL_VALUES = {
+  name: '',
+  phone: '',
+  email: '',
+  subject: '',
+  message: '',
+};
+
+export default function ContactForm() {
+  const [searchParams] = useSearchParams();
+  const productParam = searchParams.get('product') || '';
+  const subjectParam = searchParams.get('subject') || '';
+
+  const [values, setValues] = useState(() => ({
+    ...INITIAL_VALUES,
+    subject: subjectParam || (productParam ? `Product Enquiry: ${productParam}` : ''),
+    message: productParam
+      ? `Hello MP Organics, I would like to enquire about ${productParam}.`
+      : '',
+  }));
+
+  const [errors, setErrors] = useState({});
+  const [status, setStatus] = useState('idle'); // 'idle' | 'submitting' | 'success' | 'error'
+  const [feedbackMessage, setFeedbackMessage] = useState('');
+
+  useEffect(() => {
+    if (!productParam && !subjectParam) return;
+    setValues((prev) => ({
+      ...prev,
+      subject: prev.subject || subjectParam || `Product Enquiry: ${productParam}`,
+      message:
+        prev.message ||
+        (productParam ? `Hello MP Organics, I would like to enquire about ${productParam}.` : ''),
+    }));
+  }, [productParam, subjectParam]);
+
+  function handleChange(event) {
+    const { name, value } = event.target;
+    setValues((prev) => ({ ...prev, [name]: value }));
+    if (errors[name]) {
+      setErrors((prev) => {
+        const next = { ...prev };
+        delete next[name];
+        return next;
+      });
+    }
+    if (status === 'error') {
+      setStatus('idle');
+      setFeedbackMessage('');
+    }
+  }
+
+  function handleBlur(event) {
+    const { name } = event.target;
+    const { errors: validationErrors } = validateEnquiryForm(values);
+    if (validationErrors[name]) {
+      setErrors((prev) => ({ ...prev, [name]: validationErrors[name] }));
+    }
+  }
+
+  async function handleSubmit(event) {
+    event.preventDefault();
+    if (status === 'submitting') return;
+
+    const { isValid, errors: validationErrors } = validateEnquiryForm(values);
+    if (!isValid) {
+      setErrors(validationErrors);
+      setStatus('error');
+      setFeedbackMessage('Please review the highlighted fields below before submitting.');
+      return;
+    }
+
+    setErrors({});
+    setStatus('submitting');
+    setFeedbackMessage('');
+
+    try {
+      const result = await submitEnquiry(values);
+      setStatus('success');
+      setFeedbackMessage(result.message);
+      setValues(INITIAL_VALUES);
+    } catch (error) {
+      setStatus('error');
+      setFeedbackMessage(
+        error instanceof Error
+          ? error.message
+          : 'Unable to submit your enquiry right now. Please try again.'
+      );
+    }
+  }
+
+  function handleResetSuccess() {
+    setStatus('idle');
+    setFeedbackMessage('');
+    setErrors({});
+  }
+
+  if (status === 'success') {
+    return (
+      <div
+        className="rounded-2xl border border-[#234B2C]/20 bg-white p-8 text-center shadow-sm"
+        role="status"
+        aria-live="polite"
+      >
+        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#E8DFA5]/60 text-[#234B2C]">
+          <CheckCircle size={28} weight="fill" aria-hidden="true" />
+        </div>
+        <h2 className="mt-4 font-display text-2xl font-semibold text-[#234B2C]">
+          Enquiry Sent
+        </h2>
+        <p className="mx-auto mt-2 max-w-md text-base leading-relaxed text-[#252A24]/80">
+          {feedbackMessage}
+        </p>
+        <div className="mt-6">
+          <Button onClick={handleResetSuccess} variant="secondary" size="md">
+            Send Another Enquiry
+          </Button>
+        </div>
+      </div>
+    );
+  }
+
+  const isSubmitting = status === 'submitting';
+
+  return (
+    <form
+      id="enquiry-form"
+      onSubmit={handleSubmit}
+      noValidate
+      className="rounded-2xl border border-[#234B2C]/15 bg-white p-6 shadow-sm sm:p-8"
+    >
+      <h2 className="font-display text-2xl font-semibold text-[#234B2C]">
+        Send an Enquiry
+      </h2>
+      <p className="mt-1.5 text-sm leading-relaxed text-[#252A24]/75">
+        Fill out the form below and our team will get back to you.
+      </p>
+
+      {status === 'error' && feedbackMessage ? (
+        <div
+          role="alert"
+          className="mt-5 flex items-start gap-3 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800"
+        >
+          <WarningCircle size={20} className="mt-0.5 shrink-0" aria-hidden="true" />
+          <span>{feedbackMessage}</span>
+        </div>
+      ) : null}
+
+      <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2">
+        <FormField
+          id="enquiry-name"
+          name="name"
+          label="Full Name"
+          value={values.name}
+          onChange={handleChange}
+          onBlur={handleBlur}
+          placeholder="Your full name"
+          required
+          disabled={isSubmitting}
+          autoComplete="name"
+          error={errors.name}
+        />
+
+        <FormField
+          id="enquiry-phone"
+          name="phone"
+          type="tel"
+          label="Phone Number"
+          value={values.phone}
+          onChange={handleChange}
+          onBlur={handleBlur}
+          placeholder="+91 98765 43210"
+          required
+          disabled={isSubmitting}
+          autoComplete="tel"
+          error={errors.phone}
+        />
+      </div>
+
+      <div className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2">
+        <FormField
+          id="enquiry-email"
+          name="email"
+          type="email"
+          label="Email Address"
+          value={values.email}
+          onChange={handleChange}
+          onBlur={handleBlur}
+          placeholder="you@example.com"
+          required={false}
+          disabled={isSubmitting}
+          autoComplete="email"
+          error={errors.email}
+        />
+
+        <FormField
+          id="enquiry-subject"
+          name="subject"
+          label="Subject"
+          value={values.subject}
+          onChange={handleChange}
+          onBlur={handleBlur}
+          placeholder="Product enquiry or bulk order"
+          required
+          disabled={isSubmitting}
+          error={errors.subject}
+        />
+      </div>
+
+      <div className="mt-5">
+        <FormField
+          id="enquiry-message"
+          name="message"
+          label="Message"
+          multiline
+          rows={5}
+          value={values.message}
+          onChange={handleChange}
+          onBlur={handleBlur}
+          placeholder="Share the product name, quantity, or questions you have..."
+          required
+          disabled={isSubmitting}
+          error={errors.message}
+        />
+      </div>
+
+      <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <p className="text-xs text-[#252A24]/65">
+          Fields marked with * are required.
+        </p>
+
+        <Button type="submit" variant="primary" size="lg" disabled={isSubmitting}>
+          <PaperPlaneTilt size={18} weight="bold" aria-hidden="true" />
+          <span>{isSubmitting ? 'Sending Enquiry...' : 'Submit Enquiry'}</span>
+        </Button>
+      </div>
+    </form>
+  );
+}
