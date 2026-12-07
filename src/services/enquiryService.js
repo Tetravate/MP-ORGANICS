@@ -13,7 +13,7 @@ import siteConfig from '../config/siteConfig';
  * @returns {Promise<{ message: string }>}
  */
 export async function submitEnquiry(formData) {
-  const { endpoint, accessKey } = siteConfig.enquiry;
+  const { endpoint, accessKey, timeoutMs = 15000 } = siteConfig.enquiry;
 
   if (!endpoint) {
     throw new Error(
@@ -33,6 +33,9 @@ export async function submitEnquiry(formData) {
     payload.access_key = accessKey;
   }
 
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
+
   let response;
   try {
     response = await fetch(endpoint, {
@@ -42,11 +45,19 @@ export async function submitEnquiry(formData) {
         Accept: 'application/json',
       },
       body: JSON.stringify(payload),
+      signal: controller.signal,
     });
-  } catch {
+  } catch (error) {
+    if (error && error.name === 'AbortError') {
+      throw new Error(
+        'The enquiry request timed out. Please check your connection and try again, or contact us via phone or WhatsApp.'
+      );
+    }
     throw new Error(
       'Unable to reach the enquiry service. Please check your connection or contact us via phone or WhatsApp.'
     );
+  } finally {
+    clearTimeout(timeoutId);
   }
 
   let responseBody = null;

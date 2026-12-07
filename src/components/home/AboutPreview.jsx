@@ -1,7 +1,10 @@
+import { useState } from 'react';
 import { ArrowRight } from '@phosphor-icons/react';
 import Button from '../common/Button';
 
 export default function AboutPreview({ introSection }) {
+  const [imgError, setImgError] = useState(false);
+
   if (!introSection) return null;
 
   return (
@@ -10,13 +13,14 @@ export default function AboutPreview({ introSection }) {
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
           <div className="lg:col-span-5">
             <div className="overflow-hidden rounded-2xl border border-[#234B2C]/12 bg-white shadow-sm">
-              {introSection.image ? (
+              {introSection.image && !imgError ? (
                 <img
                   src={introSection.image}
                   alt={introSection.imageAlt || introSection.heading}
                   loading="lazy"
                   width="1200"
                   height="896"
+                  onError={() => setImgError(true)}
                   className="aspect-[4/3] w-full object-cover"
                 />
               ) : (

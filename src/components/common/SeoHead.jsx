@@ -13,6 +13,17 @@ function setMetaTag(attribute, key, content) {
   element.setAttribute('content', content);
 }
 
+function setCanonicalLink(url) {
+  if (!url) return;
+  let link = document.querySelector('link[rel="canonical"]');
+  if (!link) {
+    link = document.createElement('link');
+    link.setAttribute('rel', 'canonical');
+    document.head.appendChild(link);
+  }
+  link.setAttribute('href', url);
+}
+
 export default function SeoHead({ title, description, image }) {
   const { pathname } = useLocation();
 
@@ -30,7 +41,9 @@ export default function SeoHead({ title, description, image }) {
     }
 
     if (siteConfig.siteUrl) {
-      setMetaTag('property', 'og:url', `${siteConfig.siteUrl}${pathname}`);
+      const canonicalUrl = `${siteConfig.siteUrl}${pathname}`;
+      setMetaTag('property', 'og:url', canonicalUrl);
+      setCanonicalLink(canonicalUrl);
     }
   }, [title, description, image, pathname]);
 

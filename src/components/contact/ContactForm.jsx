@@ -27,6 +27,7 @@ export default function ContactForm() {
       : '',
   }));
 
+  const [honeypot, setHoneypot] = useState('');
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState('idle'); // 'idle' | 'submitting' | 'success' | 'error'
   const [feedbackMessage, setFeedbackMessage] = useState('');
@@ -69,6 +70,12 @@ export default function ContactForm() {
   async function handleSubmit(event) {
     event.preventDefault();
     if (status === 'submitting') return;
+
+    if (honeypot.trim()) {
+      setStatus('success');
+      setFeedbackMessage('Thank you. Your enquiry has been received.');
+      return;
+    }
 
     const { isValid, errors: validationErrors } = validateEnquiryForm(values);
     if (!isValid) {
@@ -153,6 +160,19 @@ export default function ContactForm() {
           <span>{feedbackMessage}</span>
         </div>
       ) : null}
+
+      <div className="sr-only" aria-hidden="true">
+        <label htmlFor="enquiry-website">Website</label>
+        <input
+          id="enquiry-website"
+          name="website"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          value={honeypot}
+          onChange={(event) => setHoneypot(event.target.value)}
+        />
+      </div>
 
       <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2">
         <FormField

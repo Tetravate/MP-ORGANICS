@@ -1,8 +1,8 @@
-import rawCompany from '../data/company.json';
-import rawHomepage from '../data/homepage.json';
-import rawContact from '../data/contact.json';
-import rawVideos from '../data/videos.json';
-import siteConfig from '../config/siteConfig';
+import rawCompany from '../data/company.json' with { type: 'json' };
+import rawHomepage from '../data/homepage.json' with { type: 'json' };
+import rawContact from '../data/contact.json' with { type: 'json' };
+import rawVideos from '../data/videos.json' with { type: 'json' };
+import siteConfig from '../config/siteConfig.js';
 
 export {
   getAllPublishedProducts,
@@ -10,7 +10,7 @@ export {
   getProductCategories,
   getProductsByCategory,
   getProductBySlug,
-} from './productService';
+} from './productService.js';
 
 const MAX_VIDEOS_LIMIT = siteConfig.videos.maxDisplayed;
 const PLACEHOLDER_PLAYLIST_ID = siteConfig.videos.placeholderPlaylistId;

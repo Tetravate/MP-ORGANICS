@@ -1,7 +1,39 @@
+import { useState } from 'react';
+import { Leaf } from '@phosphor-icons/react';
 import SeoHead from '../components/common/SeoHead';
 import SectionHeading from '../components/common/SectionHeading';
 import ContactCTA from '../components/home/ContactCTA';
 import { getCompanyInfo, getHomepageContent } from '../services/contentService';
+
+function CompanyFigure({ img }) {
+  const [imgError, setImgError] = useState(false);
+
+  return (
+    <figure className="overflow-hidden rounded-2xl border border-[#234B2C]/12 bg-white shadow-sm">
+      {!imgError ? (
+        <img
+          src={img.src}
+          alt={img.alt}
+          loading="lazy"
+          width="1200"
+          height="896"
+          onError={() => setImgError(true)}
+          className="aspect-[4/3] w-full object-cover"
+        />
+      ) : (
+        <div className="flex aspect-[4/3] w-full flex-col items-center justify-center gap-2 bg-[#E8DFA5]/30 text-[#234B2C]/60">
+          <Leaf size={36} aria-hidden="true" />
+          <span className="text-sm font-medium">Company Image</span>
+        </div>
+      )}
+      {img.caption ? (
+        <figcaption className="border-t border-[#234B2C]/10 px-5 py-3 text-xs text-[#252A24]/75">
+          {img.caption}
+        </figcaption>
+      ) : null}
+    </figure>
+  );
+}
 
 export default function About() {
   const company = getCompanyInfo();
@@ -63,24 +95,7 @@ export default function About() {
                   }
                 >
                   {company.images.map((img, index) => (
-                    <figure
-                      key={`${img.src}-${index}`}
-                      className="overflow-hidden rounded-2xl border border-[#234B2C]/12 bg-white shadow-sm"
-                    >
-                      <img
-                        src={img.src}
-                        alt={img.alt}
-                        loading="lazy"
-                        width="1200"
-                        height="896"
-                        className="aspect-[4/3] w-full object-cover"
-                      />
-                      {img.caption ? (
-                        <figcaption className="border-t border-[#234B2C]/10 px-5 py-3 text-xs text-[#252A24]/75">
-                          {img.caption}
-                        </figcaption>
-                      ) : null}
-                    </figure>
+                    <CompanyFigure key={`${img.src}-${index}`} img={img} />
                   ))}
                 </div>
               ) : null}

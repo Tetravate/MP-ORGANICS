@@ -1,7 +1,10 @@
+import { useState } from 'react';
 import { ArrowRight } from '@phosphor-icons/react';
 import Button from '../common/Button';
 
 export default function Hero({ hero }) {
+  const [imgError, setImgError] = useState(false);
+
   if (!hero) return null;
 
   return (
@@ -43,7 +46,7 @@ export default function Hero({ hero }) {
 
           <div className="lg:col-span-6">
             <div className="overflow-hidden rounded-2xl border border-[#234B2C]/12 bg-[#E8DFA5]/30 shadow-sm">
-              {hero.image ? (
+              {hero.image && !imgError ? (
                 <img
                   src={hero.image}
                   alt={hero.imageAlt || hero.heading}
@@ -51,6 +54,7 @@ export default function Hero({ hero }) {
                   height="768"
                   loading="eager"
                   fetchPriority="high"
+                  onError={() => setImgError(true)}
                   className="aspect-[16/10] w-full object-cover"
                 />
               ) : (

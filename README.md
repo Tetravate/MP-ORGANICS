@@ -31,6 +31,7 @@ Clients can add, edit, reorder, feature, publish/unpublish, or delete products a
 ```text
 mp-organics/
 ├── public/
+│   ├── _headers                    # Cloudflare Pages caching & security headers
 │   ├── _redirects                  # Cloudflare Pages SPA fallback (/* /index.html 200)
 │   ├── images/
 │   │   ├── products/               # Product photographs (WebP/JPG/PNG)
@@ -43,7 +44,7 @@ mp-organics/
 ├── src/
 │   ├── components/
 │   │   ├── AGENTS.md               # Scoped UI component rules
-│   │   ├── common/                 # Button, Navbar, Footer, FormField, Loading, StateMessage, SeoHead
+│   │   ├── common/                 # Button, Navbar, Footer, FormField, Loading, StateMessage, SeoHead, ErrorBoundary
 │   │   ├── home/                   # Hero, FeaturedProducts, AboutPreview, WhyChooseUs, ContactCTA
 │   │   ├── products/               # ProductCard, ProductGrid, ProductEnquiry
 │   │   ├── contact/                # ContactForm, ContactInformation
@@ -70,10 +71,13 @@ mp-organics/
 │   │   └── global.css              # Tailwind v4 theme tokens and base styles
 │   ├── utils/
 │   │   ├── slugify.js              # URL slug normalization
+│   │   ├── url.js                  # Safe URL sanitization
 │   │   ├── validation.js           # Contact form validation
 │   │   └── whatsapp.js             # tel: and wa.me link builders
 │   ├── App.jsx
 │   └── main.jsx
+├── .github/workflows/ci.yml        # Automated test & production build workflow
+├── tests/core.test.js              # Automated unit & CMS data integrity tests
 ├── .env.example                    # Example environment variables
 ├── .pages.yml                      # Pages CMS schema configuration
 ├── AGENTS.md                       # Permanent AI coding agent rules
@@ -111,7 +115,15 @@ npm install
 
 ---
 
-## 6. Build for Production
+## 6. Test & Build for Production
+
+Run the automated test suite:
+
+```bash
+npm test
+```
+
+Build for production:
 
 ```bash
 npm run build

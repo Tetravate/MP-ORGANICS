@@ -9,6 +9,7 @@ import {
 } from '@phosphor-icons/react';
 import Button from '../common/Button';
 import { formatTelHref, formatWhatsAppHref } from '../../utils/whatsapp';
+import { sanitizeUrl } from '../../utils/url';
 
 export default function ContactInformation({ contact }) {
   if (!contact) return null;
@@ -19,6 +20,7 @@ export default function ContactInformation({ contact }) {
   const whatsappHref = contact.whatsappEnabled
     ? formatWhatsAppHref(contact.whatsappNumber, contact.whatsappDefaultMessage)
     : '';
+  const mapsHref = sanitizeUrl(contact.googleMapsUrl);
 
   return (
     <div className="flex flex-col gap-6 rounded-2xl border border-[#234B2C]/15 bg-[#E8DFA5]/25 p-6 sm:p-8">
@@ -139,7 +141,7 @@ export default function ContactInformation({ contact }) {
         ) : null}
       </div>
 
-      {whatsappHref || contact.googleMapsUrl ? (
+      {whatsappHref || mapsHref ? (
         <div className="mt-2 flex flex-col gap-3 border-t border-[#234B2C]/15 pt-5">
           {whatsappHref ? (
             <Button href={whatsappHref} external variant="primary" size="md" className="w-full">
@@ -148,9 +150,9 @@ export default function ContactInformation({ contact }) {
             </Button>
           ) : null}
 
-          {contact.googleMapsUrl ? (
+          {mapsHref ? (
             <Button
-              href={contact.googleMapsUrl}
+              href={mapsHref}
               external
               variant="secondary"
               size="md"

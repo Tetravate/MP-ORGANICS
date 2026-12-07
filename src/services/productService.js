@@ -1,6 +1,6 @@
-import rawProducts from '../data/products.json';
-import siteConfig from '../config/siteConfig';
-import { slugify } from '../utils/slugify';
+import rawProducts from '../data/products.json' with { type: 'json' };
+import siteConfig from '../config/siteConfig.js';
+import { slugify } from '../utils/slugify.js';
 
 function asString(value, fallback = '') {
   return typeof value === 'string' ? value.trim() : fallback;
