@@ -8,17 +8,18 @@ export default function Hero({ hero }) {
   if (!hero) return null;
 
   return (
-    <section className="border-b border-[#234B2C]/10 bg-[#FAF8F0]">
+    <section className="border-b border-[#224229]/12 bg-[#F8F4E3]">
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8 lg:py-16">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-6">
             {hero.eyebrow ? (
-              <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#78933C]">
-                {hero.eyebrow}
+              <p className="mb-3 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#224229]">
+                <span className="h-2 w-2 rounded-full bg-[#FF6F61]" aria-hidden="true" />
+                <span>{hero.eyebrow}</span>
               </p>
             ) : null}
 
-            <h1 className="font-display text-4xl font-bold tracking-tight text-[#234B2C] sm:text-5xl lg:text-[3.25rem] lg:leading-[1.08]">
+            <h1 className="font-display text-4xl font-bold tracking-tight text-[#224229] sm:text-5xl lg:text-[3.25rem] lg:leading-[1.08]">
               {hero.heading}
             </h1>
 
@@ -45,7 +46,7 @@ export default function Hero({ hero }) {
           </div>
 
           <div className="lg:col-span-6">
-            <div className="overflow-hidden rounded-2xl border border-[#234B2C]/12 bg-[#E8DFA5]/30 shadow-sm">
+            <div className="overflow-hidden rounded-2xl border border-[#224229]/12 bg-white shadow-sm">
               {hero.image && !imgError ? (
                 <img
                   src={hero.image}
@@ -58,7 +59,7 @@ export default function Hero({ hero }) {
                   className="aspect-[16/10] w-full object-cover"
                 />
               ) : (
-                <div className="aspect-[16/10] w-full bg-[#E8DFA5]/40" />
+                <div className="aspect-[16/10] w-full bg-[#F8F4E3]" />
               )}
             </div>
           </div>

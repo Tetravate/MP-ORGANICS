@@ -76,7 +76,8 @@ mp-organics/
 │   │   └── whatsapp.js             # tel: and wa.me link builders
 │   ├── App.jsx
 │   └── main.jsx
-├── .github/workflows/ci.yml        # Automated test & production build workflow
+├── .github/workflows/ci.yml        # Automated validation, test & build workflow
+├── scripts/validate-data.mjs       # Build-time JSON & image path validator
 ├── tests/core.test.js              # Automated unit & CMS data integrity tests
 ├── .env.example                    # Example environment variables
 ├── .pages.yml                      # Pages CMS schema configuration
@@ -115,7 +116,13 @@ npm install
 
 ---
 
-## 6. Test & Build for Production
+## 6. Validate, Test & Build for Production
+
+Validate all CMS JSON files, unique slugs, and image paths:
+
+```bash
+npm run validate
+```
 
 Run the automated test suite:
 
@@ -123,7 +130,7 @@ Run the automated test suite:
 npm test
 ```
 
-Build for production:
+Build for production (automatically runs `npm run validate` first via `prebuild`):
 
 ```bash
 npm run build
@@ -247,7 +254,32 @@ Set these in `.env` for local testing and in **Cloudflare Pages > Settings > Env
 
 ---
 
-## 15. Common Troubleshooting
+## 15. Security, Monitoring & Content Recovery
+
+### Security & Access Protection
+- **HTTP Security Headers:** Configured in `public/_headers` (HSTS, Content-Security-Policy, `X-Content-Type-Options: nosniff`, `X-Frame-Options: SAMEORIGIN`, `Referrer-Policy`, `Permissions-Policy`).
+- **Account Security:** Enable Multi-Factor Authentication (MFA) on GitHub, Cloudflare, and Pages CMS accounts. Restrict GitHub repository write access and enable branch protection on `main`.
+- **Enquiry Form:** Uses honeypot spam protection (`ContactForm.jsx`), input length bounds (`validation.js`), and a 15s `AbortController` timeout (`enquiryService.js`). Configure additional spam/rate-limiting rules in your form provider (Formspree / Web3Forms).
+
+### Monitoring & Rollback
+- **Deployment Failures:** Check **Cloudflare Pages > Deployments > View build log** and `.github/workflows/ci.yml` runs on GitHub.
+- **Rolling Back a Faulty Deployment:** In **Cloudflare Pages > Deployments**, click the three-dot menu on the last healthy deployment and select **Rollback to this deployment** (or revert the commit in Git).
+- **Enquiry Form Failures:** Verify `VITE_ENQUIRY_ENDPOINT` (and `VITE_ENQUIRY_ACCESS_KEY` if required) in Cloudflare Pages environment variables, and check your form provider's dashboard logs.
+- **Dependency Vulnerabilities:** Run `npm audit` periodically and review updates carefully before upgrading.
+
+### Restoring Content & Deleted Images from Git History
+1. Find the commit before the accidental change:
+   ```bash
+   git log --oneline -n 10 -- src/data/ public/images/
+   ```
+2. Restore a specific JSON file or deleted image from that commit:
+   ```bash
+   git checkout <commit-hash> -- src/data/products.json
+   git checkout <commit-hash> -- public/images/products/<filename>.webp
+   ```
+3. Run `npm run validate && npm test && npm run build` before committing the restore.
+
+## 16. Common Troubleshooting
 
 - **New product not showing on the website:**
   - Check that `published` is set to `true` in Pages CMS / `src/data/products.json`.

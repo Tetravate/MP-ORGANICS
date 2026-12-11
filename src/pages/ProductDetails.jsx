@@ -51,7 +51,7 @@ export default function ProductDetails() {
           <nav aria-label="Breadcrumb" className="mb-8">
             <Link
               to="/products"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-[#234B2C] hover:underline"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-[#224229] transition-colors hover:text-[#FF6F61]"
             >
               <ArrowLeft size={16} weight="bold" aria-hidden="true" />
               <span>Back to Products</span>
@@ -60,7 +60,7 @@ export default function ProductDetails() {
 
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-6">
-              <div className="overflow-hidden rounded-2xl border border-[#234B2C]/12 bg-white shadow-sm">
+              <div className="overflow-hidden rounded-2xl border border-[#224229]/12 bg-white shadow-sm">
                 {selectedImage && !imgError ? (
                   <img
                     src={selectedImage}
@@ -71,8 +71,8 @@ export default function ProductDetails() {
                     className="aspect-[4/3] w-full object-cover"
                   />
                 ) : (
-                  <div className="flex aspect-[4/3] w-full flex-col items-center justify-center gap-2 bg-[#E8DFA5]/30 text-[#234B2C]/60">
-                    <Leaf size={40} aria-hidden="true" />
+                  <div className="flex aspect-[4/3] w-full flex-col items-center justify-center gap-2 bg-[#F8F4E3] text-[#224229]/60">
+                    <Leaf size={40} className="text-[#FF6F61]" aria-hidden="true" />
                     <span className="text-sm font-medium">Product Image</span>
                   </div>
                 )}
@@ -94,8 +94,8 @@ export default function ProductDetails() {
                         aria-pressed={isActive}
                         className={`overflow-hidden rounded-xl border bg-white transition-all cursor-pointer ${
                           isActive
-                            ? 'border-[#234B2C] ring-2 ring-[#234B2C]/25'
-                            : 'border-[#234B2C]/15 hover:border-[#234B2C]/40'
+                            ? 'border-[#224229] ring-2 ring-[#224229]/25'
+                            : 'border-[#224229]/15 hover:border-[#FF6F61]/60'
                         }`}
                       >
                         <img
@@ -116,12 +116,13 @@ export default function ProductDetails() {
             <div className="flex flex-col gap-6 lg:col-span-6">
               <div>
                 {product.category ? (
-                  <span className="inline-flex items-center rounded-full bg-[#E8DFA5]/65 px-3.5 py-1 text-xs font-semibold text-[#234B2C]">
-                    {product.category}
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#224229]/15 bg-white px-3.5 py-1 text-xs font-semibold text-[#224229]">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#FF6F61]" aria-hidden="true" />
+                    <span>{product.category}</span>
                   </span>
                 ) : null}
 
-                <h1 className="mt-3 font-display text-3xl font-bold tracking-tight text-[#234B2C] sm:text-4xl">
+                <h1 className="mt-3 font-display text-3xl font-bold tracking-tight text-[#224229] sm:text-4xl">
                   {product.name}
                 </h1>
 
@@ -133,8 +134,8 @@ export default function ProductDetails() {
               </div>
 
               {product.description ? (
-                <div className="border-t border-[#234B2C]/10 pt-5">
-                  <h2 className="text-sm font-semibold uppercase tracking-wider text-[#234B2C]/75">
+                <div className="border-t border-[#224229]/12 pt-5">
+                  <h2 className="text-sm font-semibold uppercase tracking-wider text-[#224229]/75">
                     Product Overview
                   </h2>
                   <p className="mt-2 whitespace-pre-line text-base leading-relaxed text-[#252A24]/85">
@@ -144,17 +145,17 @@ export default function ProductDetails() {
               ) : null}
 
               {Array.isArray(product.additionalInfo) && product.additionalInfo.length > 0 ? (
-                <div className="border-t border-[#234B2C]/10 pt-5">
-                  <h2 className="text-sm font-semibold uppercase tracking-wider text-[#234B2C]/75">
+                <div className="border-t border-[#224229]/12 pt-5">
+                  <h2 className="text-sm font-semibold uppercase tracking-wider text-[#224229]/75">
                     Additional Information
                   </h2>
                   <dl className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
                     {product.additionalInfo.map((info, index) => (
                       <div
                         key={`${info.label}-${index}`}
-                        className="rounded-xl border border-[#234B2C]/12 bg-white px-4 py-3"
+                        className="rounded-xl border border-[#224229]/12 bg-white px-4 py-3"
                       >
-                        <dt className="text-xs font-semibold uppercase tracking-wide text-[#78933C]">
+                        <dt className="text-xs font-semibold uppercase tracking-wide text-[#224229]">
                           {info.label}
                         </dt>
                         <dd className="mt-1 text-sm font-medium text-[#252A24]">

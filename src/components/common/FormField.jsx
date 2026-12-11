@@ -14,6 +14,7 @@ export default function FormField({
   rows = 4,
   disabled = false,
   autoComplete,
+  maxLength,
 }) {
   const errorId = `${id}-error`;
   const helperId = `${id}-helper`;
@@ -24,15 +25,15 @@ export default function FormField({
   const sharedInputClasses = `w-full rounded-xl border bg-white px-4 py-3 text-base text-[#252A24] placeholder:text-[#252A24]/50 transition-colors focus:outline-none focus:ring-2 ${
     error
       ? 'border-red-700 focus:border-red-700 focus:ring-red-700/20'
-      : 'border-[#234B2C]/25 focus:border-[#234B2C] focus:ring-[#234B2C]/20'
-  } disabled:bg-[#FAF8F0] disabled:opacity-70`;
+      : 'border-[#224229]/25 focus:border-[#224229] focus:ring-[#224229]/20'
+  } disabled:bg-[#F8F4E3] disabled:opacity-70`;
 
   return (
     <div className="flex flex-col gap-1.5">
       <label htmlFor={id} className="text-sm font-semibold text-[#252A24]">
         {label}
         {required ? (
-          <span className="ml-1 text-[#234B2C]" aria-hidden="true">
+          <span className="ml-1 text-[#FF6F61]" aria-hidden="true">
             *
           </span>
         ) : (
@@ -51,6 +52,7 @@ export default function FormField({
           placeholder={placeholder}
           required={required}
           disabled={disabled}
+          maxLength={maxLength}
           aria-invalid={Boolean(error)}
           aria-describedby={describedBy || undefined}
           className={`${sharedInputClasses} resize-y min-h-[120px]`}
@@ -67,6 +69,7 @@ export default function FormField({
           required={required}
           disabled={disabled}
           autoComplete={autoComplete}
+          maxLength={maxLength}
           aria-invalid={Boolean(error)}
           aria-describedby={describedBy || undefined}
           className={sharedInputClasses}

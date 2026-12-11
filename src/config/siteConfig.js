@@ -24,10 +24,9 @@ const siteConfig = {
     placeholderPlaylistId: 'ADD_YOUTUBE_PLAYLIST_ID',
   },
   palette: {
-    forestGreen: '#234B2C',
-    leafGreen: '#78933C',
-    naturalBeige: '#E8DFA5',
-    cream: '#FAF8F0',
+    cream: '#F8F4E3',
+    forestGreen: '#224229',
+    coral: '#FF6F61',
     white: '#FFFFFF',
     darkText: '#252A24',
   },

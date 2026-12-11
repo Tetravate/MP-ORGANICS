@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -17,7 +18,13 @@ import {
   getHomepageContent,
   getVideoSettings,
 } from '../src/services/contentService.js';
-import { validateEnquiryForm } from '../src/utils/validation.js';
+import { submitEnquiry } from '../src/services/enquiryService.js';
+import siteConfig from '../src/config/siteConfig.js';
+import {
+  ENQUIRY_LIMITS,
+  sanitizeTextInput,
+  validateEnquiryForm,
+} from '../src/utils/validation.js';
 import {
   buildProductWhatsAppMessage,
   formatTelHref,
@@ -25,6 +32,7 @@ import {
 } from '../src/utils/whatsapp.js';
 import { slugify } from '../src/utils/slugify.js';
 import { sanitizeUrl } from '../src/utils/url.js';
+import { validateContentData } from '../scripts/validate-data.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
@@ -64,31 +72,33 @@ test('productService featured, category, and slug lookups work and hide unpublis
   assert.equal(getProductBySlug('non-existent-slug-xyz'), null);
 });
 
-test('all published product images and company/banner images exist in public/', () => {
-  const published = getAllPublishedProducts();
-  for (const product of published) {
-    if (product.image) {
-      const imgPath = path.join(rootDir, 'public', product.image.replace(/^\//, ''));
-      assert.ok(fs.existsSync(imgPath), `Missing product image: ${product.image}`);
-    }
-  }
+test('validateContentData passes on repository content and catches malformed JSON / duplicate slugs', () => {
+  const repoErrors = validateContentData(rootDir);
+  assert.deepEqual(repoErrors, []);
 
-  const company = getCompanyInfo();
-  for (const img of company.images) {
-    const imgPath = path.join(rootDir, 'public', img.src.replace(/^\//, ''));
-    assert.ok(fs.existsSync(imgPath), `Missing company image: ${img.src}`);
-  }
+  const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'mp-organics-test-'));
+  try {
+    fs.mkdirSync(path.join(tmpRoot, 'src', 'data'), { recursive: true });
+    fs.mkdirSync(path.join(tmpRoot, 'public'), { recursive: true });
+    fs.writeFileSync(path.join(tmpRoot, 'src', 'data', 'products.json'), '{bad json');
+    fs.writeFileSync(path.join(tmpRoot, 'src', 'data', 'company.json'), '{}');
+    fs.writeFileSync(path.join(tmpRoot, 'src', 'data', 'homepage.json'), '{}');
+    fs.writeFileSync(path.join(tmpRoot, 'src', 'data', 'contact.json'), '{}');
+    fs.writeFileSync(path.join(tmpRoot, 'src', 'data', 'videos.json'), '{}');
 
-  const homepage = getHomepageContent();
-  if (homepage.hero.image) {
-    const heroPath = path.join(rootDir, 'public', homepage.hero.image.replace(/^\//, ''));
-    assert.ok(fs.existsSync(heroPath), `Missing hero image: ${homepage.hero.image}`);
+    const badErrors = validateContentData(tmpRoot);
+    assert.ok(badErrors.some((e) => e.includes('Invalid JSON in products.json')));
+  } finally {
+    fs.rmSync(tmpRoot, { recursive: true, force: true });
   }
 });
 
 test('contentService returns sanitized company, homepage, contact, and video settings', () => {
   const company = getCompanyInfo();
   assert.ok(company.companyName.length > 0);
+
+  const homepage = getHomepageContent();
+  assert.ok(homepage.hero.heading.length > 0);
 
   const contact = getContactInfo();
   assert.ok(contact.primaryPhone.length > 0);
@@ -100,13 +110,13 @@ test('contentService returns sanitized company, homepage, contact, and video set
   assert.equal(videos.isConfigured, Boolean(videos.playlistId));
 });
 
-test('validateEnquiryForm validates required fields and formats', () => {
+test('validateEnquiryForm enforces Indian mobile rules, email format, and length limits', () => {
   const invalid = validateEnquiryForm({
     name: 'A',
-    phone: '123',
+    phone: '1234567890',
     email: 'invalid-email',
     subject: 'Hi',
-    message: 'Too short',
+    message: 'x'.repeat(ENQUIRY_LIMITS.messageMax + 1),
   });
   assert.equal(invalid.isValid, false);
   assert.ok(invalid.errors.name);
@@ -117,13 +127,66 @@ test('validateEnquiryForm validates required fields and formats', () => {
 
   const valid = validateEnquiryForm({
     name: 'Ponraj',
-    phone: '99449 93059',
+    phone: '+91 99449 93059',
     email: 'buyer@example.com',
     subject: 'Bulk Enquiry',
     message: 'Requesting wholesale details for cold-pressed oil.',
   });
   assert.equal(valid.isValid, true);
   assert.deepEqual(valid.errors, {});
+  assert.equal(sanitizeTextInput('hello\u0000world '), 'helloworld');
+});
+
+test('enquiryService handles unconfigured endpoint, network failure, and confirmed success', async () => {
+  const prevEndpoint = siteConfig.enquiry.endpoint;
+  const prevFetch = globalThis.fetch;
+
+  try {
+    siteConfig.enquiry.endpoint = '';
+    await assert.rejects(
+      () =>
+        submitEnquiry({
+          name: 'Ponraj',
+          phone: '9944993059',
+          email: '',
+          subject: 'Test',
+          message: 'Testing unconfigured endpoint handling.',
+        }),
+      /not configured/i
+    );
+
+    siteConfig.enquiry.endpoint = 'https://formspree.io/f/test';
+    globalThis.fetch = async () => {
+      throw new Error('Network down');
+    };
+    await assert.rejects(
+      () =>
+        submitEnquiry({
+          name: 'Ponraj',
+          phone: '9944993059',
+          email: '',
+          subject: 'Test',
+          message: 'Testing network error handling.',
+        }),
+      /Unable to reach/i
+    );
+
+    globalThis.fetch = async () => ({
+      ok: true,
+      json: async () => ({ success: true }),
+    });
+    const result = await submitEnquiry({
+      name: 'Ponraj',
+      phone: '9944993059',
+      email: '',
+      subject: 'Test',
+      message: 'Testing confirmed submission handling.',
+    });
+    assert.ok(result.message.includes('Thank you'));
+  } finally {
+    siteConfig.enquiry.endpoint = prevEndpoint;
+    globalThis.fetch = prevFetch;
+  }
 });
 
 test('whatsapp, slugify, and url utilities behave safely', () => {
@@ -138,6 +201,8 @@ test('whatsapp, slugify, and url utilities behave safely', () => {
   assert.equal(slugify(' Cold-Pressed Oil! '), 'cold-pressed-oil');
   assert.equal(sanitizeUrl('https://maps.google.com/?q=theni'), 'https://maps.google.com/?q=theni');
   assert.equal(sanitizeUrl('/products/oil'), '/products/oil');
+  assert.equal(sanitizeUrl('tel:+919944993059'), 'tel:+919944993059');
+  assert.equal(sanitizeUrl('mailto:info@example.com'), 'mailto:info@example.com');
   assert.equal(sanitizeUrl('javascript:alert(1)'), '');
   assert.equal(sanitizeUrl('data:text/html,<script>'), '');
 });

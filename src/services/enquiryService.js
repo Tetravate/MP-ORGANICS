@@ -1,4 +1,5 @@
-import siteConfig from '../config/siteConfig';
+import siteConfig from '../config/siteConfig.js';
+import { sanitizeTextInput } from '../utils/validation.js';
 
 /**
  * Submit a customer enquiry to an external form-to-email provider
@@ -22,11 +23,11 @@ export async function submitEnquiry(formData) {
   }
 
   const payload = {
-    name: formData.name.trim(),
-    phone: formData.phone.trim(),
-    email: (formData.email || '').trim(),
-    subject: formData.subject.trim(),
-    message: formData.message.trim(),
+    name: sanitizeTextInput(formData.name),
+    phone: sanitizeTextInput(formData.phone),
+    email: sanitizeTextInput(formData.email || ''),
+    subject: sanitizeTextInput(formData.subject),
+    message: sanitizeTextInput(formData.message),
   };
 
   if (accessKey) {

@@ -1,16 +1,19 @@
 import { Link } from 'react-router-dom';
+import { sanitizeUrl } from '../../utils/url';
 
 const VARIANT_CLASSES = {
   primary:
-    'bg-[#234B2C] text-white hover:bg-[#1B3B22] border border-[#234B2C] shadow-sm',
+    'bg-[#224229] text-white hover:bg-[#19321F] border border-[#224229] shadow-sm',
   secondary:
-    'bg-white text-[#234B2C] hover:bg-[#E8DFA5]/35 border border-[#234B2C]/30',
+    'bg-white text-[#224229] hover:bg-[#F8F4E3] hover:border-[#FF6F61]/60 border border-[#224229]/30',
+  cream:
+    'bg-[#F8F4E3] text-[#224229] hover:bg-white border border-[#F8F4E3]',
   beige:
-    'bg-[#E8DFA5] text-[#234B2C] hover:bg-[#ded38f] border border-[#E8DFA5]',
+    'bg-[#F8F4E3] text-[#224229] hover:bg-white border border-[#F8F4E3]',
   outlineLight:
-    'bg-transparent text-white hover:bg-white/10 border border-white/40',
+    'bg-transparent text-white hover:bg-white/10 hover:border-[#FF6F61] border border-white/40',
   ghost:
-    'bg-transparent text-[#234B2C] hover:bg-[#E8DFA5]/35 border border-transparent',
+    'bg-transparent text-[#224229] hover:bg-[#224229]/8 border border-transparent',
 };
 
 const SIZE_CLASSES = {
@@ -46,9 +49,11 @@ export default function Button({
   }
 
   if (href) {
+    const safeHref = sanitizeUrl(href);
+    if (!safeHref) return null;
     return (
       <a
-        href={href}
+        href={safeHref}
         className={combinedClassName}
         {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
         {...props}

@@ -28,7 +28,7 @@ export default function Footer() {
     : '';
 
   return (
-    <footer className="border-t border-[#234B2C]/15 bg-[#234B2C] text-white">
+    <footer className="border-t border-[#224229]/15 bg-[#224229] text-white">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
           <div className="md:col-span-5">
@@ -38,26 +38,27 @@ export default function Footer() {
                 alt=""
                 width="36"
                 height="36"
-                className="h-9 w-9 rounded-lg ring-1 ring-[#E8DFA5]/30"
+                className="h-9 w-9 rounded-full ring-1 ring-[#F8F4E3]/30"
               />
               <span className="font-display text-xl font-bold tracking-tight text-white">
                 {company.companyName}
               </span>
             </Link>
             {company.tagline ? (
-              <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#E8DFA5]/90">
+              <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#F8F4E3]/85">
                 {company.tagline}
               </p>
             ) : null}
             {contact.branchManager ? (
               <p className="mt-3 text-sm text-white/85">
-                <span className="text-[#E8DFA5]">Branch Manager:</span> {contact.branchManager}
+                <span className="font-medium text-[#F8F4E3]">Branch Manager:</span>{' '}
+                {contact.branchManager}
               </p>
             ) : null}
           </div>
 
           <div className="md:col-span-3">
-            <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-[#E8DFA5]">
+            <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-[#F8F4E3]/80">
               Navigation
             </h2>
             <ul className="mt-4 space-y-2.5">
@@ -65,7 +66,7 @@ export default function Footer() {
                 <li key={link.to}>
                   <Link
                     to={link.to}
-                    className="text-sm text-white/85 transition-colors hover:text-[#E8DFA5]"
+                    className="text-sm text-white/85 transition-colors hover:text-[#FF6F61]"
                   >
                     {link.label}
                   </Link>
@@ -75,7 +76,7 @@ export default function Footer() {
           </div>
 
           <div className="md:col-span-4">
-            <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-[#E8DFA5]">
+            <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-[#F8F4E3]/80">
               Direct Contact
             </h2>
             <ul className="mt-4 space-y-3 text-sm text-white/90">
@@ -83,9 +84,9 @@ export default function Footer() {
                 <li>
                   <a
                     href={primaryTel}
-                    className="inline-flex items-center gap-2.5 transition-colors hover:text-[#E8DFA5]"
+                    className="inline-flex items-center gap-2.5 transition-colors hover:text-[#FF6F61]"
                   >
-                    <Phone size={18} className="shrink-0 text-[#E8DFA5]" aria-hidden="true" />
+                    <Phone size={18} className="shrink-0 text-[#FF6F61]" aria-hidden="true" />
                     <span>Primary: {contact.primaryPhone}</span>
                   </a>
                 </li>
@@ -95,9 +96,9 @@ export default function Footer() {
                 <li>
                   <a
                     href={officeTel}
-                    className="inline-flex items-center gap-2.5 transition-colors hover:text-[#E8DFA5]"
+                    className="inline-flex items-center gap-2.5 transition-colors hover:text-[#FF6F61]"
                   >
-                    <Phone size={18} className="shrink-0 text-[#E8DFA5]" aria-hidden="true" />
+                    <Phone size={18} className="shrink-0 text-[#FF6F61]" aria-hidden="true" />
                     <span>Office: {contact.officePhone}</span>
                   </a>
                 </li>
@@ -107,9 +108,9 @@ export default function Footer() {
                 <li>
                   <a
                     href={careTel}
-                    className="inline-flex items-center gap-2.5 transition-colors hover:text-[#E8DFA5]"
+                    className="inline-flex items-center gap-2.5 transition-colors hover:text-[#FF6F61]"
                   >
-                    <Phone size={18} className="shrink-0 text-[#E8DFA5]" aria-hidden="true" />
+                    <Phone size={18} className="shrink-0 text-[#FF6F61]" aria-hidden="true" />
                     <span>Customer Care: {contact.customerCare}</span>
                   </a>
                 </li>
@@ -121,11 +122,11 @@ export default function Footer() {
                     href={whatsappHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2.5 transition-colors hover:text-[#E8DFA5]"
+                    className="inline-flex items-center gap-2.5 transition-colors hover:text-[#FF6F61]"
                   >
                     <WhatsappLogo
                       size={18}
-                      className="shrink-0 text-[#E8DFA5]"
+                      className="shrink-0 text-[#FF6F61]"
                       aria-hidden="true"
                     />
                     <span>Chat on WhatsApp</span>
@@ -137,9 +138,9 @@ export default function Footer() {
                 <li>
                   <a
                     href={`mailto:${contact.email}`}
-                    className="inline-flex items-center gap-2.5 transition-colors hover:text-[#E8DFA5]"
+                    className="inline-flex items-center gap-2.5 transition-colors hover:text-[#FF6F61]"
                   >
-                    <Envelope size={18} className="shrink-0 text-[#E8DFA5]" aria-hidden="true" />
+                    <Envelope size={18} className="shrink-0 text-[#FF6F61]" aria-hidden="true" />
                     <span>{contact.email}</span>
                   </a>
                 </li>
@@ -147,7 +148,7 @@ export default function Footer() {
 
               {contact.address ? (
                 <li className="flex items-start gap-2.5 text-white/80">
-                  <MapPin size={18} className="mt-0.5 shrink-0 text-[#E8DFA5]" aria-hidden="true" />
+                  <MapPin size={18} className="mt-0.5 shrink-0 text-[#FF6F61]" aria-hidden="true" />
                   <span>{contact.address}</span>
                 </li>
               ) : null}

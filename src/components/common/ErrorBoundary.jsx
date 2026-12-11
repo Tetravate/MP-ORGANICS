@@ -25,7 +25,7 @@ export default class ErrorBoundary extends Component {
   render() {
     if (this.state.hasError) {
       return (
-        <main className="flex min-h-screen items-center justify-center bg-[#FAF8F0] px-4 py-16">
+        <main className="flex min-h-screen items-center justify-center bg-[#F8F4E3] px-4 py-16">
           <div className="w-full max-w-lg">
             <ErrorState
               title="Something went wrong"

@@ -30,10 +30,10 @@ export default function YouTubeEmbed({
     return (
       <div
         role="alert"
-        className="flex aspect-video w-full flex-col items-center justify-center rounded-xl border border-[#234B2C]/15 bg-[#FAF8F0] p-6 text-center"
+        className="flex aspect-video w-full flex-col items-center justify-center rounded-xl border border-[#224229]/15 bg-[#F8F4E3] p-6 text-center"
       >
-        <PlayCircle size={36} className="text-[#234B2C]/70" aria-hidden="true" />
-        <p className="mt-3 font-display text-base font-semibold text-[#234B2C]">
+        <PlayCircle size={36} className="text-[#FF6F61]" aria-hidden="true" />
+        <p className="mt-3 font-display text-base font-semibold text-[#224229]">
           Video playback unavailable here
         </p>
         <p className="mt-1 max-w-md text-sm text-[#252A24]/75">
@@ -52,14 +52,14 @@ export default function YouTubeEmbed({
   }
 
   return (
-    <div className="relative aspect-video w-full overflow-hidden rounded-xl bg-[#234B2C]/10">
+    <div className="relative aspect-video w-full overflow-hidden rounded-xl bg-[#224229]/10">
       {!isLoaded ? (
         <div
           aria-hidden="true"
-          className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-[#E8DFA5]/35 animate-pulse"
+          className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-[#F8F4E3] animate-pulse"
         >
-          <PlayCircle size={40} className="text-[#234B2C]/60" />
-          <span className="text-xs font-medium text-[#234B2C]/75">Loading video player...</span>
+          <PlayCircle size={40} className="text-[#FF6F61]" />
+          <span className="text-xs font-medium text-[#224229]/75">Loading video player...</span>
         </div>
       ) : null}
 

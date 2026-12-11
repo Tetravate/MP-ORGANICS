@@ -8,11 +8,11 @@ export default function AboutPreview({ introSection }) {
   if (!introSection) return null;
 
   return (
-    <section className="border-y border-[#234B2C]/10 bg-[#E8DFA5]/25 py-16 sm:py-20">
+    <section className="border-y border-[#224229]/12 bg-white py-16 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
           <div className="lg:col-span-5">
-            <div className="overflow-hidden rounded-2xl border border-[#234B2C]/12 bg-white shadow-sm">
+            <div className="overflow-hidden rounded-2xl border border-[#224229]/12 bg-[#F8F4E3] shadow-sm">
               {introSection.image && !imgError ? (
                 <img
                   src={introSection.image}
@@ -24,13 +24,13 @@ export default function AboutPreview({ introSection }) {
                   className="aspect-[4/3] w-full object-cover"
                 />
               ) : (
-                <div className="aspect-[4/3] w-full bg-[#E8DFA5]/40" />
+                <div className="aspect-[4/3] w-full bg-[#F8F4E3]" />
               )}
             </div>
           </div>
 
           <div className="lg:col-span-7">
-            <h2 className="font-display text-3xl font-semibold tracking-tight text-[#234B2C] sm:text-4xl">
+            <h2 className="font-display text-3xl font-semibold tracking-tight text-[#224229] sm:text-4xl">
               {introSection.heading}
             </h2>
             {introSection.body ? (

@@ -34,11 +34,11 @@ export default function Navbar() {
   }, [mobileOpen]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#234B2C]/10 bg-[#FAF8F0]/95 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-[#224229]/12 bg-[#F8F4E3]/95 backdrop-blur-md">
       <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link
           to="/"
-          className="flex items-center gap-3 rounded-lg focus-visible:outline-[#234B2C]"
+          className="flex items-center gap-3 rounded-lg focus-visible:outline-[#224229]"
           aria-label={`${company.companyName} homepage`}
         >
           <img
@@ -48,7 +48,7 @@ export default function Navbar() {
             height="36"
             className="h-9 w-9 shrink-0"
           />
-          <span className="font-display text-xl font-bold tracking-tight text-[#234B2C]">
+          <span className="font-display text-xl font-bold tracking-tight text-[#224229]">
             {company.companyName}
           </span>
         </Link>
@@ -62,8 +62,8 @@ export default function Navbar() {
               className={({ isActive }) =>
                 `rounded-full px-4 py-2 text-sm font-medium transition-colors whitespace-nowrap ${
                   isActive
-                    ? 'bg-[#E8DFA5]/65 text-[#234B2C] font-semibold'
-                    : 'text-[#252A24]/85 hover:bg-[#E8DFA5]/35 hover:text-[#234B2C]'
+                    ? 'bg-[#224229]/10 text-[#224229] font-semibold'
+                    : 'text-[#252A24]/85 hover:bg-[#224229]/8 hover:text-[#224229]'
                 }`
               }
             >
@@ -81,7 +81,7 @@ export default function Navbar() {
         <button
           type="button"
           onClick={() => setMobileOpen((prev) => !prev)}
-          className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#234B2C]/20 bg-white text-[#234B2C] transition-colors hover:bg-[#E8DFA5]/40 md:hidden cursor-pointer"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#224229]/20 bg-white text-[#224229] transition-colors hover:border-[#FF6F61]/60 hover:bg-[#F8F4E3] md:hidden cursor-pointer"
           aria-expanded={mobileOpen}
           aria-controls="mobile-navigation"
           aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
@@ -93,7 +93,7 @@ export default function Navbar() {
       {mobileOpen ? (
         <div
           id="mobile-navigation"
-          className="border-t border-[#234B2C]/10 bg-[#FAF8F0] px-4 pb-6 pt-4 md:hidden"
+          className="border-t border-[#224229]/12 bg-[#F8F4E3] px-4 pb-6 pt-4 md:hidden"
         >
           <nav className="flex flex-col gap-1" aria-label="Mobile navigation">
             {navLinks.map((item) => (
@@ -104,8 +104,8 @@ export default function Navbar() {
                 className={({ isActive }) =>
                   `rounded-xl px-4 py-3 text-base font-medium transition-colors ${
                     isActive
-                      ? 'bg-[#234B2C] text-white'
-                      : 'text-[#252A24] hover:bg-[#E8DFA5]/40 hover:text-[#234B2C]'
+                      ? 'bg-[#224229] text-white'
+                      : 'text-[#252A24] hover:bg-[#224229]/8 hover:text-[#224229]'
                   }`
                 }
               >
@@ -113,7 +113,7 @@ export default function Navbar() {
               </NavLink>
             ))}
           </nav>
-          <div className="mt-4 pt-4 border-t border-[#234B2C]/10">
+          <div className="mt-4 pt-4 border-t border-[#224229]/12">
             <Button to="/contact" variant="primary" size="md" className="w-full">
               Contact Us
             </Button>

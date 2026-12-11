@@ -19,12 +19,12 @@ export default function WhyChooseUs({ data }) {
             return (
               <div
                 key={`${item.title}-${index}`}
-                className="flex flex-col rounded-2xl border border-[#234B2C]/12 bg-white p-6 transition-colors hover:border-[#78933C]/50"
+                className="flex flex-col rounded-2xl border border-[#224229]/12 bg-white p-6 transition-colors hover:border-[#FF6F61]/55"
               >
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#E8DFA5]/55 text-[#234B2C]">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#F8F4E3] text-[#FF6F61]">
                   <IconComponent size={22} weight="regular" aria-hidden="true" />
                 </div>
-                <h3 className="mt-5 font-display text-lg font-semibold text-[#234B2C]">
+                <h3 className="mt-5 font-display text-lg font-semibold text-[#224229]">
                   {item.title}
                 </h3>
                 {item.description ? (

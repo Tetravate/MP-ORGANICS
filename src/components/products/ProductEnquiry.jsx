@@ -13,8 +13,8 @@ export default function ProductEnquiry({ productName }) {
   const contactUrl = `/contact?product=${encodeURIComponent(productName)}&subject=${encodeURIComponent(enquirySubject)}`;
 
   return (
-    <div className="rounded-2xl border border-[#234B2C]/15 bg-[#E8DFA5]/30 p-6">
-      <h2 className="font-display text-lg font-semibold text-[#234B2C]">
+    <div className="rounded-2xl border border-[#224229]/15 bg-white p-6 shadow-xs">
+      <h2 className="font-display text-lg font-semibold text-[#224229]">
         Interested in {productName}?
       </h2>
       <p className="mt-1.5 text-sm leading-relaxed text-[#252A24]/80">

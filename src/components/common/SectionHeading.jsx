@@ -10,11 +10,12 @@ export default function SectionHeading({
   return (
     <div className={`max-w-2xl ${alignment} ${className}`.trim()}>
       {eyebrow ? (
-        <p className="mb-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#78933C]">
-          {eyebrow}
+        <p className="mb-2 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#224229]">
+          <span className="h-1.5 w-1.5 rounded-full bg-[#FF6F61]" aria-hidden="true" />
+          <span>{eyebrow}</span>
         </p>
       ) : null}
-      <h2 className="text-3xl font-semibold tracking-tight text-[#234B2C] sm:text-4xl">
+      <h2 className="text-3xl font-semibold tracking-tight text-[#224229] sm:text-4xl">
         {title}
       </h2>
       {description ? (

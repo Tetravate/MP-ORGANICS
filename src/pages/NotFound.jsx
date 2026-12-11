@@ -11,10 +11,11 @@ export default function NotFound() {
       />
       <section className="py-20 sm:py-28">
         <div className="mx-auto max-w-2xl px-4 text-center sm:px-6">
-          <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#78933C]">
-            404
+          <p className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.18em] text-[#224229]">
+            <span className="h-2 w-2 rounded-full bg-[#FF6F61]" aria-hidden="true" />
+            <span>404</span>
           </p>
-          <h1 className="mt-2 font-display text-4xl font-bold tracking-tight text-[#234B2C] sm:text-5xl">
+          <h1 className="mt-2 font-display text-4xl font-bold tracking-tight text-[#224229] sm:text-5xl">
             Page Not Found
           </h1>
           <p className="mt-4 text-base leading-relaxed text-[#252A24]/80 sm:text-lg">

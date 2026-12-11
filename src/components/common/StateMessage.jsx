@@ -9,11 +9,11 @@ export function EmptyState({
   onAction,
 }) {
   return (
-    <div className="rounded-2xl border border-[#234B2C]/15 bg-white px-6 py-14 text-center">
-      <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#E8DFA5]/50 text-[#234B2C]">
+    <div className="rounded-2xl border border-[#224229]/15 bg-white px-6 py-14 text-center">
+      <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#F8F4E3] text-[#FF6F61]">
         <Package size={24} weight="regular" aria-hidden="true" />
       </div>
-      <h3 className="mt-4 text-xl font-semibold text-[#234B2C]">{title}</h3>
+      <h3 className="mt-4 text-xl font-semibold text-[#224229]">{title}</h3>
       <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-[#252A24]/75 sm:text-base">
         {description}
       </p>
@@ -44,12 +44,12 @@ export function ErrorState({
   return (
     <div
       role="alert"
-      className="rounded-2xl border border-[#234B2C]/20 bg-white px-6 py-14 text-center"
+      className="rounded-2xl border border-[#224229]/20 bg-white px-6 py-14 text-center"
     >
-      <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#E8DFA5]/60 text-[#234B2C]">
+      <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#F8F4E3] text-[#FF6F61]">
         <WarningCircle size={24} weight="regular" aria-hidden="true" />
       </div>
-      <h3 className="mt-4 text-xl font-semibold text-[#234B2C]">{title}</h3>
+      <h3 className="mt-4 text-xl font-semibold text-[#224229]">{title}</h3>
       <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-[#252A24]/80 sm:text-base">
         {description}
       </p>

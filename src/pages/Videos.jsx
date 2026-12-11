@@ -36,9 +36,9 @@ export default function Videos() {
         description={videos.description || 'Explore videos from MP ORGANICS.'}
       />
 
-      <section className="border-b border-[#234B2C]/10 bg-[#FAF8F0] py-12 sm:py-16">
+      <section className="border-b border-[#224229]/12 bg-[#F8F4E3] py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h1 className="font-display text-4xl font-bold tracking-tight text-[#234B2C] sm:text-5xl">
+          <h1 className="font-display text-4xl font-bold tracking-tight text-[#224229] sm:text-5xl">
             {videos.heading}
           </h1>
           {videos.description ? (

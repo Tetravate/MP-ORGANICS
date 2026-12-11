@@ -39,13 +39,11 @@ Permanent instructions for all AI coding agents working on the **MP Organics** r
 - Always inspect the existing implementation before modifying any file.
 - Keep components reusable, single-purpose, and modular; never create duplicate components or duplicate logic.
 - Preserve existing working functionality; never leave placeholder/non-functional buttons or dead links.
-- Preserve the approved MP Organics colour palette:
-  - Forest Green: `#234B2C`
-  - Leaf Green: `#78933C`
-  - Natural Beige: `#E8DFA5`
-  - Cream: `#FAF8F0`
-  - White: `#FFFFFF`
-  - Dark Text: `#252A24`
+- Preserve the approved MP Organics colour palette with a strict **60:30:10** distribution:
+  - **60% Cream:** `#F8F4E3` (main page backgrounds, large content sections, spacious surfaces)
+  - **30% Forest Green:** `#224229` (primary headings, navigation/footer, primary buttons, borders; hover `#19321F`)
+  - **10% max Coral:** `#FF6F61` (small CTA highlights, selected icons, small decorative accents, hover accents; never a dominant background)
+  - **Functional Neutrals:** White `#FFFFFF` (cards, forms) and Dark Text `#252A24` (body copy)
 - Never use permanent mock data inside components.
 
 ---

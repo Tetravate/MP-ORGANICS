@@ -3,7 +3,7 @@ import { useSearchParams } from 'react-router-dom';
 import { CheckCircle, PaperPlaneTilt, WarningCircle } from '@phosphor-icons/react';
 import Button from '../common/Button';
 import FormField from '../common/FormField';
-import { validateEnquiryForm } from '../../utils/validation';
+import { ENQUIRY_LIMITS, validateEnquiryForm } from '../../utils/validation';
 import { submitEnquiry } from '../../services/enquiryService';
 
 const INITIAL_VALUES = {
@@ -113,14 +113,14 @@ export default function ContactForm() {
   if (status === 'success') {
     return (
       <div
-        className="rounded-2xl border border-[#234B2C]/20 bg-white p-8 text-center shadow-sm"
+        className="rounded-2xl border border-[#224229]/20 bg-white p-8 text-center shadow-sm"
         role="status"
         aria-live="polite"
       >
-        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#E8DFA5]/60 text-[#234B2C]">
+        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#F8F4E3] text-[#FF6F61]">
           <CheckCircle size={28} weight="fill" aria-hidden="true" />
         </div>
-        <h2 className="mt-4 font-display text-2xl font-semibold text-[#234B2C]">
+        <h2 className="mt-4 font-display text-2xl font-semibold text-[#224229]">
           Enquiry Sent
         </h2>
         <p className="mx-auto mt-2 max-w-md text-base leading-relaxed text-[#252A24]/80">
@@ -142,9 +142,9 @@ export default function ContactForm() {
       id="enquiry-form"
       onSubmit={handleSubmit}
       noValidate
-      className="rounded-2xl border border-[#234B2C]/15 bg-white p-6 shadow-sm sm:p-8"
+      className="rounded-2xl border border-[#224229]/15 bg-white p-6 shadow-sm sm:p-8"
     >
-      <h2 className="font-display text-2xl font-semibold text-[#234B2C]">
+      <h2 className="font-display text-2xl font-semibold text-[#224229]">
         Send an Enquiry
       </h2>
       <p className="mt-1.5 text-sm leading-relaxed text-[#252A24]/75">
@@ -186,6 +186,7 @@ export default function ContactForm() {
           required
           disabled={isSubmitting}
           autoComplete="name"
+          maxLength={ENQUIRY_LIMITS.nameMax}
           error={errors.name}
         />
 
@@ -218,6 +219,7 @@ export default function ContactForm() {
           required={false}
           disabled={isSubmitting}
           autoComplete="email"
+          maxLength={ENQUIRY_LIMITS.emailMax}
           error={errors.email}
         />
 
@@ -231,6 +233,7 @@ export default function ContactForm() {
           placeholder="Product enquiry or bulk order"
           required
           disabled={isSubmitting}
+          maxLength={ENQUIRY_LIMITS.subjectMax}
           error={errors.subject}
         />
       </div>
@@ -248,6 +251,7 @@ export default function ContactForm() {
           placeholder="Share the product name, quantity, or questions you have..."
           required
           disabled={isSubmitting}
+          maxLength={ENQUIRY_LIMITS.messageMax}
           error={errors.message}
         />
       </div>
