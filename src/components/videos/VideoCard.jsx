@@ -14,16 +14,20 @@ export default function VideoCard({
       : '';
 
   return (
-    <article className="overflow-hidden rounded-2xl border border-[#234B2C]/12 bg-white p-4 shadow-sm sm:p-6">
+    <article className="min-w-0 overflow-hidden rounded-2xl border border-[#234B2C]/12 bg-white p-4 shadow-sm sm:p-6">
       <YouTubeEmbed playlistId={playlistId} videoId={videoId} title={title} />
 
       <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div>
+        <div className="min-w-0">
           {title ? (
-            <h3 className="font-display text-lg font-semibold text-[#234B2C]">{title}</h3>
+            <h3 className="break-words font-display text-lg font-semibold text-[#234B2C] sm:text-xl">
+              {title}
+            </h3>
           ) : null}
           {description ? (
-            <p className="mt-1 text-sm leading-relaxed text-[#252A24]/80">{description}</p>
+            <p className="mt-1 break-words text-sm leading-relaxed text-[#252A24]/80 sm:text-base">
+              {description}
+            </p>
           ) : null}
         </div>
 
@@ -32,7 +36,7 @@ export default function VideoCard({
             href={youtubeUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-[#234B2C] hover:underline"
+            className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 text-sm font-semibold text-[#234B2C] hover:underline"
           >
             <span>Open on YouTube</span>
             <ArrowSquareOut size={16} weight="bold" aria-hidden="true" />

@@ -9,42 +9,52 @@ export default function Hero({ hero }) {
 
   return (
     <section className="border-b border-[#234B2C]/10 bg-[#FAF8F0]">
-      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8 lg:py-16">
-        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
-          <div className="lg:col-span-6">
+      <div className="site-container py-8 sm:py-12 md:py-14 lg:py-16 xl:py-20">
+        <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-12 md:gap-10 xl:gap-16">
+          <div className="min-w-0 md:col-span-6 lg:col-span-5 xl:col-span-5">
             {hero.eyebrow ? (
               <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#78933C]">
                 {hero.eyebrow}
               </p>
             ) : null}
 
-            <h1 className="font-display text-4xl font-bold tracking-tight text-[#234B2C] sm:text-5xl lg:text-[3.25rem] lg:leading-[1.08]">
+            <h1 className="heading-hero font-bold text-[#234B2C]">
               {hero.heading}
             </h1>
 
             {hero.description ? (
-              <p className="mt-5 max-w-xl text-base leading-relaxed text-[#252A24]/85 sm:text-lg">
+              <p className="text-lead mt-4 max-w-[54ch] text-[#252A24]/85 sm:mt-5">
                 {hero.description}
               </p>
             ) : null}
 
-            <div className="mt-8 flex flex-wrap items-center gap-3">
+            <div className="mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center">
               {hero.primaryCtaText && hero.primaryCtaLink ? (
-                <Button to={hero.primaryCtaLink} variant="primary" size="lg">
+                <Button
+                  to={hero.primaryCtaLink}
+                  variant="primary"
+                  size="lg"
+                  className="w-full sm:w-auto"
+                >
                   <span>{hero.primaryCtaText}</span>
                   <ArrowRight size={18} weight="bold" aria-hidden="true" />
                 </Button>
               ) : null}
 
               {hero.secondaryCtaText && hero.secondaryCtaLink ? (
-                <Button to={hero.secondaryCtaLink} variant="secondary" size="lg">
+                <Button
+                  to={hero.secondaryCtaLink}
+                  variant="secondary"
+                  size="lg"
+                  className="w-full sm:w-auto"
+                >
                   <span>{hero.secondaryCtaText}</span>
                 </Button>
               ) : null}
             </div>
           </div>
 
-          <div className="lg:col-span-6">
+          <div className="min-w-0 md:col-span-6 lg:col-span-7 xl:col-span-7">
             <div className="overflow-hidden rounded-2xl border border-[#234B2C]/12 bg-[#E8DFA5]/30 shadow-sm">
               {hero.image && !imgError ? (
                 <img

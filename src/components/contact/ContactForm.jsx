@@ -257,7 +257,7 @@ export default function ContactForm() {
           Fields marked with * are required.
         </p>
 
-        <Button type="submit" variant="primary" size="lg" disabled={isSubmitting}>
+        <Button type="submit" variant="primary" size="lg" disabled={isSubmitting} className="w-full sm:w-auto">
           <PaperPlaneTilt size={18} weight="bold" aria-hidden="true" />
           <span>{isSubmitting ? 'Sending Enquiry...' : 'Submit Enquiry'}</span>
         </Button>

@@ -11,7 +11,7 @@ export default function MainLayout() {
   }, [pathname]);
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#FAF8F0] text-[#252A24]">
+    <div className="flex min-h-[100dvh] flex-col bg-[#FAF8F0] text-[#252A24]">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-[#234B2C] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"

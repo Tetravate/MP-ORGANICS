@@ -20,8 +20,15 @@
 }
 
 @layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 88px;
     font-family: var(--font-sans);
     background-color: #FAF8F0;
     color: #252A24;
@@ -29,11 +36,65 @@
 
   h1, h2, h3, h4 {
     font-family: var(--font-display);
+    overflow-wrap: break-word;
   }
 
   :focus-visible {
     outline: 2px solid #234B2C;
     outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* Shared responsive container: fluid side padding on mobile/tablet, up to 1600px on large desktops */
+  .site-container {
+    width: 100%;
+    max-width: 1600px;
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 3vw, 3.5rem);
+  }
+
+  .section-padding {
+    padding-block: clamp(3rem, 5vw, 5.5rem);
+  }
+
+  .page-header-padding {
+    padding-block: clamp(2.5rem, 4.5vw, 4.5rem);
+  }
+
+  .heading-hero {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 3.4vw + 0.75rem, 3.85rem);
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+  }
+
+  .heading-page {
+    font-family: var(--font-display);
+    font-size: clamp(1.875rem, 2.5vw + 0.75rem, 3.25rem);
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+  }
+
+  .heading-section {
+    font-family: var(--font-display);
+    font-size: clamp(1.625rem, 1.8vw + 0.75rem, 2.5rem);
+    line-height: 1.16;
+    letter-spacing: -0.02em;
+  }
+
+  .text-lead {
+    font-size: clamp(1rem, 0.4vw + 0.9rem, 1.1875rem);
+    line-height: 1.65;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
   }
 }
 

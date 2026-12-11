@@ -13,8 +13,8 @@ const NotFound = lazy(() => import('../pages/NotFound'));
 
 function RouteFallback() {
   return (
-    <section className="py-12 sm:py-16">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section className="section-padding">
+      <div className="site-container">
         <Loading cards={3} />
       </div>
     </section>
