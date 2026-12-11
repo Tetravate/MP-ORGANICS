@@ -60,7 +60,7 @@ export default function VideoGallery({
   }
 
   return (
-    <div className="mx-auto max-w-4xl">
+    <div className="mx-auto max-w-5xl xl:max-w-6xl">
       <VideoCard
         playlistId={playlistId}
         title={heading}

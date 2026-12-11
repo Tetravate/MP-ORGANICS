@@ -9,23 +9,23 @@ export default function NotFound() {
         title="Page Not Found"
         description="The requested page could not be found on MP Organics."
       />
-      <section className="py-20 sm:py-28">
-        <div className="mx-auto max-w-2xl px-4 text-center sm:px-6">
+      <section className="section-padding">
+        <div className="site-container max-w-2xl text-center">
           <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#78933C]">
             404
           </p>
-          <h1 className="mt-2 font-display text-4xl font-bold tracking-tight text-[#234B2C] sm:text-5xl">
+          <h1 className="heading-page mt-2 font-bold text-[#234B2C]">
             Page Not Found
           </h1>
-          <p className="mt-4 text-base leading-relaxed text-[#252A24]/80 sm:text-lg">
+          <p className="text-lead mt-4 text-[#252A24]/80">
             The page you are looking for does not exist or may have moved.
           </p>
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <Button to="/" variant="primary" size="md">
+          <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row sm:flex-wrap">
+            <Button to="/" variant="primary" size="md" className="w-full sm:w-auto">
               <ArrowLeft size={16} weight="bold" aria-hidden="true" />
               <span>Return Home</span>
             </Button>
-            <Button to="/products" variant="secondary" size="md">
+            <Button to="/products" variant="secondary" size="md" className="w-full sm:w-auto">
               <span>Explore Products</span>
             </Button>
           </div>

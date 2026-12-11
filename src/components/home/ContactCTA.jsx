@@ -7,37 +7,47 @@ export default function ContactCTA({ data }) {
   if (!data) return null;
 
   const contact = getContactInfo();
-  const whatsappHref = formatWhatsAppHref(
-    contact.whatsappNumber,
-    contact.whatsappDefaultMessage
-  );
+  const whatsappHref = contact.whatsappEnabled
+    ? formatWhatsAppHref(contact.whatsappNumber, contact.whatsappDefaultMessage)
+    : '';
 
   return (
-    <section className="pb-16 sm:pb-20">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="rounded-3xl bg-[#234B2C] px-6 py-12 text-white sm:px-12 sm:py-14">
-          <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
-            <div className="max-w-2xl">
-              <h2 className="font-display text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+    <section className="pb-12 sm:pb-16 lg:pb-20">
+      <div className="site-container">
+        <div className="rounded-3xl bg-[#234B2C] px-6 py-10 text-white sm:px-10 sm:py-12 lg:px-14 lg:py-14">
+          <div className="flex flex-col gap-7 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
+            <div className="max-w-2xl min-w-0">
+              <h2 className="heading-section font-semibold text-white">
                 {data.heading}
               </h2>
               {data.description ? (
-                <p className="mt-3 text-base leading-relaxed text-[#E8DFA5]/90 sm:text-lg">
+                <p className="text-lead mt-3 text-[#E8DFA5]/90">
                   {data.description}
                 </p>
               ) : null}
             </div>
 
-            <div className="flex flex-wrap items-center gap-3 shrink-0">
+            <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center shrink-0">
               {data.primaryCtaText && data.primaryCtaLink ? (
-                <Button to={data.primaryCtaLink} variant="beige" size="lg">
+                <Button
+                  to={data.primaryCtaLink}
+                  variant="beige"
+                  size="lg"
+                  className="w-full sm:w-auto"
+                >
                   <span>{data.primaryCtaText}</span>
                   <ArrowRight size={18} weight="bold" aria-hidden="true" />
                 </Button>
               ) : null}
 
               {whatsappHref ? (
-                <Button href={whatsappHref} external variant="outlineLight" size="lg">
+                <Button
+                  href={whatsappHref}
+                  external
+                  variant="outlineLight"
+                  size="lg"
+                  className="w-full sm:w-auto"
+                >
                   <WhatsappLogo size={18} weight="bold" aria-hidden="true" />
                   <span>WhatsApp Us</span>
                 </Button>
