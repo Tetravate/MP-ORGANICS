@@ -16,26 +16,26 @@ export default function Contact() {
         }
       />
 
-      <section className="border-b border-[#224229]/12 bg-[#F8F4E3] py-12 sm:py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h1 className="font-display text-4xl font-bold tracking-tight text-[#224229] sm:text-5xl">
+      <section className="page-header-padding border-b border-[#224229]/12 bg-[#F8F4E3]">
+        <div className="site-container">
+          <h1 className="heading-page font-bold text-[#224229]">
             Contact Us
           </h1>
           {contact.introduction ? (
-            <p className="mt-3 max-w-2xl text-base leading-relaxed text-[#252A24]/80 sm:text-lg">
+            <p className="text-lead mt-3 max-w-2xl text-[#252A24]/80">
               {contact.introduction}
             </p>
           ) : null}
         </div>
       </section>
 
-      <section className="py-12 sm:py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
-            <div className="lg:col-span-7">
+      <section className="section-padding">
+        <div className="site-container">
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10 xl:gap-12">
+            <div className="min-w-0 lg:col-span-7">
               <ContactForm />
             </div>
-            <div className="lg:col-span-5">
+            <div className="min-w-0 lg:col-span-5">
               <ContactInformation contact={contact} />
             </div>
           </div>

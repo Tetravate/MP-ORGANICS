@@ -29,23 +29,23 @@ export default function Footer() {
 
   return (
     <footer className="border-t border-[#224229]/15 bg-[#224229] text-white">
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
-          <div className="md:col-span-5">
-            <Link to="/" className="inline-flex items-center gap-3">
+      <div className="site-container pt-12 pb-[max(3rem,env(safe-area-inset-bottom))] sm:py-14 lg:py-16">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-12 lg:gap-12">
+          <div className="min-w-0 md:col-span-5">
+            <Link to="/" className="inline-flex min-h-[44px] items-center gap-3">
               <img
                 src="/logo/mp-organics-mark.svg"
                 alt=""
                 width="36"
                 height="36"
-                className="h-9 w-9 rounded-full ring-1 ring-[#F8F4E3]/30"
+                className="h-9 w-9 shrink-0 rounded-full ring-1 ring-[#F8F4E3]/30"
               />
               <span className="font-display text-xl font-bold tracking-tight text-white">
                 {company.companyName}
               </span>
             </Link>
             {company.tagline ? (
-              <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#F8F4E3]/85">
+              <p className="mt-4 max-w-md text-sm leading-relaxed text-[#F8F4E3]/85 sm:text-base">
                 {company.tagline}
               </p>
             ) : null}
@@ -57,16 +57,16 @@ export default function Footer() {
             ) : null}
           </div>
 
-          <div className="md:col-span-3">
+          <div className="min-w-0 md:col-span-3">
             <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-[#F8F4E3]/80">
               Navigation
             </h2>
-            <ul className="mt-4 space-y-2.5">
+            <ul className="mt-3 space-y-1">
               {footerLinks.map((link) => (
                 <li key={link.to}>
                   <Link
                     to={link.to}
-                    className="text-sm text-white/85 transition-colors hover:text-[#FF6F61]"
+                    className="inline-flex min-h-[44px] min-w-[44px] items-center text-sm text-white/85 transition-colors hover:text-[#FF6F61] sm:min-h-[36px]"
                   >
                     {link.label}
                   </Link>
@@ -75,16 +75,16 @@ export default function Footer() {
             </ul>
           </div>
 
-          <div className="md:col-span-4">
+          <div className="min-w-0 md:col-span-4">
             <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-[#F8F4E3]/80">
               Direct Contact
             </h2>
-            <ul className="mt-4 space-y-3 text-sm text-white/90">
+            <ul className="mt-3 space-y-1.5 text-sm text-white/90">
               {contact.primaryPhone && primaryTel ? (
                 <li>
                   <a
                     href={primaryTel}
-                    className="inline-flex items-center gap-2.5 transition-colors hover:text-[#FF6F61]"
+                    className="inline-flex min-h-[44px] items-center gap-2.5 transition-colors hover:text-[#FF6F61] sm:min-h-[36px]"
                   >
                     <Phone size={18} className="shrink-0 text-[#FF6F61]" aria-hidden="true" />
                     <span>Primary: {contact.primaryPhone}</span>
@@ -96,7 +96,7 @@ export default function Footer() {
                 <li>
                   <a
                     href={officeTel}
-                    className="inline-flex items-center gap-2.5 transition-colors hover:text-[#FF6F61]"
+                    className="inline-flex min-h-[44px] items-center gap-2.5 transition-colors hover:text-[#FF6F61] sm:min-h-[36px]"
                   >
                     <Phone size={18} className="shrink-0 text-[#FF6F61]" aria-hidden="true" />
                     <span>Office: {contact.officePhone}</span>
@@ -108,7 +108,7 @@ export default function Footer() {
                 <li>
                   <a
                     href={careTel}
-                    className="inline-flex items-center gap-2.5 transition-colors hover:text-[#FF6F61]"
+                    className="inline-flex min-h-[44px] items-center gap-2.5 transition-colors hover:text-[#FF6F61] sm:min-h-[36px]"
                   >
                     <Phone size={18} className="shrink-0 text-[#FF6F61]" aria-hidden="true" />
                     <span>Customer Care: {contact.customerCare}</span>
@@ -122,7 +122,7 @@ export default function Footer() {
                     href={whatsappHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2.5 transition-colors hover:text-[#FF6F61]"
+                    className="inline-flex min-h-[44px] items-center gap-2.5 transition-colors hover:text-[#FF6F61] sm:min-h-[36px]"
                   >
                     <WhatsappLogo
                       size={18}
@@ -138,7 +138,7 @@ export default function Footer() {
                 <li>
                   <a
                     href={`mailto:${contact.email}`}
-                    className="inline-flex items-center gap-2.5 transition-colors hover:text-[#FF6F61]"
+                    className="inline-flex min-h-[44px] items-center gap-2.5 break-all transition-colors hover:text-[#FF6F61] sm:min-h-[36px]"
                   >
                     <Envelope size={18} className="shrink-0 text-[#FF6F61]" aria-hidden="true" />
                     <span>{contact.email}</span>
@@ -147,16 +147,16 @@ export default function Footer() {
               ) : null}
 
               {contact.address ? (
-                <li className="flex items-start gap-2.5 text-white/80">
+                <li className="flex items-start gap-2.5 pt-1 text-white/80">
                   <MapPin size={18} className="mt-0.5 shrink-0 text-[#FF6F61]" aria-hidden="true" />
-                  <span>{contact.address}</span>
+                  <span className="break-words leading-relaxed">{contact.address}</span>
                 </li>
               ) : null}
             </ul>
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-2 border-t border-white/15 pt-6 text-xs text-white/70 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-10 flex flex-col gap-2 border-t border-white/15 pt-6 text-xs text-white/70 sm:mt-12 sm:flex-row sm:items-center sm:justify-between">
           <p>
             &copy; {new Date().getFullYear()} {company.companyName}. All rights reserved.
           </p>

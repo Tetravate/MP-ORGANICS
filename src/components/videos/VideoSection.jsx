@@ -12,19 +12,19 @@ export default function VideoSection() {
   }
 
   return (
-    <section className="border-t border-[#224229]/12 bg-white/60 py-16 sm:py-20">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section className="section-padding border-t border-[#224229]/12 bg-white/60">
+      <div className="site-container">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <SectionHeading title={videos.heading} description={videos.description} />
           <div className="shrink-0">
-            <Button to="/videos" variant="secondary" size="md">
+            <Button to="/videos" variant="secondary" size="md" className="w-full sm:w-auto">
               <span>View All Videos</span>
               <ArrowRight size={16} weight="bold" aria-hidden="true" />
             </Button>
           </div>
         </div>
 
-        <div className="mt-10">
+        <div className="mt-8 sm:mt-10">
           <VideoGallery
             playlistId={videos.playlistId}
             maxVideos={videos.maxVideos}

@@ -27,14 +27,13 @@ function CompanyFigure({ img }) {
         </div>
       )}
       {img.caption ? (
-        <figcaption className="border-t border-[#224229]/10 px-5 py-3 text-xs text-[#252A24]/75">
+        <figcaption className="border-t border-[#224229]/10 px-5 py-3 text-xs text-[#252A24]/75 sm:text-sm">
           {img.caption}
         </figcaption>
       ) : null}
     </figure>
   );
 }
-
 export default function About() {
   const company = getCompanyInfo();
   const homepage = getHomepageContent();
@@ -50,22 +49,22 @@ export default function About() {
         image={company.images[0]?.src}
       />
 
-      <section className="border-b border-[#224229]/12 bg-[#F8F4E3] py-12 sm:py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl">
-            <h1 className="font-display text-4xl font-bold tracking-tight text-[#224229] sm:text-5xl">
+      <section className="page-header-padding border-b border-[#224229]/12 bg-[#F8F4E3]">
+        <div className="site-container">
+          <div className="max-w-3xl min-w-0">
+            <h1 className="heading-page font-bold text-[#224229]">
               About {company.companyName}
             </h1>
             {company.tagline ? (
               <p className="mt-3 text-lg font-medium text-[#224229]/85">{company.tagline}</p>
             ) : null}
             {company.branchManager ? (
-              <p className="mt-2 text-sm font-semibold text-[#224229]">
+              <p className="mt-2 text-sm font-semibold text-[#224229] sm:text-base">
                 Branch Manager: <span className="font-medium text-[#252A24]">{company.branchManager}</span>
               </p>
             ) : null}
             {company.introduction ? (
-              <p className="mt-5 text-base leading-relaxed text-[#252A24]/85 sm:text-lg">
+              <p className="text-lead mt-5 text-[#252A24]/85">
                 {company.introduction}
               </p>
             ) : null}
@@ -74,13 +73,13 @@ export default function About() {
       </section>
 
       {company.aboutContent || company.images.length > 0 ? (
-        <section className="py-14 sm:py-20">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
+        <section className="section-padding">
+          <div className="site-container">
+            <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12 xl:gap-16">
               {company.aboutContent ? (
-                <div className={company.images.length > 0 ? 'lg:col-span-6' : 'lg:col-span-9'}>
+                <div className={company.images.length > 0 ? 'min-w-0 lg:col-span-6' : 'min-w-0 lg:col-span-9'}>
                   <SectionHeading title="Our Background" />
-                  <p className="mt-5 whitespace-pre-line text-base leading-relaxed text-[#252A24]/85 sm:text-lg">
+                  <p className="text-lead mt-5 max-w-[65ch] whitespace-pre-line text-[#252A24]/85">
                     {company.aboutContent}
                   </p>
                 </div>
@@ -90,8 +89,8 @@ export default function About() {
                 <div
                   className={
                     company.aboutContent
-                      ? 'grid grid-cols-1 gap-6 lg:col-span-6'
-                      : 'grid grid-cols-1 gap-6 sm:grid-cols-2 lg:col-span-12'
+                      ? 'grid min-w-0 grid-cols-1 gap-6 lg:col-span-6'
+                      : 'grid min-w-0 grid-cols-1 gap-6 sm:grid-cols-2 lg:col-span-12'
                   }
                 >
                   {company.images.map((img, index) => (
@@ -104,26 +103,26 @@ export default function About() {
         </section>
       ) : null}
 
-      <section className="border-y border-[#224229]/12 bg-white/70 py-14 sm:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+      <section className="section-padding border-y border-[#224229]/12 bg-white/70">
+        <div className="site-container">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:gap-8">
             {company.mission ? (
-              <div className="rounded-2xl border border-[#224229]/12 bg-white p-7 sm:p-8">
+              <div className="min-w-0 rounded-2xl border border-[#224229]/12 bg-white p-6 sm:p-8">
                 <h2 className="font-display text-2xl font-semibold text-[#224229]">
                   Our Mission
                 </h2>
-                <p className="mt-3 text-base leading-relaxed text-[#252A24]/85">
+                <p className="mt-3 text-base leading-relaxed text-[#252A24]/85 sm:text-lg">
                   {company.mission}
                 </p>
               </div>
             ) : null}
 
             {company.vision ? (
-              <div className="rounded-2xl border border-[#224229]/12 bg-white p-7 sm:p-8">
+              <div className="min-w-0 rounded-2xl border border-[#224229]/12 bg-white p-6 sm:p-8">
                 <h2 className="font-display text-2xl font-semibold text-[#224229]">
                   Our Vision
                 </h2>
-                <p className="mt-3 text-base leading-relaxed text-[#252A24]/85">
+                <p className="mt-3 text-base leading-relaxed text-[#252A24]/85 sm:text-lg">
                   {company.vision}
                 </p>
               </div>
@@ -133,15 +132,15 @@ export default function About() {
       </section>
 
       {company.values.length > 0 ? (
-        <section className="py-14 sm:py-20">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <section className="section-padding">
+          <div className="site-container">
             <SectionHeading title="Our Values" />
 
-            <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
+            <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3 xl:gap-7">
               {company.values.map((value, index) => (
                 <div
                   key={`${value.title}-${index}`}
-                  className="rounded-2xl border border-[#224229]/12 bg-white p-6 transition-colors hover:border-[#FF6F61]/55"
+                  className="min-w-0 rounded-2xl border border-[#224229]/12 bg-white p-6 transition-colors hover:border-[#FF6F61]/55 xl:p-7"
                 >
                   <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-[#224229]">
                     <span className="h-1.5 w-1.5 rounded-full bg-[#FF6F61]" aria-hidden="true" />
@@ -151,7 +150,7 @@ export default function About() {
                     {value.title}
                   </h3>
                   {value.description ? (
-                    <p className="mt-2 text-sm leading-relaxed text-[#252A24]/80">
+                    <p className="mt-2 text-sm leading-relaxed text-[#252A24]/80 sm:text-base">
                       {value.description}
                     </p>
                   ) : null}

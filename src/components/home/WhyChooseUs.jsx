@@ -9,26 +9,26 @@ export default function WhyChooseUs({ data }) {
   }
 
   return (
-    <section className="py-16 sm:py-20">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section className="section-padding">
+      <div className="site-container">
         <SectionHeading title={data.heading} description={data.description} />
 
-        <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-8 grid grid-cols-1 gap-5 sm:mt-10 sm:grid-cols-2 lg:grid-cols-4 xl:gap-6">
           {data.items.map((item, index) => {
             const IconComponent = ICONS[index % ICONS.length];
             return (
               <div
                 key={`${item.title}-${index}`}
-                className="flex flex-col rounded-2xl border border-[#224229]/12 bg-white p-6 transition-colors hover:border-[#FF6F61]/55"
+                className="flex min-w-0 flex-col rounded-2xl border border-[#224229]/12 bg-white p-6 transition-colors hover:border-[#FF6F61]/55 xl:p-7"
               >
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#F8F4E3] text-[#FF6F61]">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#F8F4E3] text-[#FF6F61]">
                   <IconComponent size={22} weight="regular" aria-hidden="true" />
                 </div>
-                <h3 className="mt-5 font-display text-lg font-semibold text-[#224229]">
+                <h3 className="mt-5 font-display text-lg font-semibold text-[#224229] xl:text-xl">
                   {item.title}
                 </h3>
                 {item.description ? (
-                  <p className="mt-2 text-sm leading-relaxed text-[#252A24]/80">
+                  <p className="mt-2 text-sm leading-relaxed text-[#252A24]/80 sm:text-base">
                     {item.description}
                   </p>
                 ) : null}

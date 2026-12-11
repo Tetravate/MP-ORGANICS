@@ -8,10 +8,10 @@ export default function AboutPreview({ introSection }) {
   if (!introSection) return null;
 
   return (
-    <section className="border-y border-[#224229]/12 bg-white py-16 sm:py-20">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
-          <div className="lg:col-span-5">
+    <section className="section-padding border-y border-[#224229]/12 bg-white">
+      <div className="site-container">
+        <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-12 md:gap-10 xl:gap-16">
+          <div className="min-w-0 md:col-span-5 lg:col-span-5">
             <div className="overflow-hidden rounded-2xl border border-[#224229]/12 bg-[#F8F4E3] shadow-sm">
               {introSection.image && !imgError ? (
                 <img
@@ -29,19 +29,24 @@ export default function AboutPreview({ introSection }) {
             </div>
           </div>
 
-          <div className="lg:col-span-7">
-            <h2 className="font-display text-3xl font-semibold tracking-tight text-[#224229] sm:text-4xl">
+          <div className="min-w-0 md:col-span-7 lg:col-span-7">
+            <h2 className="heading-section font-semibold text-[#224229]">
               {introSection.heading}
             </h2>
             {introSection.body ? (
-              <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#252A24]/85 sm:text-lg">
+              <p className="text-lead mt-4 max-w-[60ch] text-[#252A24]/85">
                 {introSection.body}
               </p>
             ) : null}
 
             {introSection.ctaText && introSection.ctaLink ? (
               <div className="mt-7">
-                <Button to={introSection.ctaLink} variant="primary" size="md">
+                <Button
+                  to={introSection.ctaLink}
+                  variant="primary"
+                  size="md"
+                  className="w-full sm:w-auto"
+                >
                   <span>{introSection.ctaText}</span>
                   <ArrowRight size={16} weight="bold" aria-hidden="true" />
                 </Button>

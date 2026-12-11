@@ -15,8 +15,8 @@ export default function Videos() {
           title="Videos"
           description="MP ORGANICS video updates."
         />
-        <section className="py-16 sm:py-24">
-          <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+        <section className="section-padding">
+          <div className="site-container max-w-3xl">
             <EmptyState
               title="Videos Section Unavailable"
               description="The video gallery is currently disabled in site settings."
@@ -36,21 +36,21 @@ export default function Videos() {
         description={videos.description || 'Explore videos from MP ORGANICS.'}
       />
 
-      <section className="border-b border-[#224229]/12 bg-[#F8F4E3] py-12 sm:py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h1 className="font-display text-4xl font-bold tracking-tight text-[#224229] sm:text-5xl">
+      <section className="page-header-padding border-b border-[#224229]/12 bg-[#F8F4E3]">
+        <div className="site-container">
+          <h1 className="heading-page font-bold text-[#224229]">
             {videos.heading}
           </h1>
           {videos.description ? (
-            <p className="mt-3 max-w-2xl text-base leading-relaxed text-[#252A24]/80 sm:text-lg">
+            <p className="text-lead mt-3 max-w-2xl text-[#252A24]/80">
               {videos.description}
             </p>
           ) : null}
         </div>
       </section>
 
-      <section className="py-12 sm:py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section className="section-padding">
+        <div className="site-container">
           <VideoGallery
             playlistId={videos.playlistId}
             maxVideos={videos.maxVideos}
