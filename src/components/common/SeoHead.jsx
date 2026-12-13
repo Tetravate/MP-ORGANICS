@@ -24,11 +24,15 @@ function setCanonicalLink(url) {
   link.setAttribute('href', url);
 }
 
-export default function SeoHead({ title, description, image }) {
+export default function SeoHead({ title, description, image, exactTitle = false }) {
   const { pathname } = useLocation();
 
   useEffect(() => {
-    const fullTitle = title ? `${title} | ${siteConfig.siteName}` : siteConfig.defaultTitle;
+    const fullTitle = title
+      ? exactTitle
+        ? title
+        : `${title} | ${siteConfig.siteName}`
+      : siteConfig.defaultTitle;
     document.title = fullTitle;
 
     const metaDesc = description || siteConfig.defaultDescription;
