@@ -107,6 +107,26 @@ export function validateContentData(rootDir) {
         assertLocalImageExists(publicDir, img?.src, `company.images[${idx}]`, errors);
       });
     }
+    if (company.hero?.image) {
+      assertLocalImageExists(publicDir, company.hero.image, 'company.hero.image', errors);
+    }
+    if (Array.isArray(company.whatWeDo?.items)) {
+      company.whatWeDo.items.forEach((item, idx) => {
+        if (item?.image) {
+          assertLocalImageExists(publicDir, item.image, `company.whatWeDo.items[${idx}].image`, errors);
+        }
+      });
+    }
+    if (Array.isArray(company.values)) {
+      company.values.forEach((item, idx) => {
+        if (item?.image) {
+          assertLocalImageExists(publicDir, item.image, `company.values[${idx}].image`, errors);
+        }
+      });
+    }
+    if (company.commitment?.image) {
+      assertLocalImageExists(publicDir, company.commitment.image, 'company.commitment.image', errors);
+    }
   }
 
   // 3. Validate homepage.json
@@ -119,6 +139,13 @@ export function validateContentData(rootDir) {
     }
     if (homepage.introSection?.image) {
       assertLocalImageExists(publicDir, homepage.introSection.image, 'homepage.introSection.image', errors);
+    }
+    if (Array.isArray(homepage.whyChooseUs?.items)) {
+      homepage.whyChooseUs.items.forEach((item, idx) => {
+        if (item?.image) {
+          assertLocalImageExists(publicDir, item.image, `homepage.whyChooseUs.items[${idx}].image`, errors);
+        }
+      });
     }
   }
 

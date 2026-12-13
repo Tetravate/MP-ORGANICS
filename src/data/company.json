@@ -1,30 +1,92 @@
 {
   "companyName": "MP ORGANICS",
   "branchManager": "Mr. PONRAJ.J",
-  "tagline": "Natural & Organic Products — Anaimalayanpatti, Theni",
-  "introduction": "Placeholder company introduction: MP ORGANICS supplies natural and organic products from Anaimalayanpatti, Theni, Tamil Nadu. Update this introduction in Pages CMS with your verified company overview.",
-  "aboutContent": "Placeholder company background: Replace this section in Pages CMS with the verified background of MP ORGANICS, including product focus areas and customer service details.",
-  "mission": "Placeholder mission statement: Deliver dependable, cleanly handled natural products while maintaining clear and responsive support for every customer.",
-  "vision": "Placeholder vision statement: Build lasting customer trust through honest sourcing, straightforward quality, and accessible natural staples.",
+  "tagline": "Your Agricultural Needs, Our Product Guidance.",
+  "introduction": "MP ORGANICS is an agricultural products retail and distribution business based in Annaimalayanpatti, Theni, Tamil Nadu. We serve farmers and agricultural customers by providing access to a range of agricultural products, clear product information, and direct customer assistance.",
+  "aboutContent": "Rooted in Annaimalayanpatti, Theni, MP ORGANICS focuses on serving the needs of farmers and agricultural customers through a range of agricultural products.\n\nWe believe that finding the right products and understanding their applications should be straightforward. Through our product range, accessible information, and customer assistance, we aim to make the purchasing experience easier for the agricultural community.\n\nOur focus remains on product quality, customer relationships, and supporting the everyday requirements of agriculture.",
+  "mission": "Provide farmers and agricultural customers with reliable access to agricultural products, straightforward product information, and responsive personal support.",
+  "vision": "Support everyday agricultural needs in our community through dependable product distribution, clear communication, and lasting customer relationships.",
+  "hero": {
+    "eyebrow": "MP ORGANICS • Annaimalayanpatti, Theni",
+    "heading": "Supporting Agriculture with the Right Products",
+    "description": "MP ORGANICS is an agricultural products retail and distribution business based in Annaimalayanpatti, Theni, Tamil Nadu. We serve farmers and agricultural customers by providing access to a range of agricultural products, clear product information, and direct customer assistance.",
+    "tagline": "Your Agricultural Needs, Our Product Guidance.",
+    "image": "/images/banners/hero-organic.webp",
+    "imageAlt": "MP Organics agricultural product containers PLANT PET Seaweed Gel, GREEN TRACK, BIO ENERGY, and QUICKER displayed in front of sunlit crop fields",
+    "primaryCtaText": "Explore Our Products",
+    "primaryCtaLink": "/products",
+    "secondaryCtaText": "Contact Us",
+    "secondaryCtaLink": "/contact"
+  },
+  "whatWeDo": {
+    "heading": "Products and Support for Agriculture",
+    "description": "Making agricultural products and information accessible to customers.",
+    "items": [
+      {
+        "title": "Agricultural Product Distribution",
+        "description": "We make a range of agricultural products available to farmers and agricultural customers through retail and distribution.",
+        "image": "/images/company/about-distribution.webp",
+        "imageAlt": "PLANT PET Seaweed Gel, GREEN TRACK, BIO ENERGY, and QUICKER agricultural containers arranged on a wooden farm table"
+      },
+      {
+        "title": "Product Information",
+        "description": "We help customers explore available products, understand their intended applications, and find relevant product details.",
+        "image": "/images/company/about-product-info.webp",
+        "imageAlt": "Printed agricultural product specification sheet placed beside a GREEN TRACK container"
+      },
+      {
+        "title": "Customer Assistance",
+        "description": "We provide direct assistance to customers with product-related questions and enquiries.",
+        "image": "/images/company/about-customer-assistance.webp",
+        "imageAlt": "Two agricultural community members examining healthy green crop foliage together in morning light"
+      }
+    ]
+  },
+  "valuesHeading": "What Guides Us",
   "values": [
     {
-      "title": "Honest Sourcing",
-      "description": "Placeholder value: Share accurate product details and maintain transparent sourcing practices."
+      "title": "Product Quality",
+      "description": "We place importance on the quality and suitability of the products offered to our customers.",
+      "image": "/images/products/plant-pet-front.webp",
+      "imageAlt": "PLANT PET Seaweed Gel agricultural container on a wooden table"
     },
     {
-      "title": "Clean Handling",
-      "description": "Placeholder value: Maintain careful storage and hygienic packaging from intake to dispatch."
+      "title": "Customer Support",
+      "description": "We value customer relationships and aim to provide helpful assistance whenever customers need information.",
+      "image": "/images/company/why-enquiries.webp",
+      "imageAlt": "Smartphone displaying a clean messaging interface on a wooden farm table"
     },
     {
-      "title": "Responsive Support",
-      "description": "Placeholder value: Assist household and trade customers directly by phone, WhatsApp, or enquiry form."
+      "title": "Agriculture Focus",
+      "description": "Our business is centred on serving farmers and customers involved in agricultural activities.",
+      "image": "/images/company/why-agriculture.webp",
+      "imageAlt": "Healthy young green crop seedling growing in dark fertile agricultural soil"
+    },
+    {
+      "title": "Clear Communication",
+      "description": "We believe accessible product information helps customers make informed decisions.",
+      "image": "/images/products/green-track-back.webp",
+      "imageAlt": "GREEN TRACK container back label showing clear composition, dosage, and crop recommendations"
     }
   ],
+  "commitment": {
+    "heading": "Committed to Serving Agricultural Communities",
+    "body": "At MP ORGANICS, we understand the importance of access to relevant agricultural products and dependable customer assistance.\n\nWe aim to serve our customers through a practical product range, clear communication, and responsive support. Our goal is to make it easier for farmers and agricultural customers to explore products and connect with us for their requirements.",
+    "image": "/images/company/about-commitment.webp",
+    "imageAlt": "Expansive green agricultural crop rows beneath misty hills in warm morning sunlight",
+    "ctaText": "Explore Our Products",
+    "ctaLink": "/products"
+  },
+  "locationSection": {
+    "heading": "Connect With MP ORGANICS",
+    "description": "Looking for agricultural products or need assistance? Get in touch with our team.",
+    "locationLabel": "Annaimalayanpatti, Theni, Tamil Nadu, India"
+  },
   "images": [
     {
-      "src": "/images/company/company-showcase.webp",
-      "alt": "Sunlit natural product sorting and preparation table with woven baskets and fresh botanicals",
-      "caption": "Placeholder company image — replace with verified facility or team photographs in Pages CMS."
+      "src": "/images/company/about-who-we-are.webp",
+      "alt": "Farmer crouching beside neat rows of lush green crops in warm morning sunlight with misty hills in the background",
+      "caption": "Serving farmers and agricultural customers in Annaimalayanpatti, Theni, Tamil Nadu."
     }
   ]
 }

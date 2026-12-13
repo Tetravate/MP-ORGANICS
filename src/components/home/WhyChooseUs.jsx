@@ -1,9 +1,12 @@
-import { Leaf, CheckCircle, Package, ChatCircleDots } from '@phosphor-icons/react';
+import { useState } from 'react';
+import { Plant, Package, ClipboardText, ChatCircleDots } from '@phosphor-icons/react';
 import SectionHeading from '../common/SectionHeading';
 
-const ICONS = [Leaf, CheckCircle, Package, ChatCircleDots];
+const FALLBACK_ICONS = [Plant, Package, ClipboardText, ChatCircleDots];
 
 export default function WhyChooseUs({ data }) {
+  const [failedImages, setFailedImages] = useState({});
+
   if (!data || !Array.isArray(data.items) || data.items.length === 0) {
     return null;
   }
@@ -11,28 +14,51 @@ export default function WhyChooseUs({ data }) {
   return (
     <section className="section-padding">
       <div className="site-container">
-        <SectionHeading title={data.heading} description={data.description} />
+        <SectionHeading
+          title={data.heading}
+          description={data.description}
+          titleClassName="text-[#1E3D2B]"
+        />
 
         <div className="mt-8 grid grid-cols-1 gap-5 sm:mt-10 sm:grid-cols-2 lg:grid-cols-4 xl:gap-6">
           {data.items.map((item, index) => {
-            const IconComponent = ICONS[index % ICONS.length];
+            const FallbackIcon = FALLBACK_ICONS[index % FALLBACK_ICONS.length];
+            const showImage = Boolean(item.image) && !failedImages[index];
+
             return (
-              <div
+              <article
                 key={`${item.title}-${index}`}
-                className="flex min-w-0 flex-col rounded-2xl border border-[#224229]/12 bg-white p-6 transition-colors hover:border-[#FF6F61]/55 xl:p-7"
+                className="group flex h-full min-w-0 flex-col rounded-2xl border border-[#1E3D2B]/12 bg-white p-6 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#8B5CF6]/45 hover:shadow-md xl:p-7"
               >
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#F8F4E3] text-[#FF6F61]">
-                  <IconComponent size={22} weight="regular" aria-hidden="true" />
+                <div className="h-24 w-24 shrink-0 overflow-hidden rounded-xl border border-[#1E3D2B]/12 bg-[#E8DCC4]/60 ring-2 ring-[#E8DCC4]/80 transition-colors duration-200 group-hover:ring-[#8B5CF6]/35">
+                  {showImage ? (
+                    <img
+                      src={item.image}
+                      alt={item.imageAlt || item.title}
+                      width="96"
+                      height="96"
+                      loading="lazy"
+                      onError={() =>
+                        setFailedImages((prev) => ({ ...prev, [index]: true }))
+                      }
+                      className="h-full w-full object-cover"
+                    />
+                  ) : (
+                    <div className="flex h-full w-full items-center justify-center text-[#8B5CF6]">
+                      <FallbackIcon size={28} weight="regular" aria-hidden="true" />
+                    </div>
+                  )}
                 </div>
-                <h3 className="mt-5 font-display text-lg font-semibold text-[#224229] xl:text-xl">
+
+                <h3 className="mt-5 break-words font-display text-lg font-semibold tracking-tight text-[#1E3D2B] xl:text-xl">
                   {item.title}
                 </h3>
                 {item.description ? (
-                  <p className="mt-2 text-sm leading-relaxed text-[#252A24]/80 sm:text-base">
+                  <p className="mt-2.5 break-words text-sm leading-relaxed text-[#252A24]/80 sm:text-[15px]">
                     {item.description}
                   </p>
                 ) : null}
-              </div>
+              </article>
             );
           })}
         </div>

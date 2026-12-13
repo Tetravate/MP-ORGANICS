@@ -121,6 +121,9 @@ content:
         label: Vision
         type: text
         required: true
+      - name: valuesHeading
+        label: Core Values Section Heading
+        type: string
       - name: values
         label: Core Values
         type: object
@@ -134,6 +137,126 @@ content:
             label: Value Description
             type: text
             required: true
+          - name: image
+            label: Value Image
+            type: image
+            options:
+              media: company
+              extensions: [webp, jpg, jpeg, png]
+              rename: safe
+          - name: imageAlt
+            label: Value Image Alt Text
+            type: string
+      - name: hero
+        label: About Hero Section
+        type: object
+        fields:
+          - name: eyebrow
+            label: Eyebrow Label
+            type: string
+          - name: heading
+            label: Hero Heading
+            type: string
+          - name: description
+            label: Hero Description
+            type: text
+          - name: tagline
+            label: Supporting Tagline
+            type: string
+          - name: image
+            label: Hero Image
+            type: image
+            options:
+              media: banners
+              extensions: [webp, jpg, jpeg, png]
+              rename: safe
+          - name: imageAlt
+            label: Hero Image Alt Text
+            type: string
+          - name: primaryCtaText
+            label: Primary CTA Text
+            type: string
+          - name: primaryCtaLink
+            label: Primary CTA Destination
+            type: string
+          - name: secondaryCtaText
+            label: Secondary CTA Text
+            type: string
+          - name: secondaryCtaLink
+            label: Secondary CTA Destination
+            type: string
+      - name: whatWeDo
+        label: What We Do Section
+        type: object
+        fields:
+          - name: heading
+            label: Section Heading
+            type: string
+          - name: description
+            label: Section Subheading
+            type: text
+          - name: items
+            label: Activity Cards
+            type: object
+            list: true
+            fields:
+              - name: title
+                label: Card Title
+                type: string
+                required: true
+              - name: description
+                label: Card Description
+                type: text
+                required: true
+              - name: image
+                label: Card Image
+                type: image
+                options:
+                  media: company
+                  extensions: [webp, jpg, jpeg, png]
+                  rename: safe
+              - name: imageAlt
+                label: Card Image Alt Text
+                type: string
+      - name: commitment
+        label: Commitment Banner Section
+        type: object
+        fields:
+          - name: heading
+            label: Section Heading
+            type: string
+          - name: body
+            label: Section Copy
+            type: text
+          - name: image
+            label: Background Image
+            type: image
+            options:
+              media: company
+              extensions: [webp, jpg, jpeg, png]
+              rename: safe
+          - name: imageAlt
+            label: Background Image Alt Text
+            type: string
+          - name: ctaText
+            label: CTA Button Text
+            type: string
+          - name: ctaLink
+            label: CTA Button Destination
+            type: string
+      - name: locationSection
+        label: Location & Contact Section
+        type: object
+        fields:
+          - name: heading
+            label: Section Heading
+            type: string
+          - name: description
+            label: Section Description
+            type: text
+          - name: locationLabel
+            label: Location Summary Label
+            type: string
       - name: images
         label: Company Photographs
         type: object
@@ -271,6 +394,16 @@ content:
                 label: Description
                 type: text
                 required: true
+              - name: image
+                label: Card Image
+                type: image
+                options:
+                  media: company
+                  extensions: [webp, jpg, jpeg, png]
+                  rename: safe
+              - name: imageAlt
+                label: Card Image Alt Text
+                type: string
       - name: contactCta
         label: Contact Call-to-Action
         type: object

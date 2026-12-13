@@ -61,15 +61,15 @@ export default function Hero({ hero }) {
                 <img
                   src={hero.image}
                   alt={hero.imageAlt || hero.heading}
-                  width="1376"
-                  height="768"
+                  width="1248"
+                  height="832"
                   loading="eager"
                   fetchPriority="high"
                   onError={() => setImgError(true)}
-                  className="aspect-[16/10] w-full object-cover"
+                  className="aspect-[3/2] w-full object-cover"
                 />
               ) : (
-                <div className="aspect-[16/10] w-full bg-[#F8F4E3]" />
+                <div className="aspect-[3/2] w-full bg-[#F8F4E3]" />
               )}
             </div>
           </div>

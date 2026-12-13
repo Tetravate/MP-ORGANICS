@@ -59,6 +59,8 @@ export function getCompanyInfo() {
     .map((item) => ({
       title: asString(item.title),
       description: asString(item.description),
+      image: asString(item.image),
+      imageAlt: asString(item.imageAlt, asString(item.title)),
     }));
 
   const images = asArray(data.images)
@@ -69,6 +71,12 @@ export function getCompanyInfo() {
       caption: asString(item.caption),
     }));
 
+  const hero = data.hero && typeof data.hero === 'object' ? data.hero : {};
+  const whatWeDo = data.whatWeDo && typeof data.whatWeDo === 'object' ? data.whatWeDo : {};
+  const commitment = data.commitment && typeof data.commitment === 'object' ? data.commitment : {};
+  const locationSection =
+    data.locationSection && typeof data.locationSection === 'object' ? data.locationSection : {};
+
   return {
     companyName: asString(data.companyName, 'MP ORGANICS'),
     branchManager: asString(data.branchManager),
@@ -77,8 +85,49 @@ export function getCompanyInfo() {
     aboutContent: asString(data.aboutContent),
     mission: asString(data.mission),
     vision: asString(data.vision),
+    valuesHeading: asString(data.valuesHeading, 'What Guides Us'),
     values,
     images,
+    hero: {
+      eyebrow: asString(hero.eyebrow),
+      heading: asString(hero.heading, 'Supporting Agriculture with the Right Products'),
+      description: asString(hero.description) || asString(data.introduction),
+      tagline: asString(hero.tagline) || asString(data.tagline),
+      image: asString(hero.image),
+      imageAlt: asString(hero.imageAlt, 'MP ORGANICS'),
+      primaryCtaText: asString(hero.primaryCtaText, 'Explore Our Products'),
+      primaryCtaLink: asString(hero.primaryCtaLink, '/products'),
+      secondaryCtaText: asString(hero.secondaryCtaText, 'Contact Us'),
+      secondaryCtaLink: asString(hero.secondaryCtaLink, '/contact'),
+    },
+    whatWeDo: {
+      heading: asString(whatWeDo.heading, 'Products and Support for Agriculture'),
+      description: asString(whatWeDo.description),
+      items: asArray(whatWeDo.items)
+        .filter((item) => item && typeof item === 'object' && asString(item.title))
+        .map((item) => ({
+          title: asString(item.title),
+          description: asString(item.description),
+          image: asString(item.image),
+          imageAlt: asString(item.imageAlt, asString(item.title)),
+        })),
+    },
+    commitment: {
+      heading: asString(commitment.heading, 'Committed to Serving Agricultural Communities'),
+      body: asString(commitment.body),
+      image: asString(commitment.image),
+      imageAlt: asString(commitment.imageAlt, 'Agricultural field landscape'),
+      ctaText: asString(commitment.ctaText, 'Explore Our Products'),
+      ctaLink: asString(commitment.ctaLink, '/products'),
+    },
+    locationSection: {
+      heading: asString(locationSection.heading, 'Connect With MP ORGANICS'),
+      description: asString(locationSection.description),
+      locationLabel: asString(
+        locationSection.locationLabel,
+        'Annaimalayanpatti, Theni, Tamil Nadu, India'
+      ),
+    },
   };
 }
 
@@ -128,6 +177,8 @@ export function getHomepageContent() {
         .map((item) => ({
           title: asString(item.title),
           description: asString(item.description),
+          image: asString(item.image),
+          imageAlt: asString(item.imageAlt, asString(item.title)),
         })),
     },
     contactCta: {

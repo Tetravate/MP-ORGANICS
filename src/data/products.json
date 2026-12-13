@@ -1,61 +1,127 @@
 [
   {
     "id": "product-001",
-    "name": "Cold-Pressed Groundnut Oil (Placeholder)",
-    "slug": "cold-pressed-groundnut-oil",
-    "category": "Oils",
-    "shortDescription": "Placeholder product description: unrefined, cold-pressed oil suitable for everyday culinary use.",
-    "description": "This is a placeholder product entry for MP Organics. Replace this text via Pages CMS with your verified product overview, sourcing details, packaging options, and usage notes.",
-    "image": "/images/products/sample-cold-pressed-oil.webp",
-    "imageAlt": "Amber glass bottle of golden cold-pressed organic oil with botanical leaves",
-    "gallery": [],
+    "name": "Green Track",
+    "slug": "green-track",
+    "category": "Botanical Promoters",
+    "shortDescription": "Botanical plant growth promoter with zinc and manganese nutrients to support carbohydrate metabolism, root vigour, and higher crop yield.",
+    "description": "Green Track is a botanical promoter formulated for agricultural use across field, vegetable, fruit, spice, and plantation crops. It supports carbohydrate metabolism, protein synthesis, and vigorous root development while helping maintain deep green foliage and uniform ripening.\n\nRegular foliar application helps reduce leaf fall, fruit drop, and wilting under field stress while stimulating balanced vegetative growth and overall crop vigour.\n\nApplication Guide: Shake well before use and perform a miscibility test before first application. General foliar dosage is 2 ml per litre of water (2-3 sprays at 5-day intervals), spraying uniformly to cover the entire plant. For beans, pulses, groundnut, cotton, and oil seeds use 10-20 ml per 10 litres of water; for paddy, spices, flowers, fruits, and vegetables use 5-10 ml per 10 litres of water.",
+    "image": "/images/products/green-track-front.webp",
+    "imageAlt": "Green Track 5-litre white agricultural container front label with botanical leaf graphics",
+    "gallery": [
+      "/images/products/green-track-back.webp"
+    ],
     "featured": true,
     "published": true,
     "sortOrder": 1,
     "additionalInfo": [
       {
-        "label": "Placeholder Note",
-        "value": "Replace with verified pack sizes, origin, and storage details in Pages CMS"
+        "label": "Pack Size",
+        "value": "5 Litres"
+      },
+      {
+        "label": "MRP",
+        "value": "₹2,900/-"
+      },
+      {
+        "label": "Composition",
+        "value": "MN (Zn): 19%, Soluble Zinc: 5.5%, LUPPROX Base: 80%"
+      },
+      {
+        "label": "Dosage",
+        "value": "2 ml/litre of water (5-20 ml per 10 L based on crop; 2-3 sprays at 5-day intervals)"
+      },
+      {
+        "label": "Suitable Crops",
+        "value": "Beans, pulses, groundnut, cotton, oil seeds, paddy, spices, flowers, fruits, and vegetables"
+      },
+      {
+        "label": "Shelf Life & Origin",
+        "value": "3 years from mfg. date (Packed & Marketed by T.L.N. Agro Tech, Tirunelveli)"
       }
     ]
   },
   {
     "id": "product-002",
-    "name": "Raw Forest Honey (Placeholder)",
-    "slug": "raw-forest-honey",
-    "category": "Natural Sweeteners",
-    "shortDescription": "Placeholder product description: minimally filtered natural honey ready for retail or bulk supply.",
-    "description": "This is a placeholder product entry for MP Organics. Replace this text via Pages CMS with your verified product overview, harvest notes, packaging formats, and ordering information.",
-    "image": "/images/products/sample-raw-honey.webp",
-    "imageAlt": "Clear glass jar of raw golden honey with a wooden dipper",
-    "gallery": [],
+    "name": "Plant Pet Seaweed Gel",
+    "slug": "plant-pet-seaweed-gel",
+    "category": "Seaweed Bio-Stimulants",
+    "shortDescription": "Dual-purpose organic seaweed gel enriched with botanical nutrient extracts and plant proteins for foliar spray and soil application.",
+    "description": "Plant Pet Seaweed Gel is a concentrated organic seaweed bio-stimulant designed as a dual-purpose plant food for both foliar spraying and soil application. Combining organic seaweed extract with botanical nutrient extracts, plant proteins, and organic matter, it supplies naturally occurring bio-active compounds and amino acids that strengthen root establishment and nutrient absorption.\n\nIts gel formulation helps support healthy vegetative growth, flowering, fruit set, and resilience against seasonal moisture and temperature stress across a wide variety of horticultural and field crops.\n\nApplication Guide: Shake well before use and perform a small-scale compatibility test before first mixing. Dilute at 1 ml per litre of water and apply 2-4 sprays at 15-20 day intervals covering plant surfaces evenly, or apply directly to the root zone.",
+    "image": "/images/products/plant-pet-front.webp",
+    "imageAlt": "Plant Pet Seaweed Gel 5-litre white agricultural container front label showing fresh vegetables and foliage",
+    "gallery": [
+      "/images/products/plant-pet-back.webp"
+    ],
     "featured": true,
     "published": true,
     "sortOrder": 2,
     "additionalInfo": [
       {
-        "label": "Placeholder Note",
-        "value": "Update with actual net weight and packaging specifications"
+        "label": "Net Volume",
+        "value": "5 Litres"
+      },
+      {
+        "label": "MRP",
+        "value": "₹3,200/- (Incl. of all taxes)"
+      },
+      {
+        "label": "Composition",
+        "value": "Organic Seaweed 22%, Botanical Nutrient Extract 15%, Plant Protein 18%, Organic Matter 15%, Emulsifier 30%"
+      },
+      {
+        "label": "Dosage",
+        "value": "1 ml/litre of water (2-4 foliar sprays at 15-20 day intervals or soil application)"
+      },
+      {
+        "label": "Suitable Crops",
+        "value": "Cotton, grapes, oil seeds, beans, pulses, groundnut, paddy, spices, chilli, brinjal, tomato, citrus, tea, vegetables, and fruits"
+      },
+      {
+        "label": "Shelf Life & Origin",
+        "value": "3 years from mfg. date (Packed & Marketed by T.L.N. Agro Tech, Tirunelveli)"
       }
     ]
   },
   {
     "id": "product-003",
-    "name": "Whole Organic Spices (Placeholder)",
-    "slug": "whole-organic-spices",
-    "category": "Spices & Herbs",
-    "shortDescription": "Placeholder product description: cleaned, sun-dried whole spices prepared for trade and household use.",
-    "description": "This is a placeholder product entry for MP Organics. Replace this text via Pages CMS with your verified spice varieties, grade details, packaging options, and minimum order quantities.",
-    "image": "/images/products/sample-herbal-spices.webp",
-    "imageAlt": "Ceramic bowls containing turmeric root, green cardamom pods, and cinnamon sticks",
-    "gallery": [],
+    "name": "Quicker",
+    "slug": "quicker",
+    "category": "Botanical Promoters",
+    "shortDescription": "Fermented botanical growth promoter blending humic and fulvic acids, marine protein, B vitamins, and herbal extracts for uniform crop growth.",
+    "description": "Quicker is a botanical growth promoter produced using multi-level still fermentation technology. It combines marine protein, B vitamins, and botanical herbal extracts with humic acid, fulvic acid, potassium nutrient extract, enzymes, and stabilized organic nitrogen.\n\nFormulated to promote uniform vegetative development, stronger root activity, and improved nutrient uptake, Quicker supports healthier flowering and substantial gains in overall crop output across field and horticultural crops.\n\nApplication Guide: Perform a miscibility test before first application and keep away from children. Mix 2 ml per litre of water and apply 2-3 sprays at 5-10 day intervals, spraying uniformly and thoroughly to cover the entire plant.",
+    "image": "/images/products/quicker-front.webp",
+    "imageAlt": "Quicker white agricultural liquid container with red cap and purple front label",
+    "gallery": [
+      "/images/products/quicker-back.webp"
+    ],
     "featured": true,
     "published": true,
     "sortOrder": 3,
     "additionalInfo": [
       {
-        "label": "Placeholder Note",
-        "value": "Replace with actual spice varieties and pack sizes"
+        "label": "Pack Format",
+        "value": "Agricultural Liquid Can"
+      },
+      {
+        "label": "MRP",
+        "value": "₹3,600/-"
+      },
+      {
+        "label": "Composition",
+        "value": "Humic Acid 12%, Fulvic Acid 0.4%, Potassium Nutrient Ext. 10%, Plant Protein 18%, Organic Matter 15%, N-98 & Potassium, Enzyme 10%, Emulsifiers 30%"
+      },
+      {
+        "label": "Dosage",
+        "value": "2 ml/litre of water (2-3 sprays at 5-10 day intervals)"
+      },
+      {
+        "label": "Suitable Crops",
+        "value": "Cotton, grapes, oil seeds, beans, pulses, groundnut, cereals, paddy, spices, flowers, chilli, brinjal, tomato, citrus, vegetables, and fruit trees"
+      },
+      {
+        "label": "Shelf Life & Origin",
+        "value": "3 years from mfg. date (Manufactured by TIGA Organic Pvt. Ltd., Coimbatore)"
       }
     ]
   },
@@ -70,7 +136,7 @@
     "imageAlt": "Natural kraft and linen pouch filled with clean whole grains and millets",
     "gallery": [],
     "featured": false,
-    "published": true,
+    "published": false,
     "sortOrder": 4,
     "additionalInfo": [
       {
