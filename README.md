@@ -79,6 +79,7 @@ mp-organics/
 ├── .github/workflows/ci.yml        # Automated validation, test & build workflow
 ├── scripts/validate-data.mjs       # Build-time JSON & image path validator
 ├── tests/core.test.js              # Automated unit & CMS data integrity tests
+├── vercel.json                     # Vercel SPA rewrites, security & cache headers
 ├── .env.example                    # Example environment variables
 ├── .pages.yml                      # Pages CMS schema configuration
 ├── AGENTS.md                       # Permanent AI coding agent rules
@@ -227,7 +228,16 @@ Videos are hosted on YouTube and embedded via the configured playlist (no video 
 
 ---
 
-## 13. Cloudflare Pages Deployment
+## 13. Deployment (Vercel & Cloudflare Pages)
+
+### Vercel Deployment
+`vercel.json` is configured with `npm run build` -> `dist`, SPA rewrites (`/(.*) -> /index.html`), HTTP security headers, and cache-control rules:
+1. Import this GitHub repository in **Vercel** (`https://vercel.com/new`).
+2. Keep the detected **Vite** settings (`npm run build`, output directory `dist`).
+3. Add `VITE_ENQUIRY_ENDPOINT`, `VITE_ENQUIRY_ACCESS_KEY` (if applicable), and `VITE_SITE_URL` under **Settings > Environment Variables**.
+4. Click **Deploy**. Commits to `main` (including Pages CMS saves) automatically trigger a new deployment.
+
+### Cloudflare Pages Deployment
 
 1. Connect this GitHub repository to **Cloudflare Pages**.
 2. Set build configuration:
