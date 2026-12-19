@@ -28,9 +28,9 @@ export default function WhyChooseUs({ data }) {
             return (
               <article
                 key={`${item.title}-${index}`}
-                className="group flex h-full min-w-0 flex-col rounded-2xl border border-[#1E3D2B]/12 bg-white p-6 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#8B5CF6]/45 hover:shadow-md xl:p-7"
+                className="group flex h-full min-w-0 flex-col rounded-2xl border border-[#224229]/12 bg-white p-6 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#FF6F61]/60 hover:shadow-md xl:p-7"
               >
-                <div className="h-24 w-24 shrink-0 overflow-hidden rounded-xl border border-[#1E3D2B]/12 bg-[#E8DCC4]/60 ring-2 ring-[#E8DCC4]/80 transition-colors duration-200 group-hover:ring-[#8B5CF6]/35">
+                <div className="h-24 w-24 shrink-0 overflow-hidden rounded-xl border border-[#224229]/12 bg-[#F8F4E3] ring-2 ring-[#F8F4E3] transition-colors duration-200 group-hover:ring-[#FF6F61]/45">
                   {showImage ? (
                     <img
                       src={item.image}
@@ -44,13 +44,13 @@ export default function WhyChooseUs({ data }) {
                       className="h-full w-full object-cover"
                     />
                   ) : (
-                    <div className="flex h-full w-full items-center justify-center text-[#8B5CF6]">
+                    <div className="flex h-full w-full items-center justify-center text-[#FF6F61]">
                       <FallbackIcon size={28} weight="regular" aria-hidden="true" />
                     </div>
                   )}
                 </div>
 
-                <h3 className="mt-5 break-words font-display text-lg font-semibold tracking-tight text-[#1E3D2B] xl:text-xl">
+                <h3 className="mt-5 break-words font-display text-lg font-semibold tracking-tight text-[#224229] transition-colors duration-200 group-hover:text-[#224229] xl:text-xl">
                   {item.title}
                 </h3>
                 {item.description ? (

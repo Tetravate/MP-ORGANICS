@@ -1,8 +1,8 @@
 {
   "hero": {
     "eyebrow": "MP ORGANICS",
-    "heading": "Natural and organic staples crafted for everyday trust",
-    "description": "Explore our range of products from MP ORGANICS in Anaimalayanpatti, Theni, or reach our team directly for enquiries.",
+    "heading": "Supporting Agriculture Through Thoughtful Solutions",
+    "description": "Explore our range of agricultural products from MP ORGANICS in Anaimalayanpatti, Theni, serving farmers near Madathukulam, Udumalaipet, and Theni.",
     "image": "/images/banners/hero-organic.webp",
     "imageAlt": "PLANT PET Seaweed Gel, GREEN TRACK, BIO ENERGY, and QUICKER agricultural product containers arranged on a rustic wooden plank over fertile soil with a sunlit green crop field in the background",
     "primaryCtaText": "Explore Products",
@@ -11,44 +11,44 @@
     "secondaryCtaLink": "/contact"
   },
   "featuredSection": {
-    "heading": "Featured Products",
-    "description": "Selected offerings from our current catalogue. Open any product to view details or send a direct enquiry.",
+    "heading": "Solutions Designed for Better Agriculture",
+    "description": "Explore our agricultural product portfolio. Open any product to view details or send a direct enquiry.",
     "ctaText": "View All Products",
     "ctaLink": "/products"
   },
   "introSection": {
-    "heading": "About MP ORGANICS",
-    "body": "Based in Annaimalayanpatti, Theni District, Tamil Nadu, MP ORGANICS serves farmers and agricultural customers with a dedicated range of agricultural products, clear application details, and responsive personal support.",
+    "heading": "Supporting Agriculture Through Thoughtful Solutions",
+    "body": "MP Organics is focused on agricultural products and solutions that serve the evolving needs of farmers. With an emphasis on product quality, customer relationships, and agricultural development, the company aims to contribute to a more productive and sustainable agricultural ecosystem. Committed to responsible agricultural product practices and applicable regulatory requirements.",
     "ctaText": "Learn About Us",
     "ctaLink": "/about",
     "image": "/images/company/about-shop.webp",
     "imageAlt": "MP ORGANICS agricultural retail shop interior with stocked shelves and four featured product containers displayed on the front counter"
   },
   "whyChooseUs": {
-    "heading": "Why Choose MP ORGANICS",
+    "heading": "Why Choose MP Organics?",
     "description": "Discover our range of agricultural products, explore their applications and connect with us for the information you need.",
     "items": [
       {
-        "title": "Agriculture Focused",
-        "description": "Products focused on agricultural applications and supporting everyday farming needs.",
+        "title": "Agricultural Focus",
+        "description": "Developing solutions with agriculture and farming needs in mind.",
         "image": "/images/company/why-agriculture.webp",
         "imageAlt": "Healthy young green crop seedling growing in dark fertile farm soil under warm morning sunlight"
       },
       {
-        "title": "Dedicated Product Range",
-        "description": "Explore our range of agricultural products, with individual details and images to help you understand each product.",
+        "title": "Product-Focused Approach",
+        "description": "A portfolio of agricultural products designed for different farming requirements.",
         "image": "/images/company/why-products.webp",
         "imageAlt": "MP Organics product containers PLANT PET Seaweed Gel, GREEN TRACK, BIO ENERGY, and QUICKER arranged on a wooden farm table"
       },
       {
-        "title": "Clear Product Information",
-        "description": "Find product descriptions, applications and relevant details to make informed product enquiries.",
+        "title": "Customer Support",
+        "description": "Helping customers understand product information and usage.",
         "image": "/images/company/why-info.webp",
         "imageAlt": "Printed product specification and usage sheet placed beside a GREEN TRACK agricultural container"
       },
       {
-        "title": "Easy Customer Enquiries",
-        "description": "Have questions about a product? Reach out to our team directly through phone or WhatsApp.",
+        "title": "Commitment to Agriculture",
+        "description": "Supporting agricultural practices through product-focused solutions.",
         "image": "/images/company/why-enquiries.webp",
         "imageAlt": "Smartphone showing a clean messaging interface on a wooden table with a green farm field in the background"
       }

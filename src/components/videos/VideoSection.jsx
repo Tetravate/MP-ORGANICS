@@ -1,7 +1,7 @@
-import { ArrowRight } from '@phosphor-icons/react';
+import { ArrowRight, PlayCircle } from '@phosphor-icons/react';
 import Button from '../common/Button';
 import SectionHeading from '../common/SectionHeading';
-import VideoGallery from './VideoGallery';
+import YouTubeEmbed from './YouTubeEmbed';
 import { getVideoSettings } from '../../services/contentService';
 
 export default function VideoSection() {
@@ -12,25 +12,45 @@ export default function VideoSection() {
   }
 
   return (
-    <section className="section-padding border-t border-[#224229]/12 bg-white/60">
+    <section className="section-padding border-t border-[#224229]/12 bg-white/70">
       <div className="site-container">
-        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <SectionHeading title={videos.heading} description={videos.description} />
-          <div className="shrink-0">
-            <Button to="/videos" variant="secondary" size="md" className="w-full sm:w-auto">
-              <span>View All Videos</span>
-              <ArrowRight size={16} weight="bold" aria-hidden="true" />
-            </Button>
+        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
+          <div className="min-w-0 lg:col-span-5">
+            <SectionHeading
+              eyebrow="Video Updates"
+              title={videos.heading}
+              description={videos.description}
+            />
+            <div className="mt-6">
+              <Button to="/videos" variant="secondary" size="md" className="w-full sm:w-auto">
+                <PlayCircle size={18} weight="bold" className="text-[#FF6F61]" aria-hidden="true" />
+                <span>Open Videos Page</span>
+                <ArrowRight size={16} weight="bold" aria-hidden="true" />
+              </Button>
+            </div>
           </div>
-        </div>
 
-        <div className="mt-8 sm:mt-10">
-          <VideoGallery
-            playlistId={videos.playlistId}
-            maxVideos={videos.maxVideos}
-            hasInvalidPlaylistId={videos.hasInvalidPlaylistId}
-            heading={videos.heading}
-          />
+          <div className="min-w-0 lg:col-span-7">
+            {videos.playlistId || videos.videoId ? (
+              <div className="overflow-hidden rounded-2xl border border-[#224229]/12 bg-white p-2 shadow-sm sm:p-3">
+                <YouTubeEmbed
+                  playlistId={videos.playlistId}
+                  videoId={videos.videoId}
+                  title={videos.heading}
+                />
+              </div>
+            ) : (
+              <div className="flex aspect-video w-full flex-col items-center justify-center rounded-2xl border border-[#224229]/15 bg-[#F8F4E3] p-6 text-center">
+                <PlayCircle size={40} className="text-[#FF6F61]" aria-hidden="true" />
+                <p className="mt-3 font-display text-lg font-semibold text-[#224229]">
+                  Videos Coming Soon
+                </p>
+                <p className="mt-1 max-w-sm text-sm text-[#252A24]/75">
+                  Add a YouTube video link or playlist ID in Pages CMS to feature it here.
+                </p>
+              </div>
+            )}
+          </div>
         </div>
       </div>
     </section>

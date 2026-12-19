@@ -1,0 +1,31 @@
+{
+  "enabled": false,
+  "heading": "What Farmers Say About Us",
+  "description": "Building lasting relationships through agricultural solutions and customer support.",
+  "items": [
+    {
+      "quote": "Sample testimonial – Our experience with the product has been positive. We appreciate the support and guidance provided.",
+      "name": "Sample Farmer 01",
+      "location": "Theni, Tamil Nadu",
+      "label": "Sample testimonial",
+      "isSample": true,
+      "published": false
+    },
+    {
+      "quote": "Sample testimonial – The product was easy to use, and we appreciate the company's approach to agricultural solutions.",
+      "name": "Sample Farmer 02",
+      "location": "Dindigul, Tamil Nadu",
+      "label": "Sample testimonial",
+      "isSample": true,
+      "published": false
+    },
+    {
+      "quote": "Sample testimonial – We value the product information and customer assistance provided by the team.",
+      "name": "Sample Farmer 03",
+      "location": "Madurai, Tamil Nadu",
+      "label": "Sample testimonial",
+      "isSample": true,
+      "published": false
+    }
+  ]
+}

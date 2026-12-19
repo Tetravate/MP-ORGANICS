@@ -1,7 +1,8 @@
 {
-  "enabled": true,
-  "playlistId": "ADD_YOUTUBE_PLAYLIST_ID",
+  "enabled": false,
+  "videoUrl": "https://www.youtube.com/watch?v=M7lc1UVf-VE",
+  "playlistId": "",
   "heading": "Our Videos",
-  "description": "Explore videos from MP ORGANICS.",
+  "description": "Explore videos from MP ORGANICS. Toggle visibility off or paste your YouTube video link or playlist ID anytime in Pages CMS.",
   "maxVideos": 3
 }

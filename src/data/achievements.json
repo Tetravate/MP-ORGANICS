@@ -1,0 +1,26 @@
+{
+  "enabled": true,
+  "heading": "Growing Trust Through Agricultural Innovation",
+  "description": "Product experience and a commitment to supporting healthier agricultural practices.",
+  "attributionNote": "Historical documented quantities from a supplied 2023 document. Enable only after confirming legal attribution to MP Organics. Kilograms and litres are shown separately and do not represent lifetime sales or government certification.",
+  "items": [
+    {
+      "value": 6,
+      "unit": "",
+      "label": "Documented Product Brands",
+      "detail": "Historical product range listed in supplied 2023 documentation"
+    },
+    {
+      "value": 3060,
+      "unit": "KG",
+      "label": "Documented Solid Sales",
+      "detail": "Humic Maxx (1,580 KG) + Hiy 50 (1,480 KG)"
+    },
+    {
+      "value": 8564,
+      "unit": "L",
+      "label": "Documented Liquid Sales",
+      "detail": "Quicker + (3,786 L) + Zoom Flower (1,600 L) + Bio Energy (1,418 L) + Aqua Fresh (1,760 L)"
+    }
+  ]
+}

@@ -127,37 +127,44 @@
   },
   {
     "id": "product-004",
-    "name": "Unpolished Millets & Grains (Placeholder)",
-    "slug": "unpolished-millets-and-grains",
-    "category": "Grains & Pulses",
-    "shortDescription": "Placeholder product description: sorted whole grains and millets packed cleanly for kitchen supply.",
-    "description": "This is a placeholder product entry for MP Organics. Replace this text via Pages CMS with your verified grain varieties, cleaning process notes, and available pack weights.",
-    "image": "/images/products/sample-organic-grains.webp",
-    "imageAlt": "Natural kraft and linen pouch filled with clean whole grains and millets",
-    "gallery": [],
-    "featured": false,
-    "published": false,
+    "name": "Bio Energy",
+    "slug": "bio-energy",
+    "category": "Bio-Stimulants",
+    "shortDescription": "Amino 12% protein hydrolysate and organic seaweed bio-stimulant plant food formulated for foliar nutrition across field, vegetable, fruit, and spice crops.",
+    "description": "Bio Energy is a liquid agricultural bio-stimulant combining Amino 12% (Protein Hydrolysate) plant food with organic seaweed extract, botanical nutrient extracts, plant proteins, and organic matter.\n\nDesigned for agricultural use across cotton, grapes, oilseeds, beans, pulses, groundnut, cereals, paddy, spices, flowers, chilli, brinjal, tomato, citrus, tea, vegetables, fruits, and field crops.\n\nApplication Guide: Shake well before use and make a miscibility test before first application. Dilute 2 ml per litre of water. For better results, apply 2-4 sprays at 15-20 day intervals, spraying uniformly and thoroughly to cover the plant surfaces. Suggested spray timing: early morning or evening.",
+    "image": "/images/products/bio-energy-front.webp",
+    "imageAlt": "Bio Energy 1-litre white agricultural container front label showing Amino 12% Plant Food Protein Hydrolysate and fresh produce",
+    "gallery": [
+      "/images/products/bio-energy-back.webp"
+    ],
+    "featured": true,
+    "published": true,
     "sortOrder": 4,
     "additionalInfo": [
       {
-        "label": "Placeholder Note",
-        "value": "Replace with actual grain specifications in Pages CMS"
+        "label": "Net Volume",
+        "value": "1 Litre"
+      },
+      {
+        "label": "MRP",
+        "value": "₹3,200/- (Incl. of all taxes)"
+      },
+      {
+        "label": "Composition",
+        "value": "Organic Seaweed 22%, Botanical Nutrient Ext. 15%, Plant Protein 18%, Organic Matters 15%, Emulsifier 30% (Amino 12% Protein Hydrolysate)"
+      },
+      {
+        "label": "Dosage",
+        "value": "2 ml/litre of water (2-4 sprays at 15-20 day intervals; spray early morning or evening)"
+      },
+      {
+        "label": "Suitable Crops",
+        "value": "Cotton, grapes, oilseeds, beans, pulses, groundnut, cereals, paddy, spices, flowers, chilli, brinjal, tomato, citrus, tea, vegetables, fruits, and field crops"
+      },
+      {
+        "label": "Shelf Life & Origin",
+        "value": "3 years from mfg. date (Manufactured & Marketed by Viga Agri Tech, Tamil Nadu - 625 526)"
       }
     ]
-  },
-  {
-    "id": "product-005",
-    "name": "Draft Seasonal Product (Unpublished Placeholder)",
-    "slug": "draft-seasonal-product",
-    "category": "Drafts",
-    "shortDescription": "Draft item kept unpublished to verify CMS visibility filtering.",
-    "description": "Unpublished products remain hidden from the public website until published in Pages CMS.",
-    "image": "/images/products/sample-organic-grains.webp",
-    "imageAlt": "Draft placeholder product",
-    "gallery": [],
-    "featured": false,
-    "published": false,
-    "sortOrder": 5,
-    "additionalInfo": []
   }
 ]

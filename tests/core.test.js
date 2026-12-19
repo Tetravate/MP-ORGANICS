@@ -107,7 +107,7 @@ test('contentService returns sanitized company, homepage, contact, and video set
   const videos = getVideoSettings();
   assert.equal(typeof videos.enabled, 'boolean');
   assert.ok(videos.maxVideos >= 1 && videos.maxVideos <= 3);
-  assert.equal(videos.isConfigured, Boolean(videos.playlistId));
+  assert.equal(videos.isConfigured, Boolean(videos.playlistId || videos.videoId));
 });
 
 test('validateEnquiryForm enforces Indian mobile rules, email format, and length limits', () => {

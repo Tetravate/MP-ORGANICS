@@ -6,9 +6,9 @@ const env = import.meta.env || {};
  */
 const siteConfig = {
   siteName: 'MP Organics',
-  defaultTitle: 'MP Organics — Natural & Organic Products',
+  defaultTitle: 'MP Organics — Agricultural & Organic Products | Theni, Madathukulam & Udumalaipet',
   defaultDescription:
-    'MP Organics offers natural and organic products for households, retailers, and trade buyers.',
+    'MP Organics in Anaimalayanpatti, Theni supplies botanical growth promoters, seaweed bio-stimulants, and Bio Energy for farmers near Theni, Madathukulam, and Udumalaipet, Tamil Nadu.',
   siteUrl: (env.VITE_SITE_URL || '').replace(/\/$/, ''),
   enquiry: {
     endpoint: (env.VITE_ENQUIRY_ENDPOINT || '').trim(),

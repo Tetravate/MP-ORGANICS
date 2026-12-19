@@ -2,6 +2,8 @@ import rawCompany from '../data/company.json' with { type: 'json' };
 import rawHomepage from '../data/homepage.json' with { type: 'json' };
 import rawContact from '../data/contact.json' with { type: 'json' };
 import rawVideos from '../data/videos.json' with { type: 'json' };
+import rawAchievements from '../data/achievements.json' with { type: 'json' };
+import rawTestimonials from '../data/testimonials.json' with { type: 'json' };
 import siteConfig from '../config/siteConfig.js';
 
 export {
@@ -46,6 +48,43 @@ function extractPlaylistId(rawValue) {
 function isValidPlaylistId(playlistId) {
   if (!playlistId || playlistId === PLACEHOLDER_PLAYLIST_ID) return false;
   return /^[A-Za-z0-9_-]{10,}$/.test(playlistId);
+}
+
+/**
+ * Extract an 11-character YouTube video ID from a raw ID or YouTube URL.
+ */
+function extractVideoId(rawValue) {
+  const trimmed = asString(rawValue);
+  if (!trimmed) return '';
+
+  if (/^[A-Za-z0-9_-]{11}$/.test(trimmed)) {
+    return trimmed;
+  }
+
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.hostname.includes('youtu.be')) {
+      const id = parsed.pathname.replace(/^\//, '').split('/')[0];
+      return /^[A-Za-z0-9_-]{11}$/.test(id) ? id : '';
+    }
+    if (parsed.hostname.includes('youtube.com')) {
+      const vParam = asString(parsed.searchParams.get('v'));
+      if (/^[A-Za-z0-9_-]{11}$/.test(vParam)) return vParam;
+      const parts = parsed.pathname.split('/').filter(Boolean);
+      const embedIdx = parts.indexOf('embed');
+      if (embedIdx !== -1 && /^[A-Za-z0-9_-]{11}$/.test(parts[embedIdx + 1] || '')) {
+        return parts[embedIdx + 1];
+      }
+      const shortsIdx = parts.indexOf('shorts');
+      if (shortsIdx !== -1 && /^[A-Za-z0-9_-]{11}$/.test(parts[shortsIdx + 1] || '')) {
+        return parts[shortsIdx + 1];
+      }
+    }
+  } catch {
+    return '';
+  }
+
+  return '';
 }
 
 /**
@@ -229,6 +268,9 @@ export function getVideoSettings() {
   const hasInvalidNonPlaceholder =
     Boolean(rawPlaylistId) && rawPlaylistId !== PLACEHOLDER_PLAYLIST_ID && !hasValidPlaylist;
 
+  const rawVideoUrl = asString(data.videoUrl);
+  const extractedVideoId = extractVideoId(rawVideoUrl);
+
   const parsedLimit = Number(data.maxVideos);
   const maxVideos = Number.isFinite(parsedLimit)
     ? Math.min(Math.max(Math.floor(parsedLimit), 1), MAX_VIDEOS_LIMIT)
@@ -237,10 +279,66 @@ export function getVideoSettings() {
   return {
     enabled: data.enabled !== false,
     playlistId: hasValidPlaylist ? extractedPlaylistId : '',
-    isConfigured: hasValidPlaylist,
-    hasInvalidPlaylistId: hasInvalidNonPlaceholder,
+    videoUrl: rawVideoUrl,
+    videoId: extractedVideoId,
+    isConfigured: hasValidPlaylist || Boolean(extractedVideoId),
+    hasInvalidPlaylistId: !extractedVideoId && hasInvalidNonPlaceholder,
     heading: asString(data.heading, 'Our Videos'),
     description: asString(data.description, 'Explore videos from MP ORGANICS.'),
     maxVideos,
+  };
+}
+
+/**
+ * Retrieve CMS-controlled documented sales achievements.
+ * Disabled by default until legal attribution to MP Organics is verified.
+ */
+export function getAchievements() {
+  const data = rawAchievements && typeof rawAchievements === 'object' ? rawAchievements : {};
+  const items = asArray(data.items)
+    .filter((item) => item && typeof item === 'object' && asString(item.label) && Number.isFinite(Number(item.value)))
+    .map((item) => ({
+      value: Number(item.value),
+      unit: asString(item.unit),
+      label: asString(item.label),
+      detail: asString(item.detail),
+    }));
+
+  return {
+    enabled: data.enabled === true && items.length > 0,
+    heading: asString(data.heading, 'Growing Trust Through Agricultural Innovation'),
+    description: asString(
+      data.description,
+      'Product experience and a commitment to supporting healthier agricultural practices.'
+    ),
+    attributionNote: asString(data.attributionNote),
+    items,
+  };
+}
+
+/**
+ * Retrieve CMS-controlled customer testimonials.
+ * Only published testimonials are returned; disabled by default while using sample placeholders.
+ */
+export function getTestimonials() {
+  const data = rawTestimonials && typeof rawTestimonials === 'object' ? rawTestimonials : {};
+  const items = asArray(data.items)
+    .filter((item) => item && typeof item === 'object' && item.published === true && asString(item.quote))
+    .map((item) => ({
+      quote: asString(item.quote),
+      name: asString(item.name),
+      location: asString(item.location),
+      label: asString(item.label),
+      isSample: Boolean(item.isSample),
+    }));
+
+  return {
+    enabled: data.enabled === true && items.length > 0,
+    heading: asString(data.heading, 'What Farmers Say About Us'),
+    description: asString(
+      data.description,
+      'Building lasting relationships through agricultural solutions and customer support.'
+    ),
+    items,
   };
 }

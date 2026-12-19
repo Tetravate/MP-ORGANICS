@@ -53,6 +53,7 @@ export default function Videos() {
         <div className="site-container">
           <VideoGallery
             playlistId={videos.playlistId}
+            videoId={videos.videoId}
             maxVideos={videos.maxVideos}
             hasInvalidPlaylistId={videos.hasInvalidPlaylistId}
             heading={videos.heading}
