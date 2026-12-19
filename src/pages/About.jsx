@@ -94,7 +94,7 @@ export default function About() {
             <div className="min-w-0 lg:col-span-6">
               {hero.eyebrow ? (
                 <p className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#1E3D2B]/15 bg-[#E8DCC4]/60 px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-[#1E3D2B]">
-                  <span className="h-2 w-2 rounded-full bg-[#8B5CF6]" aria-hidden="true" />
+                  <span className="h-2 w-2 rounded-full bg-[#FF6F61]" aria-hidden="true" />
                   <span>{hero.eyebrow}</span>
                 </p>
               ) : null}
@@ -131,7 +131,7 @@ export default function About() {
                   to={hero.secondaryCtaLink || '/contact'}
                   variant="secondary"
                   size="lg"
-                  className="w-full !border-[#1E3D2B]/25 !bg-white !text-[#1E3D2B] hover:!border-[#8B5CF6]/60 hover:!bg-[#E8DCC4]/40 sm:w-auto"
+                  className="w-full !border-[#1E3D2B]/25 !bg-white !text-[#1E3D2B] hover:!border-[#FF6F61]/60 hover:!bg-[#E8DCC4]/40 sm:w-auto"
                 >
                   <span>{hero.secondaryCtaText || 'Contact Us'}</span>
                 </Button>
@@ -170,7 +170,7 @@ export default function About() {
                   title={`About ${company.companyName}`}
                   titleClassName="text-[#1E3D2B]"
                   eyebrowClassName="text-[#1E3D2B]"
-                  dotClassName="bg-[#8B5CF6]"
+                  dotClassName="bg-[#FF6F61]"
                 />
 
                 <p className="mt-5 max-w-[62ch] whitespace-pre-line text-base leading-relaxed text-[#252A24]/85 sm:text-[17px]">
@@ -204,12 +204,12 @@ export default function About() {
                 <figure className="overflow-hidden rounded-2xl border border-[#1E3D2B]/12 bg-[#F5F2E5] shadow-sm">
                   <SafePhoto
                     src={whoWeAreImage?.src}
-                    alt={whoWeAreImage?.alt || 'Agricultural crop cultivation in Theni, Tamil Nadu'}
-                    width="1200"
-                    height="900"
-                    aspectClass="aspect-[4/3]"
+                    alt={whoWeAreImage?.alt || 'MP ORGANICS agricultural retail shop in Theni, Tamil Nadu'}
+                    width="1248"
+                    height="832"
+                    aspectClass="aspect-[3/2]"
                     imgClassName="object-cover transition-transform duration-500 hover:scale-[1.02]"
-                    fallbackLabel="Agricultural Field"
+                    fallbackLabel="MP ORGANICS Shop"
                   />
                   {whoWeAreImage?.caption ? (
                     <figcaption className="border-t border-[#1E3D2B]/10 bg-[#E8DCC4]/40 px-5 py-3 text-xs font-medium text-[#1E3D2B]/85 sm:text-sm">
@@ -234,14 +234,14 @@ export default function About() {
                 description={whatWeDo.description}
                 titleClassName="text-[#1E3D2B]"
                 eyebrowClassName="text-[#1E3D2B]"
-                dotClassName="bg-[#8B5CF6]"
+                dotClassName="bg-[#FF6F61]"
               />
 
               <div className="mt-8 grid grid-cols-1 gap-6 sm:mt-10 md:grid-cols-3 xl:gap-7">
                 {whatWeDo.items.map((item, index) => (
                   <article
                     key={`${item.title}-${index}`}
-                    className="group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-[#1E3D2B]/12 bg-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#8B5CF6]/45 hover:shadow-md"
+                    className="group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-[#1E3D2B]/12 bg-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#FF6F61]/55 hover:shadow-md"
                   >
                     <div className="overflow-hidden border-b border-[#1E3D2B]/10 bg-[#E8DCC4]/35">
                       <SafePhoto
@@ -257,7 +257,7 @@ export default function About() {
 
                     <div className="flex flex-1 flex-col p-6 xl:p-7">
                       <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-[#E8DCC4]/75 px-3 py-1 text-xs font-semibold tracking-wider text-[#1E3D2B]">
-                        <span className="h-1.5 w-1.5 rounded-full bg-[#8B5CF6]" aria-hidden="true" />
+                        <span className="h-1.5 w-1.5 rounded-full bg-[#FF6F61]" aria-hidden="true" />
                         <span>0{index + 1}</span>
                       </span>
 
@@ -289,17 +289,17 @@ export default function About() {
                 title={company.valuesHeading}
                 titleClassName="text-[#1E3D2B]"
                 eyebrowClassName="text-[#1E3D2B]"
-                dotClassName="bg-[#8B5CF6]"
+                dotClassName="bg-[#FF6F61]"
               />
 
               <div className="mt-8 grid grid-cols-1 gap-5 sm:mt-10 sm:grid-cols-2 lg:grid-cols-4 xl:gap-6">
                 {company.values.map((value, index) => (
                   <article
                     key={`${value.title}-${index}`}
-                    className="group flex h-full min-w-0 flex-col rounded-2xl border border-[#1E3D2B]/12 bg-[#E8DCC4]/35 p-6 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#8B5CF6]/45 hover:bg-[#E8DCC4]/50 hover:shadow-md xl:p-7"
+                    className="group flex h-full min-w-0 flex-col rounded-2xl border border-[#1E3D2B]/12 bg-[#E8DCC4]/35 p-6 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#FF6F61]/55 hover:bg-[#E8DCC4]/50 hover:shadow-md xl:p-7"
                   >
                     <div className="flex items-start justify-between gap-3">
-                      <div className="h-24 w-24 shrink-0 overflow-hidden rounded-xl border border-[#1E3D2B]/15 bg-white shadow-xs ring-2 ring-[#E8DCC4]/80 transition-all duration-200 group-hover:ring-[#8B5CF6]/40">
+                      <div className="h-24 w-24 shrink-0 overflow-hidden rounded-xl border border-[#1E3D2B]/15 bg-white shadow-xs ring-2 ring-[#E8DCC4]/80 transition-all duration-200 group-hover:ring-[#FF6F61]/45">
                         <SafePhoto
                           src={value.image}
                           alt={value.imageAlt || value.title}
@@ -312,7 +312,7 @@ export default function About() {
                       </div>
 
                       <span className="inline-flex items-center gap-1 rounded-full bg-white/90 px-2.5 py-1 text-xs font-semibold text-[#1E3D2B] ring-1 ring-[#1E3D2B]/10">
-                        <span className="h-1.5 w-1.5 rounded-full bg-[#8B5CF6]" aria-hidden="true" />
+                        <span className="h-1.5 w-1.5 rounded-full bg-[#FF6F61]" aria-hidden="true" />
                         <span>0{index + 1}</span>
                       </span>
                     </div>
@@ -356,7 +356,7 @@ export default function About() {
           <Reveal>
             <div className="max-w-3xl">
               <p className="inline-flex items-center gap-2 rounded-full border border-[#E8DCC4]/30 bg-[#1E3D2B]/60 px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-[#E8DCC4]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#8B5CF6]" aria-hidden="true" />
+                <span className="h-1.5 w-1.5 rounded-full bg-[#FF6F61]" aria-hidden="true" />
                 <span>Our Commitment</span>
               </p>
 
@@ -398,7 +398,7 @@ export default function About() {
                   description={locationSection.description}
                   titleClassName="text-[#1E3D2B]"
                   eyebrowClassName="text-[#1E3D2B]"
-                  dotClassName="bg-[#8B5CF6]"
+                  dotClassName="bg-[#FF6F61]"
                 />
 
                 <div className="mt-7 rounded-2xl border border-[#1E3D2B]/12 bg-white p-6 shadow-sm sm:p-8">
@@ -445,7 +445,7 @@ export default function About() {
                           <a
                             key={entry.label}
                             href={entry.href}
-                            className="flex min-h-[44px] flex-col justify-center rounded-xl border border-[#1E3D2B]/12 bg-[#F5F2E5]/70 px-4 py-3 transition-colors hover:border-[#8B5CF6]/50 hover:bg-[#E8DCC4]/45"
+                            className="flex min-h-[44px] flex-col justify-center rounded-xl border border-[#1E3D2B]/12 bg-[#F5F2E5]/70 px-4 py-3 transition-colors hover:border-[#FF6F61]/55 hover:bg-[#E8DCC4]/45"
                           >
                             <span className="text-[11px] font-semibold uppercase tracking-wider text-[#1E3D2B]/75">
                               {entry.label}
@@ -489,7 +489,7 @@ export default function About() {
                           external
                           variant="secondary"
                           size="md"
-                          className="w-full !border-[#1E3D2B]/25 !bg-[#E8DCC4]/55 !text-[#1E3D2B] hover:!border-[#8B5CF6]/60 hover:!bg-[#E8DCC4] sm:w-auto"
+                          className="w-full !border-[#1E3D2B]/25 !bg-[#E8DCC4]/55 !text-[#1E3D2B] hover:!border-[#FF6F61]/60 hover:!bg-[#E8DCC4] sm:w-auto"
                         >
                           <WhatsappLogo size={18} weight="bold" aria-hidden="true" />
                           <span>WhatsApp</span>
@@ -500,7 +500,7 @@ export default function About() {
                         to="/contact"
                         variant="secondary"
                         size="md"
-                        className="w-full !border-[#1E3D2B]/25 !bg-white !text-[#1E3D2B] hover:!border-[#8B5CF6]/60 hover:!bg-[#F5F2E5] sm:w-auto"
+                        className="w-full !border-[#1E3D2B]/25 !bg-white !text-[#1E3D2B] hover:!border-[#FF6F61]/60 hover:!bg-[#F5F2E5] sm:w-auto"
                       >
                         <span>Contact Us</span>
                         <ArrowRight size={16} weight="bold" aria-hidden="true" />

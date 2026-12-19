@@ -18,13 +18,13 @@ export default function AboutPreview({ introSection }) {
                   src={introSection.image}
                   alt={introSection.imageAlt || introSection.heading}
                   loading="lazy"
-                  width="1200"
-                  height="896"
+                  width="1248"
+                  height="832"
                   onError={() => setImgError(true)}
-                  className="aspect-[4/3] w-full object-cover"
+                  className="aspect-[3/2] w-full object-cover"
                 />
               ) : (
-                <div className="aspect-[4/3] w-full bg-[#F8F4E3]" />
+                <div className="aspect-[3/2] w-full bg-[#F8F4E3]" />
               )}
             </div>
           </div>
