@@ -38,6 +38,7 @@ export default function WhyChooseUs({ data }) {
                       width="96"
                       height="96"
                       loading="lazy"
+                      decoding="async"
                       onError={() =>
                         setFailedImages((prev) => ({ ...prev, [index]: true }))
                       }

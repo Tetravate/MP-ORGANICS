@@ -24,7 +24,13 @@ function setCanonicalLink(url) {
   link.setAttribute('href', url);
 }
 
-export default function SeoHead({ title, description, image, exactTitle = false }) {
+export default function SeoHead({
+  title,
+  description,
+  image,
+  exactTitle = false,
+  noindex = false,
+}) {
   const { pathname } = useLocation();
 
   useEffect(() => {
@@ -37,11 +43,21 @@ export default function SeoHead({ title, description, image, exactTitle = false 
 
     const metaDesc = description || siteConfig.defaultDescription;
     setMetaTag('name', 'description', metaDesc);
+    setMetaTag('name', 'robots', noindex ? 'noindex, follow' : 'index, follow');
     setMetaTag('property', 'og:title', fullTitle);
     setMetaTag('property', 'og:description', metaDesc);
+    setMetaTag('name', 'twitter:card', 'summary_large_image');
+    setMetaTag('name', 'twitter:title', fullTitle);
+    setMetaTag('name', 'twitter:description', metaDesc);
 
-    if (image) {
-      setMetaTag('property', 'og:image', image);
+    const resolvedImage =
+      image && siteConfig.siteUrl && image.startsWith('/')
+        ? `${siteConfig.siteUrl}${image}`
+        : image;
+
+    if (resolvedImage) {
+      setMetaTag('property', 'og:image', resolvedImage);
+      setMetaTag('name', 'twitter:image', resolvedImage);
     }
 
     if (siteConfig.siteUrl) {
@@ -49,7 +65,7 @@ export default function SeoHead({ title, description, image, exactTitle = false 
       setMetaTag('property', 'og:url', canonicalUrl);
       setCanonicalLink(canonicalUrl);
     }
-  }, [title, description, image, pathname]);
+  }, [title, description, image, pathname, exactTitle, noindex]);
 
   return null;
 }

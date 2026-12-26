@@ -60,10 +60,17 @@ export default function Hero({ hero }) {
               {hero.image && !imgError ? (
                 <img
                   src={hero.image}
+                  srcSet={
+                    hero.image === '/images/banners/hero-organic.webp'
+                      ? '/images/banners/hero-organic-mobile.webp 720w, /images/banners/hero-organic.webp 1200w'
+                      : undefined
+                  }
+                  sizes="(max-width: 767px) 100vw, (max-width: 1279px) 58vw, 720px"
                   alt={hero.imageAlt || hero.heading}
-                  width="1248"
-                  height="832"
+                  width="1200"
+                  height="800"
                   loading="eager"
+                  decoding="sync"
                   fetchPriority="high"
                   onError={() => setImgError(true)}
                   className="aspect-[3/2] w-full object-cover"

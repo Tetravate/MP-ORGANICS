@@ -8,6 +8,7 @@ export default function NotFound() {
       <SeoHead
         title="Page Not Found"
         description="The requested page could not be found on MP Organics."
+        noindex
       />
       <section className="section-padding">
         <div className="site-container max-w-2xl text-center">

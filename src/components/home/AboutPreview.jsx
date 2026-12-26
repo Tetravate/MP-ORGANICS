@@ -18,8 +18,9 @@ export default function AboutPreview({ introSection }) {
                   src={introSection.image}
                   alt={introSection.imageAlt || introSection.heading}
                   loading="lazy"
-                  width="1248"
-                  height="832"
+                  decoding="async"
+                  width="1000"
+                  height="666"
                   onError={() => setImgError(true)}
                   className="aspect-[3/2] w-full object-cover"
                 />

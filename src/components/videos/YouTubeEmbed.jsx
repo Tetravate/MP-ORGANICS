@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowSquareOut, PlayCircle } from '@phosphor-icons/react';
+import { ArrowSquareOut, Play, PlayCircle } from '@phosphor-icons/react';
 import Button from '../common/Button';
 
 export default function YouTubeEmbed({
@@ -7,13 +7,14 @@ export default function YouTubeEmbed({
   videoId = '',
   title = 'MP ORGANICS YouTube Video',
 }) {
+  const [activated, setActivated] = useState(false);
   const [isLoaded, setIsLoaded] = useState(false);
   const [hasError, setHasError] = useState(false);
 
   const embedUrl = playlistId
-    ? `https://www.youtube-nocookie.com/embed/videoseries?list=${encodeURIComponent(playlistId)}&rel=0`
+    ? `https://www.youtube-nocookie.com/embed/videoseries?list=${encodeURIComponent(playlistId)}&rel=0&autoplay=1`
     : videoId
-      ? `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?rel=0`
+      ? `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?rel=0&autoplay=1`
       : '';
 
   const fallbackWatchUrl = playlistId
@@ -21,6 +22,10 @@ export default function YouTubeEmbed({
     : videoId
       ? `https://www.youtube.com/watch?v=${encodeURIComponent(videoId)}`
       : '';
+
+  const thumbnailUrl = videoId
+    ? `https://i.ytimg.com/vi/${encodeURIComponent(videoId)}/hqdefault.jpg`
+    : '';
 
   if (!embedUrl) {
     return null;
@@ -51,6 +56,35 @@ export default function YouTubeEmbed({
     );
   }
 
+  if (!activated) {
+    return (
+      <button
+        type="button"
+        onClick={() => setActivated(true)}
+        aria-label={`Play ${title}`}
+        className="group relative flex aspect-video w-full items-center justify-center overflow-hidden rounded-xl bg-[#224229] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#224229]"
+      >
+        {thumbnailUrl ? (
+          <img
+            src={thumbnailUrl}
+            alt={title}
+            loading="lazy"
+            decoding="async"
+            width="480"
+            height="360"
+            className="h-full w-full object-cover opacity-90 transition-transform duration-300 group-hover:scale-[1.03] group-hover:opacity-100"
+          />
+        ) : (
+          <div className="h-full w-full bg-[#224229]" />
+        )}
+        <div className="absolute inset-0 bg-[#224229]/25 transition-colors group-hover:bg-[#224229]/15" />
+        <span className="relative z-10 flex h-16 w-16 items-center justify-center rounded-full bg-[#FF6F61] text-white shadow-lg transition-transform duration-200 group-hover:scale-110">
+          <Play size={28} weight="fill" aria-hidden="true" className="ml-0.5" />
+        </span>
+      </button>
+    );
+  }
+
   return (
     <div className="relative aspect-video w-full overflow-hidden rounded-xl bg-[#224229]/10">
       {!isLoaded ? (
@@ -66,7 +100,6 @@ export default function YouTubeEmbed({
       <iframe
         src={embedUrl}
         title={title}
-        loading="lazy"
         onLoad={() => setIsLoaded(true)}
         onError={() => setHasError(true)}
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"

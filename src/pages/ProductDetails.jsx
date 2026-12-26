@@ -23,6 +23,7 @@ export default function ProductDetails() {
         <SeoHead
           title="Product Not Found"
           description="The requested product could not be found or is no longer available."
+          noindex
         />
         <section className="section-padding">
           <div className="site-container max-w-3xl">

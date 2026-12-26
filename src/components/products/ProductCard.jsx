@@ -17,6 +17,7 @@ export default function ProductCard({ product }) {
             src={product.image}
             alt={product.imageAlt || product.name}
             loading="lazy"
+            decoding="async"
             width="600"
             height="450"
             onError={() => setImgError(true)}
