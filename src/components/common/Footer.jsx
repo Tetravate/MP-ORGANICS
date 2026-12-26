@@ -6,18 +6,20 @@ import {
   getVideoSettings,
 } from '../../services/contentService';
 import { formatTelHref, formatWhatsAppHref } from '../../utils/whatsapp';
+import { useLanguage } from '../../context/LanguageContext';
 
 export default function Footer() {
+  const { t } = useLanguage();
   const company = getCompanyInfo();
   const contact = getContactInfo();
   const videos = getVideoSettings();
 
   const footerLinks = [
-    { label: 'Home', to: '/' },
-    { label: 'Products', to: '/products' },
-    ...(videos.enabled ? [{ label: 'Videos', to: '/videos' }] : []),
-    { label: 'About Us', to: '/about' },
-    { label: 'Contact Us', to: '/contact' },
+    { label: t('nav.home'), to: '/' },
+    { label: t('nav.products'), to: '/products' },
+    ...(videos.enabled ? [{ label: t('nav.videos'), to: '/videos' }] : []),
+    { label: t('nav.about'), to: '/about' },
+    { label: t('nav.contact'), to: '/contact' },
   ];
 
   const primaryTel = formatTelHref(contact.primaryPhone);
@@ -51,7 +53,7 @@ export default function Footer() {
             ) : null}
             {contact.branchManager ? (
               <p className="mt-3 text-sm text-white/85">
-                <span className="font-medium text-[#F8F4E3]">Branch Manager:</span>{' '}
+                <span className="font-medium text-[#F8F4E3]">{t('footer.branchManager')}:</span>{' '}
                 {contact.branchManager}
               </p>
             ) : null}
@@ -59,7 +61,7 @@ export default function Footer() {
 
           <div className="min-w-0 md:col-span-3">
             <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-[#F8F4E3]/80">
-              Navigation
+              {t('footer.navigation')}
             </h2>
             <ul className="mt-3 space-y-1">
               {footerLinks.map((link) => (
@@ -77,7 +79,7 @@ export default function Footer() {
 
           <div className="min-w-0 md:col-span-4">
             <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-[#F8F4E3]/80">
-              Direct Contact
+              {t('footer.directContact')}
             </h2>
             <ul className="mt-3 space-y-1.5 text-sm text-white/90">
               {contact.primaryPhone && primaryTel ? (
@@ -87,7 +89,7 @@ export default function Footer() {
                     className="inline-flex min-h-[44px] items-center gap-2.5 transition-colors hover:text-[#FF6F61] sm:min-h-[36px]"
                   >
                     <Phone size={18} className="shrink-0 text-[#FF6F61]" aria-hidden="true" />
-                    <span>Primary: {contact.primaryPhone}</span>
+                    <span>{t('footer.primary')}: {contact.primaryPhone}</span>
                   </a>
                 </li>
               ) : null}
@@ -99,7 +101,7 @@ export default function Footer() {
                     className="inline-flex min-h-[44px] items-center gap-2.5 transition-colors hover:text-[#FF6F61] sm:min-h-[36px]"
                   >
                     <Phone size={18} className="shrink-0 text-[#FF6F61]" aria-hidden="true" />
-                    <span>Office: {contact.officePhone}</span>
+                    <span>{t('footer.office')}: {contact.officePhone}</span>
                   </a>
                 </li>
               ) : null}
@@ -111,7 +113,7 @@ export default function Footer() {
                     className="inline-flex min-h-[44px] items-center gap-2.5 transition-colors hover:text-[#FF6F61] sm:min-h-[36px]"
                   >
                     <Phone size={18} className="shrink-0 text-[#FF6F61]" aria-hidden="true" />
-                    <span>Customer Care: {contact.customerCare}</span>
+                    <span>{t('footer.customerCare')}: {contact.customerCare}</span>
                   </a>
                 </li>
               ) : null}
@@ -129,7 +131,7 @@ export default function Footer() {
                       className="shrink-0 text-[#FF6F61]"
                       aria-hidden="true"
                     />
-                    <span>Chat on WhatsApp</span>
+                    <span>{t('footer.whatsapp')}</span>
                   </a>
                 </li>
               ) : null}

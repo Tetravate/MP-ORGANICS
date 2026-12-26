@@ -5,10 +5,14 @@ import SeoHead from '../components/common/SeoHead';
 import ProductEnquiry from '../components/products/ProductEnquiry';
 import { ErrorState } from '../components/common/StateMessage';
 import { getProductBySlug } from '../services/productService';
+import { useLanguage } from '../context/LanguageContext';
+import { localizeProduct } from '../i18n/localize';
 
 export default function ProductDetails() {
   const { slug } = useParams();
-  const product = getProductBySlug(slug);
+  const { lang, t } = useLanguage();
+  const rawProduct = getProductBySlug(slug);
+  const product = localizeProduct(rawProduct, lang);
   const [selectedImage, setSelectedImage] = useState(product?.image || '');
   const [imgError, setImgError] = useState(false);
 
@@ -55,7 +59,7 @@ export default function ProductDetails() {
               className="inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-[#224229] transition-colors hover:text-[#FF6F61]"
             >
               <ArrowLeft size={16} weight="bold" aria-hidden="true" />
-              <span>Back to Products</span>
+              <span>{t('cta.backToProducts')}</span>
             </Link>
           </nav>
 
@@ -141,7 +145,7 @@ export default function ProductDetails() {
               {product.description ? (
                 <div className="border-t border-[#224229]/12 pt-5">
                   <h2 className="text-sm font-semibold uppercase tracking-wider text-[#224229]/75">
-                    Product Overview
+                    {t('products.overview')}
                   </h2>
                   <p className="mt-2 max-w-[65ch] whitespace-pre-line break-words text-base leading-relaxed text-[#252A24]/85">
                     {product.description}
@@ -152,7 +156,7 @@ export default function ProductDetails() {
               {Array.isArray(product.additionalInfo) && product.additionalInfo.length > 0 ? (
                 <div className="border-t border-[#224229]/12 pt-5">
                   <h2 className="text-sm font-semibold uppercase tracking-wider text-[#224229]/75">
-                    Additional Information
+                    {t('products.additionalInfo')}
                   </h2>
                   <dl className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
                     {product.additionalInfo.map((info, index) => (

@@ -9,17 +9,20 @@ import {
   getProductCategories,
   getProductsByCategory,
 } from '../services/productService';
+import { useLanguage } from '../context/LanguageContext';
+import { localizeCategory, localizeHomepage, localizeProducts } from '../i18n/localize';
 
 export default function Products() {
+  const { lang, t } = useLanguage();
   const allProducts = getAllPublishedProducts();
   const categories = getProductCategories();
-  const homepage = getHomepageContent();
+  const homepage = localizeHomepage(getHomepageContent(), lang);
   const [selectedCategory, setSelectedCategory] = useState('All');
 
   const filteredProducts = useMemo(() => {
-    if (selectedCategory === 'All') return allProducts;
-    return getProductsByCategory(selectedCategory);
-  }, [allProducts, selectedCategory]);
+    const base = selectedCategory === 'All' ? allProducts : getProductsByCategory(selectedCategory);
+    return localizeProducts(base, lang);
+  }, [allProducts, selectedCategory, lang]);
 
   const filterOptions = ['All', ...categories];
 
@@ -33,11 +36,12 @@ export default function Products() {
       <section className="border-b border-[#224229]/12 bg-[#F8F4E3] pt-6 pb-5 sm:pt-10 sm:pb-7 lg:pt-12 lg:pb-8">
         <div className="site-container">
           <h1 className="heading-page font-bold text-[#224229]">
-            Product Catalogue
+            {t('products.title')}
           </h1>
           <p className="text-lead mt-2 max-w-2xl text-[#252A24]/80">
-            Explore our available products. Select any item to view full details or enquire
-            directly with our team.
+            {lang === 'ta'
+              ? 'எங்களிடம் உள்ள வேளாண் பொருட்களைப் பாருங்கள். முழு விவரங்களைப் பெற அல்லது எங்கள் குழுவிடம் நேரடியாக விசாரிக்க எந்தப் பொருளையும் தேர்வு செய்யுங்கள்.'
+              : 'Explore our available products. Select any item to view full details or enquire directly with our team.'}
           </p>
 
           {categories.length > 1 ? (
@@ -56,7 +60,7 @@ export default function Products() {
                   >
                     {filterOptions.map((category) => (
                       <option key={category} value={category}>
-                        {category === 'All' ? 'All Categories' : category}
+                        {category === 'All' ? t('products.allCategories') : localizeCategory(category, lang)}
                       </option>
                     ))}
                   </select>
@@ -89,7 +93,7 @@ export default function Products() {
                           : 'border border-[#224229]/20 bg-white text-[#224229] hover:border-[#FF6F61]/60 hover:bg-[#F8F4E3]'
                       }`}
                     >
-                      {category}
+                      {category === 'All' ? t('products.all') : localizeCategory(category, lang)}
                     </button>
                   );
                 })}

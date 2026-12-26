@@ -1,5 +1,6 @@
 import { ArrowSquareOut } from '@phosphor-icons/react';
 import YouTubeEmbed from './YouTubeEmbed';
+import { useLanguage } from '../../context/LanguageContext';
 
 export default function VideoCard({
   playlistId = '',
@@ -7,6 +8,7 @@ export default function VideoCard({
   title = 'MP ORGANICS Video Playlist',
   description = '',
 }) {
+  const { lang } = useLanguage();
   const youtubeUrl = playlistId
     ? `https://www.youtube.com/playlist?list=${encodeURIComponent(playlistId)}`
     : videoId
@@ -38,7 +40,7 @@ export default function VideoCard({
             rel="noopener noreferrer"
             className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 text-sm font-semibold text-[#224229] transition-colors hover:text-[#FF6F61]"
           >
-            <span>Open on YouTube</span>
+            <span>{lang === 'ta' ? 'YouTube-இல் காண்க' : 'Open on YouTube'}</span>
             <ArrowSquareOut size={16} weight="bold" aria-hidden="true" />
           </a>
         ) : null}

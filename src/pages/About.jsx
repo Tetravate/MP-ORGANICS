@@ -14,6 +14,8 @@ import SectionHeading from '../components/common/SectionHeading';
 import Button from '../components/common/Button';
 import Reveal from '../components/common/Reveal';
 import { getCompanyInfo, getContactInfo } from '../services/contentService';
+import { useLanguage } from '../context/LanguageContext';
+import { localizeCompany, localizeContact } from '../i18n/localize';
 import { formatTelHref, formatWhatsAppHref } from '../utils/whatsapp';
 import { sanitizeUrl } from '../utils/url';
 
@@ -56,8 +58,9 @@ function SafePhoto({
 }
 
 export default function About() {
-  const company = getCompanyInfo();
-  const contact = getContactInfo();
+  const { lang, t } = useLanguage();
+  const company = localizeCompany(getCompanyInfo(), lang);
+  const contact = localizeContact(getContactInfo(), lang);
 
   const hero = company.hero;
   const whatWeDo = company.whatWeDo;
@@ -73,9 +76,9 @@ export default function About() {
   const [commitmentImgError, setCommitmentImgError] = useState(false);
 
   const phoneEntries = [
-    { label: 'Primary Phone', value: contact.primaryPhone, href: formatTelHref(contact.primaryPhone) },
-    { label: 'Office', value: contact.officePhone, href: formatTelHref(contact.officePhone) },
-    { label: 'Customer Care', value: contact.customerCare, href: formatTelHref(contact.customerCare) },
+    { label: t('contact.primaryPhone'), value: contact.primaryPhone, href: formatTelHref(contact.primaryPhone) },
+    { label: t('contact.officePhone'), value: contact.officePhone, href: formatTelHref(contact.officePhone) },
+    { label: t('contact.customerCare'), value: contact.customerCare, href: formatTelHref(contact.customerCare) },
   ].filter((entry) => entry.value && entry.href);
 
   return (

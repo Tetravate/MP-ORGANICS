@@ -1,7 +1,9 @@
 import { Quotes } from '@phosphor-icons/react';
 import SectionHeading from '../common/SectionHeading';
+import { useLanguage } from '../../context/LanguageContext';
 
 export default function Testimonials({ data }) {
+  const { lang } = useLanguage();
   if (!data || !data.enabled || !Array.isArray(data.items) || data.items.length === 0) {
     return null;
   }
@@ -10,7 +12,7 @@ export default function Testimonials({ data }) {
     <section className="section-padding border-t border-[#224229]/12 bg-[#F8F4E3]">
       <div className="site-container">
         <SectionHeading
-          eyebrow="Customer Feedback"
+          eyebrow={data.eyebrow || (lang === 'ta' ? 'வாடிக்கையாளர் கருத்துக்கள்' : 'Customer Feedback')}
           title={data.heading}
           description={data.description}
         />

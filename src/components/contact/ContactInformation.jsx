@@ -10,25 +10,27 @@ import {
 import Button from '../common/Button';
 import { formatTelHref, formatWhatsAppHref } from '../../utils/whatsapp';
 import { sanitizeUrl } from '../../utils/url';
+import { useLanguage } from '../../context/LanguageContext';
 
 export default function ContactInformation({ contact }) {
+  const { t } = useLanguage();
   if (!contact) return null;
 
   const phoneItems = [
     {
-      label: 'Primary Contact',
+      label: t('contact.primaryPhone'),
       number: contact.primaryPhone,
       href: formatTelHref(contact.primaryPhone),
       variant: 'primary',
     },
     {
-      label: 'Office Number',
+      label: t('contact.officePhone'),
       number: contact.officePhone,
       href: formatTelHref(contact.officePhone),
       variant: 'secondary',
     },
     {
-      label: 'Customer Care',
+      label: t('contact.customerCare'),
       number: contact.customerCare,
       href: formatTelHref(contact.customerCare),
       variant: 'secondary',
@@ -50,7 +52,7 @@ export default function ContactInformation({ contact }) {
           <p className="mt-1.5 inline-flex flex-wrap items-center gap-2 text-sm font-medium text-[#252A24]/90 sm:text-base">
             <User size={16} className="shrink-0 text-[#FF6F61]" aria-hidden="true" />
             <span>
-              <strong className="font-semibold text-[#224229]">Branch Manager:</strong>{' '}
+              <strong className="font-semibold text-[#224229]">{t('footer.branchManager')}:</strong>{' '}
               {contact.branchManager}
             </span>
           </p>
@@ -78,7 +80,7 @@ export default function ContactInformation({ contact }) {
               className="shrink-0 px-3.5 sm:px-4"
             >
               <Phone size={16} weight="bold" aria-hidden="true" />
-              <span>Call</span>
+              <span>{t('cta.call')}</span>
             </Button>
           </div>
         ))}
@@ -90,7 +92,7 @@ export default function ContactInformation({ contact }) {
             </div>
             <div className="min-w-0">
               <p className="text-xs font-semibold uppercase tracking-wide text-[#224229]/75">
-                Email
+                {t('contact.email')}
               </p>
               <a
                 href={`mailto:${contact.email}`}
@@ -109,7 +111,7 @@ export default function ContactInformation({ contact }) {
             </div>
             <div className="min-w-0">
               <p className="text-xs font-semibold uppercase tracking-wide text-[#224229]/75">
-                Address
+                {t('contact.address')}
               </p>
               <p className="mt-0.5 break-words text-sm leading-relaxed text-[#252A24] sm:text-base">
                 {contact.address}
@@ -125,7 +127,7 @@ export default function ContactInformation({ contact }) {
             </div>
             <div className="min-w-0">
               <p className="text-xs font-semibold uppercase tracking-wide text-[#224229]/75">
-                Business Hours
+                {t('contact.businessHours')}
               </p>
               <p className="mt-0.5 text-sm text-[#252A24] sm:text-base">{contact.businessHours}</p>
             </div>
@@ -138,7 +140,7 @@ export default function ContactInformation({ contact }) {
           {whatsappHref ? (
             <Button href={whatsappHref} external variant="primary" size="md" className="w-full">
               <WhatsappLogo size={18} weight="bold" aria-hidden="true" />
-              <span>Chat on WhatsApp</span>
+              <span>{t('footer.whatsapp')}</span>
             </Button>
           ) : null}
 
@@ -151,7 +153,7 @@ export default function ContactInformation({ contact }) {
               className="w-full"
             >
               <ArrowSquareOut size={18} weight="bold" aria-hidden="true" />
-              <span>View on Google Maps</span>
+              <span>{t('cta.maps')}</span>
             </Button>
           ) : null}
         </div>

@@ -3,10 +3,13 @@ import VideoGallery from '../components/videos/VideoGallery';
 import ContactCTA from '../components/home/ContactCTA';
 import { EmptyState } from '../components/common/StateMessage';
 import { getHomepageContent, getVideoSettings } from '../services/contentService';
+import { useLanguage } from '../context/LanguageContext';
+import { localizeHomepage, localizeVideos } from '../i18n/localize';
 
 export default function Videos() {
-  const videos = getVideoSettings();
-  const homepage = getHomepageContent();
+  const { lang } = useLanguage();
+  const videos = localizeVideos(getVideoSettings(), lang);
+  const homepage = localizeHomepage(getHomepageContent(), lang);
 
   if (!videos.enabled) {
     return (

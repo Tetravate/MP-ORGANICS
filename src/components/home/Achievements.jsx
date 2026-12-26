@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Package, Scales, Drop } from '@phosphor-icons/react';
 import SectionHeading from '../common/SectionHeading';
+import { useLanguage } from '../../context/LanguageContext';
 
 const ICONS = [Package, Scales, Drop];
 
@@ -58,6 +59,7 @@ function CountUpValue({ value, unit }) {
 }
 
 export default function Achievements({ data }) {
+  const { lang } = useLanguage();
   if (!data || !data.enabled || !Array.isArray(data.items) || data.items.length === 0) {
     return null;
   }
@@ -66,7 +68,7 @@ export default function Achievements({ data }) {
     <section className="section-padding border-y border-[#224229]/12 bg-[#F8F4E3]">
       <div className="site-container">
         <SectionHeading
-          eyebrow="Documented Reach"
+          eyebrow={data.eyebrow || (lang === 'ta' ? 'ஆவணப்படுத்தப்பட்ட விவரங்கள்' : 'Documented Reach')}
           title={data.heading}
           description={data.description}
         />

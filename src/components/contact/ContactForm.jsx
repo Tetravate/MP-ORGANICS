@@ -5,6 +5,7 @@ import Button from '../common/Button';
 import FormField from '../common/FormField';
 import { ENQUIRY_LIMITS, validateEnquiryForm } from '../../utils/validation';
 import { submitEnquiry } from '../../services/enquiryService';
+import { useLanguage } from '../../context/LanguageContext';
 
 const INITIAL_VALUES = {
   name: '',
@@ -15,6 +16,7 @@ const INITIAL_VALUES = {
 };
 
 export default function ContactForm() {
+  const { lang, t } = useLanguage();
   const [searchParams] = useSearchParams();
   const productParam = searchParams.get('product') || '';
   const subjectParam = searchParams.get('subject') || '';
@@ -121,14 +123,14 @@ export default function ContactForm() {
           <CheckCircle size={28} weight="fill" aria-hidden="true" />
         </div>
         <h2 className="mt-4 font-display text-2xl font-semibold text-[#224229]">
-          Enquiry Sent
+          {t('form.sentTitle')}
         </h2>
         <p className="mx-auto mt-2 max-w-md text-base leading-relaxed text-[#252A24]/80">
           {feedbackMessage}
         </p>
         <div className="mt-6">
           <Button onClick={handleResetSuccess} variant="secondary" size="md">
-            Send Another Enquiry
+            {t('form.sendAnother')}
           </Button>
         </div>
       </div>
@@ -145,10 +147,10 @@ export default function ContactForm() {
       className="rounded-2xl border border-[#224229]/15 bg-white p-6 shadow-sm sm:p-8"
     >
       <h2 className="font-display text-2xl font-semibold text-[#224229]">
-        Send an Enquiry
+        {t('form.heading')}
       </h2>
       <p className="mt-1.5 text-sm leading-relaxed text-[#252A24]/75">
-        Fill out the form below and our team will get back to you.
+        {t('form.subtitle')}
       </p>
 
       {status === 'error' && feedbackMessage ? (
@@ -178,7 +180,7 @@ export default function ContactForm() {
         <FormField
           id="enquiry-name"
           name="name"
-          label="Full Name"
+          label={t('form.name')}
           value={values.name}
           onChange={handleChange}
           onBlur={handleBlur}
@@ -194,7 +196,7 @@ export default function ContactForm() {
           id="enquiry-phone"
           name="phone"
           type="tel"
-          label="Phone Number"
+          label={t('form.phone')}
           value={values.phone}
           onChange={handleChange}
           onBlur={handleBlur}
@@ -211,7 +213,7 @@ export default function ContactForm() {
           id="enquiry-email"
           name="email"
           type="email"
-          label="Email Address"
+          label={t('form.email')}
           value={values.email}
           onChange={handleChange}
           onBlur={handleBlur}
@@ -226,7 +228,7 @@ export default function ContactForm() {
         <FormField
           id="enquiry-subject"
           name="subject"
-          label="Subject"
+          label={t('form.subject')}
           value={values.subject}
           onChange={handleChange}
           onBlur={handleBlur}
@@ -242,7 +244,7 @@ export default function ContactForm() {
         <FormField
           id="enquiry-message"
           name="message"
-          label="Message"
+          label={t('form.message')}
           multiline
           rows={5}
           value={values.message}
@@ -258,12 +260,12 @@ export default function ContactForm() {
 
       <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-xs text-[#252A24]/65">
-          Fields marked with * are required.
+          {lang === 'ta' ? '* குறிப்பிட்ட புலங்கள் கட்டாயம்.' : 'Fields marked with * are required.'}
         </p>
 
         <Button type="submit" variant="primary" size="lg" disabled={isSubmitting} className="w-full sm:w-auto">
           <PaperPlaneTilt size={18} weight="bold" aria-hidden="true" />
-          <span>{isSubmitting ? 'Sending Enquiry...' : 'Submit Enquiry'}</span>
+          <span>{isSubmitting ? t('form.submitting') : t('form.submit')}</span>
         </Button>
       </div>
     </form>

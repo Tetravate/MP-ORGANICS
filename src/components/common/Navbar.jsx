@@ -1,21 +1,23 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { List, X } from '@phosphor-icons/react';
+import { List, Translate, X } from '@phosphor-icons/react';
 import { getCompanyInfo, getVideoSettings } from '../../services/contentService';
+import { useLanguage } from '../../context/LanguageContext';
 import Button from './Button';
 
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const { pathname } = useLocation();
+  const { lang, toggleLang, t } = useLanguage();
   const company = getCompanyInfo();
   const videos = getVideoSettings();
 
   const navLinks = [
-    { label: 'Home', to: '/' },
-    { label: 'Products', to: '/products' },
-    ...(videos.enabled ? [{ label: 'Videos', to: '/videos' }] : []),
-    { label: 'About Us', to: '/about' },
-    { label: 'Contact Us', to: '/contact' },
+    { label: t('nav.home'), to: '/' },
+    { label: t('nav.products'), to: '/products' },
+    ...(videos.enabled ? [{ label: t('nav.videos'), to: '/videos' }] : []),
+    { label: t('nav.about'), to: '/about' },
+    { label: t('nav.contact'), to: '/contact' },
   ];
 
   useEffect(() => {
@@ -80,9 +82,18 @@ export default function Navbar() {
           ))}
         </nav>
 
-        <div className="hidden items-center lg:flex">
+        <div className="hidden items-center gap-2.5 lg:flex">
+          <button
+            type="button"
+            onClick={toggleLang}
+            aria-label={lang === 'en' ? 'Switch language to Tamil' : 'Switch language to English'}
+            className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-[#224229]/25 bg-white px-3.5 py-1.5 text-xs font-semibold text-[#224229] transition-colors hover:border-[#FF6F61]/60 hover:bg-[#F8F4E3] cursor-pointer whitespace-nowrap"
+          >
+            <Translate size={16} weight="bold" className="text-[#FF6F61]" aria-hidden="true" />
+            <span>{lang === 'en' ? 'தமிழ்' : 'EN'}</span>
+          </button>
           <Button to="/contact" variant="primary" size="sm">
-            Contact Us
+            {t('nav.contact')}
           </Button>
         </div>
 
@@ -129,7 +140,19 @@ export default function Navbar() {
                   </NavLink>
                 ))}
               </nav>
-              <div className="mt-4 border-t border-[#224229]/12 pt-4">
+              <div className="mt-4 flex flex-col gap-2.5 border-t border-[#224229]/12 pt-4">
+                <button
+                  type="button"
+                  onClick={() => {
+                    toggleLang();
+                    setMobileOpen(false);
+                  }}
+                  aria-label={lang === 'en' ? 'Switch language to Tamil' : 'Switch language to English'}
+                  className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full border border-[#224229]/25 bg-white px-4 py-2.5 text-sm font-semibold text-[#224229] transition-colors hover:border-[#FF6F61]/60 cursor-pointer"
+                >
+                  <Translate size={18} weight="bold" className="text-[#FF6F61]" aria-hidden="true" />
+                  <span>{lang === 'en' ? 'தமிழ் (Tamil)' : 'English (EN)'}</span>
+                </button>
                 <Button
                   to="/contact"
                   variant="primary"
@@ -137,7 +160,7 @@ export default function Navbar() {
                   className="w-full"
                   onClick={() => setMobileOpen(false)}
                 >
-                  Contact Us
+                  {t('nav.contact')}
                 </Button>
               </div>
             </div>

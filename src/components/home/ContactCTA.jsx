@@ -2,8 +2,10 @@ import { ArrowRight, WhatsappLogo } from '@phosphor-icons/react';
 import Button from '../common/Button';
 import { getContactInfo } from '../../services/contentService';
 import { formatWhatsAppHref } from '../../utils/whatsapp';
+import { useLanguage } from '../../context/LanguageContext';
 
 export default function ContactCTA({ data }) {
+  const { t } = useLanguage();
   if (!data) return null;
 
   const contact = getContactInfo();
@@ -49,7 +51,7 @@ export default function ContactCTA({ data }) {
                   className="w-full sm:w-auto"
                 >
                   <WhatsappLogo size={18} weight="bold" aria-hidden="true" />
-                  <span>WhatsApp Us</span>
+                  <span>{t('cta.whatsappUs')}</span>
                 </Button>
               ) : null}
             </div>

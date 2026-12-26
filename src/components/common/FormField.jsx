@@ -1,3 +1,5 @@
+import { useLanguage } from '../../context/LanguageContext';
+
 export default function FormField({
   id,
   name,
@@ -16,6 +18,7 @@ export default function FormField({
   autoComplete,
   maxLength,
 }) {
+  const { lang } = useLanguage();
   const errorId = `${id}-error`;
   const helperId = `${id}-helper`;
   const describedBy = [error ? errorId : null, helperText ? helperId : null]
@@ -37,7 +40,9 @@ export default function FormField({
             *
           </span>
         ) : (
-          <span className="ml-1.5 text-xs font-normal text-[#252A24]/65">(Optional)</span>
+          <span className="ml-1.5 text-xs font-normal text-[#252A24]/65">
+            {lang === 'ta' ? '(விருப்பத்திற்குரியது)' : '(Optional)'}
+          </span>
         )}
       </label>
 

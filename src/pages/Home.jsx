@@ -14,13 +14,21 @@ import {
   getTestimonials,
 } from '../services/contentService';
 import { getFeaturedProducts } from '../services/productService';
+import { useLanguage } from '../context/LanguageContext';
+import {
+  localizeAchievements,
+  localizeHomepage,
+  localizeProducts,
+  localizeTestimonials,
+} from '../i18n/localize';
 
 export default function Home() {
-  const homepage = getHomepageContent();
+  const { lang } = useLanguage();
+  const homepage = localizeHomepage(getHomepageContent(), lang);
   const company = getCompanyInfo();
-  const achievements = getAchievements();
-  const testimonials = getTestimonials();
-  const featuredProducts = getFeaturedProducts().slice(0, 3);
+  const achievements = localizeAchievements(getAchievements(), lang);
+  const testimonials = localizeTestimonials(getTestimonials(), lang);
+  const featuredProducts = localizeProducts(getFeaturedProducts().slice(0, 3), lang);
 
   return (
     <>

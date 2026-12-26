@@ -1,8 +1,10 @@
 import { ArrowLeft } from '@phosphor-icons/react';
 import Button from '../components/common/Button';
 import SeoHead from '../components/common/SeoHead';
+import { useLanguage } from '../context/LanguageContext';
 
 export default function NotFound() {
+  const { t } = useLanguage();
   return (
     <>
       <SeoHead
@@ -17,18 +19,18 @@ export default function NotFound() {
             <span>404</span>
           </p>
           <h1 className="heading-page mt-2 font-bold text-[#224229]">
-            Page Not Found
+            {t('notFound.title')}
           </h1>
           <p className="text-lead mt-4 text-[#252A24]/80">
-            The page you are looking for does not exist or may have moved.
+            {t('notFound.description')}
           </p>
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row sm:flex-wrap">
             <Button to="/" variant="primary" size="md" className="w-full sm:w-auto">
               <ArrowLeft size={16} weight="bold" aria-hidden="true" />
-              <span>Return Home</span>
+              <span>{t('cta.returnHome')}</span>
             </Button>
             <Button to="/products" variant="secondary" size="md" className="w-full sm:w-auto">
-              <span>Explore Products</span>
+              <span>{t('cta.exploreProducts')}</span>
             </Button>
           </div>
         </div>

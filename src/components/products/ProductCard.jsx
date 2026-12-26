@@ -2,8 +2,10 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Leaf } from '@phosphor-icons/react';
 import Button from '../common/Button';
+import { useLanguage } from '../../context/LanguageContext';
 
 export default function ProductCard({ product }) {
+  const { t } = useLanguage();
   const [imgError, setImgError] = useState(false);
 
   return (
@@ -61,7 +63,7 @@ export default function ProductCard({ product }) {
             size="sm"
             className="w-full justify-between"
           >
-            <span>View Details</span>
+            <span>{t('cta.viewDetails')}</span>
             <ArrowRight size={16} weight="bold" aria-hidden="true" />
           </Button>
         </div>
